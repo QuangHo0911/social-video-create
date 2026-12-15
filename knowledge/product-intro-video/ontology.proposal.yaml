@@ -1,0 +1,26 @@
+# ontology.proposal.yaml: merge into ontology.yaml only after owner approval (Rule R1)
+# Pack topic: Product Introduction Video Craft (Visual, Focal Point, Pacing, Motion, Narrative)
+# Starter ontology already provides:
+#   - Document types (implementing sourced-document): concept, guide, comparison, decision-record
+#   - Core types: claim (claims/), source (sources/), entity (entities/)
+#   - Link types: cites, supported-by, contradicts, compares, depends-on, about
+
+object_types:
+  video-element:
+    folder: entities
+    properties:
+      - {name: layer, type: enum, values: [visual, temporal, motion, narrative, sensory]}
+
+link_types:
+  - {link_type: about, from: [sourced-document, claim], to: [entity, video-element], cardinality: many-to-many}
+
+# Rationale & Cost:
+#   - video-element: Core craft elements (focal-point, visual-hierarchy, pacing-and-rhythm,
+#     motion-choreography, attention-hook, audio-and-captions) are shared across multiple
+#     documents and claims. Making them first-class entities prevents duplicating definitions
+#     and enables graph traversal across documents.
+#   - layer enum (visual | temporal | motion | narrative | sensory): Allows deterministic
+#     filtering of craft elements and their linked claims by production dimension instead of
+#     free-text tags.
+#   - Cost: Every video-element object lives in entities/ and requires an explicit `layer`
+#     enum value; `about` links must target declared entities/video-elements.

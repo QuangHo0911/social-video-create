@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractName": "shot-script-contract",
+  "contractVersion": "1.0.0",
+  "requiredTopLevelKeys": [
+    "meta",
+    "sourceStory",
+    "logicAudit",
+    "empathyBeats",
+    "acts",
+    "shots"
+  ],
+  "meta": {
+    "required": ["contractName", "contractVersion", "slug", "title", "aspectRatio", "languageMode", "targetVoice"]
+  },
+  "sourceStory": {
+    "required": ["formula", "delegatedToShareYourThought", "tone", "summary"]
+  },
+  "logicAudit": {
+    "required": ["challengeStatement", "actionStatement", "challengeActionAligned", "fabricatedDataCount"]
+  },
+  "shotRequiredKeys": [
+    "shotId",
+    "actId",
+    "beatRole",
+    "displayText",
+    "ttsText",
+    "ttsStyle",
+    "audioCue",
+    "visualIntent",
+    "proofFacts"
+  ],
+  "allowedAudioCues": [
+    "tension_pulse",
+    "steady_groove",
+    "silence_drop",
+    "warm_reveal",
+    "empathy_stillness",
+    "clean_resolve",
+    "contrast_cut"
+  ]
+}

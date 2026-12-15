@@ -1,0 +1,26 @@
+{
+  "run_id": "product-intro-video-261213",
+  "round": 0,
+  "status": "RUNNING",
+  "budget_used": 24,
+  "budget_total": 400,
+  "remaining_budget_calls": 376,
+  "gaps": [],
+  "resolved": [],
+  "required_claim_ids": [
+    "hook-first-seconds-retention",
+    "focal-point-single-emphasis",
+    "pacing-shot-length-cognitive-load",
+    "motion-easing-natural-physics",
+    "narrative-value-before-features",
+    "captions-sound-off-comprehension"
+  ],
+  "minimum_independent_sources": 2,
+  "last_weighted_delta": 0.4,
+  "researcher_runtime": "antigravity-gemini-4",
+  "version_applicability": "not_applicable",
+  "version_reason": "Concept and video craft knowledge pack covering visual hierarchy, focal point, pacing, motion choreography, and product storytelling; not tied to a single library version.",
+  "execution_applicability": "not_applicable",
+  "execution_reason": "Design, visual perception, and video production craft principles have no executable library code or test suite to verify.",
+  "consecutive_low_delta_rounds": 0
+}

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Act 3 Visual Storyboard — DSN Roastery (Gaps, Back Office Empathy &amp; Lockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f0ec;
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --raised: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #b83f0a;
+      --accent-soft: #fff5ef;
+      --accent-border: #f2c4ae;
+      --success: #15803d;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 32px 44px;
+    }
+
+    .board-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .board-h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .board-sub {
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .board-kpis { display: flex; gap: 26px; flex-shrink: 0; }
+    .kpi { display: flex; flex-direction: column; gap: 2px; }
+    .kpi small { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; }
+    .kpi strong { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    /* Clean 2-top + 1-centered-hero layout matching Act 1 & Act 2 exact card width */
+    .act3-top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .act3-bottom-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .summary-h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .arc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arc-item {
+      padding: 10px 12px;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--ink);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .arc-item.is-accent { border-left-color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+
+    .arc-item strong { font-size: 13px; color: var(--ink); }
+    .arc-item span { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .shot-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+    }
+
+    .shot-id.is-accent { background: var(--accent); }
+
+    .shot-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      flex: 1;
+    }
+
+    .shot-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frame-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shot-meta {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    .vo-line { font-size: 13px; line-height: 1.52; color: var(--ink); }
+
+    .vo-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .vo-line code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--raised);
+      border: 1px solid var(--border);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .spec-strip {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+    .spec-strip b { color: var(--ink); }
+
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+
+    /* ==================== S3.1: SLA 3 NGÀY & KHOẢNG TRỐNG DỮ LIỆU ==================== */
+    .s31-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .s31-soft-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(250, 250, 250, 0.36);
+      z-index: 2;
+    }
+
+    .s31-sla-box {
+      position: absolute;
+      top: 2.0%;
+      left: 42.2%;
+      width: 18.6%;
+      height: 10.5%;
+      border: 2px solid var(--accent);
+      background: rgba(184, 63, 10, 0.08);
+      border-radius: 6px;
+      z-index: 4;
+    }
+
+    .s31-lang-box {
+      position: absolute;
+      top: 3.1%;
+      right: 9.2%;
+      width: 6.2%;
+      height: 5.8%;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      z-index: 4;
+    }
+
+    .s31-sla-pill {
+      position: absolute;
+      top: 14.2%;
+      left: 42.2%;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      z-index: 6;
+    }
+
+    .s31-sla-pill .acc { color: #f2c4ae; }
+
+    .s31-gap-card {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 78%;
+      background: var(--warning-soft);
+      border: 1.5px solid var(--warning);
+      border-left: 4px solid var(--warning);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 7;
+    }
+
+    .s31-gap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--warning);
+      text-transform: uppercase;
+    }
+
+    .s31-gap-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s31-gap-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    /* ==================== S3.2: LINE OF VISIBILITY SPLIT — BACK OFFICE EMPATHY ==================== */
+    .s32-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Dims the Frontstage / Customer visible top 29.4% */
+    .s32-top-veil {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 29.4%;
+      background: rgba(250, 250, 250, 0.80);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 22px;
+    }
+
+    .s32-above-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+
+    /* Laser beam directly along the REAL Line of Visibility at 29.4% */
+    .s32-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 29.4%;
+      height: 3px;
+      background: var(--accent);
+      z-index: 7;
+    }
+
+    .s32-laser-badge {
+      position: absolute;
+      right: 22px;
+      top: calc(29.4% - 12px);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      z-index: 8;
+    }
+
+    /* Grounded empathy bar at bottom of illuminated Back Office half */
+    .s32-empathy-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: rgba(9, 9, 11, 0.94);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 9;
+    }
+
+    .s32-empathy-bar .acc { color: #f2c4ae; font-weight: 700; }
+
+    /* ==================== S3.3: RESOLUTION & END-CARD LOCKUP ==================== */
+    .s33-paper {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px 28px;
+    }
+
+    .s33-ghost-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .s33-kicker {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .s33-equation {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 14px;
+      width: 88%;
+    }
+
+    .s33-pillar {
+      flex: 1;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s33-pillar.is-human { border-top: 3.5px solid var(--success); }
+    .s33-pillar.is-skill { border-top: 3.5px solid var(--accent); }
+
+    .s33-pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .s33-pillar p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .s33-plus {
+      align-self: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s33-endcard {
+      position: relative;
+      z-index: 2;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 9px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .s33-endcard .repo-sep {
+      color: #f2c4ae;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      padding-left: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-wrap">
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">ACT 3 VISUAL STORYBOARD · CHỐT TRƯỚC KHI DỰNG VIDEO ACT 2 + ACT 3 + FULL MASTER</div>
+        <h1 class="board-h1">Act 3 — Honesty, Back Office Empathy &amp; Clean Takeaway (~21s)</h1>
+        <p class="board-sub">
+          Giọng <code>Bodi</code> xuyên suốt · Dùng <strong>DOM thật 100%</strong> của <code>DSN Roastery ?lang=vn</code> (trọng tâm: đường chia <code>Line of Visibility</code> ở <code>S3.2</code>) → chốt sạch trên nền giấy ấm <code>#f7f6f2</code>
+        </p>
+      </div>
+      <div class="board-kpis">
+        <div class="kpi"><small>Thời lượng Act 3</small><strong>~21 giây · 3 Shots</strong></div>
+        <div class="kpi"><small>Tổng dự kiến 3 Act</small><strong>~58–60 giây (Full)</strong></div>
+        <div class="kpi"><small>Assets dùng</small><strong>2 Live DOM · SVGL GitHub</strong></div>
+      </div>
+    </header>
+
+    <!-- ROW 1: S3.1 & S3.2 -->
+    <section class="act3-top-grid">
+
+      <!-- ==================== SHOT S3.1 ==================== -->
+      <article class="shot-card" id="shot-3-1">
+        <div class="shot-head">
+          <span class="shot-id">S3.1</span>
+          <h2 class="shot-title">Operational Honesty: SLA ≤ 3 Ngày &amp; Dữ Liệu Còn Thiếu</h2>
+          <span class="shot-time">00:00.0 – 00:06.0 (~6.0s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="s31-img" src="assets/act3/ref-dsn-sla-gaps.png" alt="Live DSN Roastery SLA and unmeasured data gaps" />
+          <div class="s31-soft-veil"></div>
+          <div class="s31-sla-box"></div>
+          <div class="s31-lang-box"></div>
+          <span class="s31-sla-pill">SLA ≤ 3 NGÀY <span class="acc">(~30% BUFFER)</span></span>
+
+          <div class="s31-gap-card">
+            <div class="s31-gap-head">
+              <span class="s31-gap-head-left">
+                <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>
+                CHỈ RÕ KHOẢNG TRỐNG DỮ LIỆU ĐỂ ĐI HỎI TIẾP
+              </span>
+              <span>KHÔNG TỰ BỊA</span>
+            </div>
+            <p class="s31-gap-text">
+              <strong>Chưa đo thực tế:</strong> thời lượng từng giai đoạn S1–S4 · <strong>Chưa ghi nhận:</strong> quy trình báo giá, thanh toán và kênh khách gửi đơn cụ thể.
+            </p>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “<code>SLA</code> giao hàng tối đa <strong>3 ngày</strong> đã tính khoảng <strong>30% <code>buffer</code></strong> — và chỉ rõ luôn cả những chỗ <strong>còn thiếu dữ liệu</strong> để đi hỏi tiếp.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Source:</b> DOM thật <code>ref-dsn-sla-gaps.png</code></span>
+            <span><b>Motion:</b> Khung SLA sáng → thẻ Amber bật lên + nhá nhẹ nút <code>VI | EN</code></span>
+            <span><b>SFX:</b> Focus tick + toggle click mảnh</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S3.2 (SIGNATURE EMPATHY SHOT!) ==================== -->
+      <article class="shot-card" id="shot-3-2">
+        <div class="shot-head">
+          <span class="shot-id is-accent">S3.2 · ĐIỂM CHẠM CẢM XÚC</span>
+          <h2 class="shot-title">Line of Visibility Split — Đồng Cảm Với Back Office</h2>
+          <span class="shot-time">00:06.0 – 00:12.5 (~6.5s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="s32-img" src="assets/act3/ref-dsn-line-visibility.png" alt="Real Line of Visibility splitting Frontstage and Back Office" />
+          <div class="s32-top-veil">
+            <span class="s32-above-tag">PHẦN NỔI · KHÁCH HÀNG THẤY</span>
+          </div>
+          <div class="s32-laser"></div>
+          <span class="s32-laser-badge">LINE OF VISIBILITY · BÊN DƯỚI TẦM NHÌN</span>
+
+          <div class="s32-empathy-bar">
+            <i class="dot" style="background: #f2c4ae;"></i>
+            <span>Toàn bộ công việc thầm lặng phía sau của đội ngũ <span class="acc">Back Office</span> (QC · Roaster · Admin · Kho lạnh)</span>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Và nhờ nhìn thấy rõ toàn bộ phần vận hành bên dưới <code>Line of Visibility</code> như vậy, mình mới thật sự <strong>đồng cảm</strong> được với công việc thầm lặng của những người làm <code>Back Office</code>.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Focal Rule:</b> Chia đôi đúng đường đứt thật ở <code>29.4%</code> · làm mờ tầng trên, làm sáng toàn bộ tầng dưới</span>
+            <span><b>Motion:</b> Tia đỏ đất vẽ dọc đường <code>Line of Visibility</code> → kéo nhẹ xuống tầng Hậu trường</span>
+            <span><b>SFX:</b> Nhạc hạ ấm, chậm lại theo tông trầm của Bodi</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ROW 2: S3.3 HERO LOCKUP + FULL 3-ACT OVERVIEW SUMMARY -->
+    <section class="act3-bottom-row">
+
+      <!-- ==================== SHOT S3.3 ==================== -->
+      <article class="shot-card" id="shot-3-3">
+        <div class="shot-head">
+          <span class="shot-id">S3.3</span>
+          <h2 class="shot-title">Clean Paper Resolution &amp; GitHub End-Card</h2>
+          <span class="shot-time">00:12.5 – 00:21.0 (~8.5s)</span>
+        </div>
+        <div class="frame-16x9">
+          <div class="s33-paper">
+            <img class="s33-ghost-bg" src="assets/act3/ref-dsn-overview-en.png" alt="" />
+            <span class="s33-kicker">LÀM SERVICE BLUEPRINT HIỆU QUẢ NHẤT</span>
+
+            <div class="s33-equation">
+              <div class="s33-pillar is-human">
+                <div class="s33-pillar-head">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="#15803d"><path d="M169.57,72.59A80,80,0,0,0,16,104v66a14,14,0,0,0,14,14H86.67A80.15,80.15,0,0,0,160,232h66a14,14,0,0,0,14-14V152A80,80,0,0,0,169.57,72.59ZM32,104a64,64,0,1,1,64,64H32ZM224,216H160a64.14,64.14,0,0,1-55.68-32.43A79.93,79.93,0,0,0,174.7,89.71,64,64,0,0,1,224,152Z"/></svg>
+                  Gặp người thật
+                </div>
+                <p>Ra ngoài nói chuyện trực tiếp để lấy dữ liệu vận hành sống.</p>
+              </div>
+
+              <div class="s33-plus">+</div>
+
+              <div class="s33-pillar is-skill">
+                <div class="s33-pillar-head">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="#b83f0a"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+                  Dùng đúng Skill
+                </div>
+                <p>Để công cụ thay mình tổng hợp thủ công thành bức tranh toàn cảnh.</p>
+              </div>
+            </div>
+
+            <div class="s33-endcard">
+              <!-- Authentic SVGL GitHub Mark -->
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>QuangHo0911/service-blueprint-brainstorm</span>
+              <span class="repo-sep">Interactive Demo · VI / EN</span>
+            </div>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Làm <code>Service Blueprint</code> hiệu quả nhất không phải là chọn giữa đi gặp người thật hay dùng <code>AI</code> — mà là ra ngoài nói chuyện để lấy <strong>dữ liệu sống</strong>, rồi để công cụ thay mình xử lý phần tổng hợp thủ công thành <strong>bức tranh toàn cảnh</strong>.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 41.1s→42.9s clean white paper + resolving chord</span>
+            <span><b>Motion:</b> 2 cột chốt bật lần lượt → End-card giữ tĩnh <code>2.5s</code></span>
+            <span><b>SFX:</b> 1 hợp âm kết ấm áp, sạch sẽ</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- FULL 3-ACT MASTER ARCHITECTURE SUMMARY CARD -->
+      <aside class="summary-card">
+        <span class="summary-title">FULL 3-ACT FILM ARCHITECTURE (11 SHOTS · ~60s)</span>
+        <h3 class="summary-h3">Toàn cảnh mạch phim sau khi chốt Act 3</h3>
+        <div class="arc-list">
+          <div class="arc-item">
+            <strong>Act 1 — The Dual Trap (S1.1–S1.4 · 18.8s · Đã render &amp; duyệt)</strong>
+            <span>Bàn gỗ + AI Prompt rỗng → Cutouts + “Chỉ ra lý thuyết” → Bàn cà phê Sài Gòn + 3 note pop → Collage “Rời rạc. Rất tốn công.”</span>
+          </div>
+          <div class="arc-item is-accent">
+            <strong>Act 2 — Real Talk, Silence Drop &amp; Live Proof (S2.1–S2.4 · ~22s · Đã duyệt tĩnh)</strong>
+            <span>Bàn đo Agtron &amp; Cupping + Voice-Note pill → <b>Phương án A: Silence Drop</b> + <code>/service-blueprint-brainstorm</code> → Bung DOM thật → Focus Zoom cột <code>S5 QC</code>.</span>
+          </div>
+          <div class="arc-item">
+            <strong>Act 3 — Honesty, Empathy &amp; Lockup (S3.1–S3.3 · ~21s · Đang duyệt tĩnh)</strong>
+            <span>SLA ≤ 3 ngày + chỉ rõ dữ liệu còn thiếu → Chia đôi tại <code>Line of Visibility</code> (đồng cảm <b>Back Office</b>) → Phương trình chốt &amp; GitHub End-Card.</span>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </div>
+</body>
+</html>

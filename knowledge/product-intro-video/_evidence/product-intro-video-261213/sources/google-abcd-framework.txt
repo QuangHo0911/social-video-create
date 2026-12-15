@@ -1,0 +1,197 @@
+Source-URL: https://support.google.com/google-ads/answer/14783551?hl=en
+Fetched: 2026-12-13T09:05:19+00:00
+
+Skip to main content
+Google Ads Help
+Help CenterCommunityAnnouncements
+Sign in
+Google Help
+Help Center
+Start advertising
+Campaigns
+Explore features
+Optimize performance
+Account & billing
+Fix issues
+Google Partners
+Community
+Google Ads
+Privacy Policy
+Terms of Service
+Submit feedback
+Send feedback on...
+This help content & information
+General Help Center experience
+CloseNext
+Help Center
+Community
+Announcements
+Google Ads
+Start advertising
+Your guide to Google Ads8 steps to prepare your campaign for successChoose the right campaign typeDetermine your advertising goals How Google Ads can work for your industryGoogle Ads specs: ad formats, sizes, and best practicesMore advertising toolsGoogle Ads basicsGoogle Ads privacyGlossary
+Campaigns
+Performance MaxAI Max for Search campaignsAI Max for Shopping campaignsSearch campaignsDisplay campaignsSmart CampaignsApp campaignsShopping adsVideo campaignsHotel campaignsDemand Gen campaignsCall campaignsThings to doEvents ticketing
+Explore features
+Ads, assets & landing pagesAd groupsKeywordsBiddingTargetingMeasure resultsBulk uploads & editsCampaign settings
+Optimize performance
+12 tips to advertising with Google AdsGoogle Ads Best PracticesOptimization featuresCreate effective Search adsGenerative AI tools in Google AdsImprove with AI-powered SearchFinding success with Smart BiddingMeasure resultsOptimize performance with App ConnectGoogle Ads training on SkillshopThe Google Ads mobile app
+Account & billing
+BillingAccount settingsAccount accessManager accountsAccount security and safetyCancel or reactivate your accountWorking with client accountsUseful tools
+Fix issues
+Ad disapprovals and reviewsBilling & paymentsCompromised account issuesPolicy issuesPerformance issuesAccount access issuesReporting issuesRequest implementation support for Google Ads and YouTube ReserveGoogle Ads API
+Google Partners
+Google Partners Program
+Help Center Topics
+Campaigns
+Video campaigns
+Optimization & best practices
+About the ABCDs of effective video ads
+About the ABCDs of effective video ads
+The 4 principles of creating effective YouTube video ads are Attention, Branding, Connection, and Direction. This article explains the core ABCDs and the principles by marketing objectives to help you build better performing video ads for YouTube.
+For video specs and safe zones, learn more About video ad specs.
+On this page
+Benefits
+Core ABCDs
+ABCDs of YouTube Shorts
+ABCDs by marketing objectives
+Related links
+Benefits
+Apply guidelines to campaigns of all sizes.
+Refine your creative execution with data-backed guidelines.
+Deliver as much as a 30% lift in short-term sales likelihood and a 17% lift in long-term brand contribution.*
+*Source: Google/Kantar, The Short & the Long of ABCDs Effectiveness, Global, Apr 2021.
+Core ABCDs
+Principle
+Guidelines
+Attention
+Hook and sustain attention with an immersive story.
+Jump in: Get to the heart of the story faster, and use engaging pacing and tight framing to draw viewers in.
+Support the story with audio and supers: Reinforce your message with audio and text. Avoid competing elements.
+Keep visuals bright and high-contrast: Ensure visuals are optimized for all devices.
+Branding
+Brand early, often, and richly.
+Show up early and throughout: Introduce your brand or product from the start and maintain that presence.
+Reinforce with audio: Audio brand mentions enhance onscreen brand visuals’ performance.
+Draw on all your branding assets: Use a variety of branding elements to fit your message and objective.
+Connection
+Help people think or feel something.
+Humanize the story: Feature people to help you tell a better product story and relate to your consumer.
+Focus the message: Avoid doing too much in your ad. Keep messaging and language focused and simple.
+Engage: Lean into emotional levers and storytelling techniques such as humor, surprise, and intrigue.
+Direction
+Ask them to take action.
+Include a call to action (CTA): Be intentional and add a CTA to drive a specific objective. Say what you’d like viewers to do.
+Supercharge CTAs with audio: Reinforce your onscreen CTA with voice-over to ensure the next step is clear.
+Learn more about the core ABCDs of effective video ads.
+ABCDs of YouTube Shorts
+Note: The arrangement of the ABCDs insights is based on their importance and effect on the marketing objective, rather than on alphabetical order, to emphasize insights over the framework.
+Get noticed by embracing authenticity, clear messaging, and organic branding.
+Principle
+Guidelines
+Connection
+Connect by letting your talent get real.
+Lean into the DNA of Shorts and show talent using the product.
+Give real people a real stage to share their own POV.
+Fine tune for a more fun tone.
+Attention
+Be loud and clear to grab attention.
+Announce yourself with audio.
+Be unavoidable.
+Use tight framing for ease of viewing.
+Branding
+Brand differently, being organic to the story.
+Reimagine your brand presence.
+Coordinate how sight and sound represent your product.
+Direction
+Direct them toward what they really want.
+Include a clear, intentional and relevant CTA.
+ABCDs by marketing objectives
+Great video ads start when you apply the Core ABCDs, but you can optimize your ads for specific marketing objectives. Customize your ads to achieve what matters most with tailored ABCD guidelines, whether you aim to raise awareness, drive consideration, prompt action, or a combination of the 3.
+Attention
+Branding
+Connection
+Direction
+Awareness: Get noticed
+Pump up the volume by using audio to get viewers to pay attention
+Put your brand front and center
+Make the people core to the story
+Be different, yet simple
+Apply core principles
+Consideration: Show users how your product fits into their lives
+Apply core principles
+Hero the product
+Show how it works
+Be relatable
+Plant the seed of urgency
+Action: Present an enticing call-to-action with the right context
+Apply core principles
+Make the product the ad
+Be exact and tangible
+Present the ask after the context is set
+Full funnel: Maximize effectiveness by incorporating all objectives
+Hook attention with audio and focus on elements that deliver the message
+Start with a mix of branding elements and finish with the product
+Establish a connection with your audience to help support your product
+Use CTAs throughout your ad, and be more direct as you go
+Related links
+About video ads specs
+The ABCDs of effective video ads
+Need more help?
+Try these next steps:
+Post to the help community Get answers from community members
+Contact us Tell us more and we’ll help you get there
+false
+Optimization & best practices
+1 of 10
+Tips for optimizing your Video campaign
+2 of 10
+Optimize your Video campaign for more conversions
+3 of 10
+Use square and vertical video to engage mobile customers
+4 of 10
+Tips for creating effective video ads
+5 of 10
+Set a different final URL optimized for mobile customers
+6 of 10
+Tips for promoting your products with YouTube live shopping
+7 of 10
+About Creative guidance in Google Ads
+8 of 10
+About the ABCDs of effective video ads
+9 of 10
+Optimize reach and frequency across YouTube campaigns with video campaign groups
+10 of 10
+Use Lookalike segments in Video campaigns to grow your audience
+Achieve your advertising goals today!
+Attend our Performance Max Masterclass, a livestream workshop session bringing together industry and Google ads PMax experts.
+Register now
+©2026 Google
+Privacy Policy
+Terms of Service
+Google Ads Advertising Policies
+About the Help Center
+Send feedback on...
+This help content & information General Help Center experience
+Enable Dark Mode
+Language català‎dansk‎Deutsch‎eesti‎English (Australia)‎English (United Kingdom)‎español‎español (Latinoamérica)‎Filipino‎français‎hrvatski‎Indonesia‎italiano‎latviešu‎lietuvių‎magyar‎Melayu‎Nederlands‎norsk‎polski‎português‎português (Brasil)‎română‎slovenčina‎slovenščina‎suomi‎svenska‎Tiếng Việt‎Türkçe‎čeština‎Ελληνικά‎български‎русский‎српски‎українська‎‏עברית‏العربيةहिन्दी‎ไทย‎中文（简体）‎中文（繁體）‎中文（香港）‎日本語‎한국어‎ English‎
+Search
+Clear search
+Close search
+Google apps
+Main menu
+5265364935281692177
+true
+Search Help Center
+true
+true
+true
+true
+true
+true
+73067
+false
+false
+true
+true
+false
+false

@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "benchmark-abcd-sales-brand-lift",
+    "path": "claims/benchmark-abcd-sales-brand-lift.md",
+    "sha256": "a58f13761740003eecf29a9d33d95cbacacd0d89038e7174ce3d16bfdc8b9b44",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "benchmark-compositor-transform-fps",
+    "path": "claims/benchmark-compositor-transform-fps.md",
+    "sha256": "7dedd18af29ddfdc3103f9fd63e0ec3dd7b30f0d77a0d06d519f7841d883555a",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "web-dev-articles-animations-guide"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "benchmark-cta-placement-quarters",
+    "path": "claims/benchmark-cta-placement-quarters.md",
+    "sha256": "40474f5a02105e72327117e906129f41cf7e58ba81bda73f9641e41459de0fd5",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-optimal-video-length"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "benchmark-video-length-engagement",
+    "path": "claims/benchmark-video-length-engagement.md",
+    "sha256": "b1bd4ba4b62301289d90f66b6303d5d9180c0ab452976a63681082e0424b0a65",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-optimal-video-length"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-vidyard-com-business-video-benchmarks"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "brand-early-integration",
+    "path": "claims/brand-early-integration.md",
+    "sha256": "5d73ba190d285a6c4881975a68b3a429ae7cf49777896974046bc2f758986e43",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "hook-and-attention-retention"
+      },
+      {
+        "link_type": "contradicts",
+        "source_id": "failure-slow-logo-intro"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "captions-sound-off-comprehension",
+    "path": "claims/captions-sound-off-comprehension.md",
+    "sha256": "1f469e420fa12355f0d1b2ac550cf3e17f0e68263683528404dab0238d604922",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-w3-org-wai-wcag22-understanding-captions-prerecorded"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "comparison-format-length-tradeoff",
+    "path": "claims/comparison-format-length-tradeoff.md",
+    "sha256": "38f2efa9987ef367e408fa0afea8da87401a703a3558c83c349e6de8a753cd2a",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "blog-hubspot-com-marketing-demo-video"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-vidyard-com-business-video-benchmarks"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-autoplay-uncontrolled-motion",
+    "path": "claims/failure-autoplay-uncontrolled-motion.md",
+    "sha256": "b0fee26ef23e4390b4b93bf9391e6a925e7e8206636a4a96ea50ba9ceeda7477",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-w3-org-wai-wcag22-understanding-pause-stop-hide-html"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-competing-focal-points",
+    "path": "claims/failure-competing-focal-points.md",
+    "sha256": "b19c624006e3c1d543795c82600eda8bb3c8afdbd569d0c0e87585c95c6b4e37",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-von-restorff-effect"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-visual-hierarchy-ux-definition"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "visual-hierarchy-and-focal-point"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-excessive-motion-vestibular",
+    "path": "claims/failure-excessive-motion-vestibular.md",
+    "sha256": "201cd1a8a9a2120ddd90df6c1d66c15192e88f9369c37393c09008991d3587b1",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-w3-org-wai-wcag22-understanding-animation-from"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-animation-purpose-ux"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "developer-mozilla-org-en-us-docs-web-css-media-prefers"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      }
+    ],
+    "source_count": 3,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-slow-logo-intro",
+    "path": "claims/failure-slow-logo-intro.md",
+    "sha256": "b1ce6566902b1ee292379f6c500a0f914766716ccd52540e4755e05a19fb4479",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      },
+      {
+        "link_type": "contradicts",
+        "target_id": "brand-early-integration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "hook-and-attention-retention"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "focal-point-single-emphasis",
+    "path": "claims/focal-point-single-emphasis.md",
+    "sha256": "21dd406a0adeb4ced5bae264b2b86d199a23d278e6d84f74726d491a64046245",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-von-restorff-effect"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-visual-hierarchy-ux-definition"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "visual-hierarchy-and-focal-point"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "gestalt-proximity-grouping",
+    "path": "claims/gestalt-proximity-grouping.md",
+    "sha256": "a303714dec42e534d2463ea7b4727676dca203b7083360f4d03b560f5dadadbc",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-law-of-proximity"
+      },
+      {
+        "link_type": "about",
+        "target_id": "visual-hierarchy"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "visual-hierarchy-and-focal-point"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "hook-first-seconds-retention",
+    "path": "claims/hook-first-seconds-retention.md",
+    "sha256": "02419dde0f7fdd0f0d3ef3d10a78ec64cc1a0cd339ff89424ae8b84bd9f2987d",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-vidyard-com-business-video-benchmarks"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "hook-and-attention-retention"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "hook-jump-into-action",
+    "path": "claims/hook-jump-into-action.md",
+    "sha256": "2fa7de167cc2e439689524f3ad7a13926483b29f5c2183334f94c49eac9ad029",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "hook-and-attention-retention"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "motion-duration-scales-with-distance",
+    "path": "claims/motion-duration-scales-with-distance.md",
+    "sha256": "1963f3168f1308386bd20b2117a39904504bedffb68665ea8a68b2101e549ffc",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-smashingmagazine-com-2019-02-animation-design-system"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "motion-duration-timing-window",
+    "path": "claims/motion-duration-timing-window.md",
+    "sha256": "56fd7adb667751e60a2d180e4e0e03227a8567f3a44879915d21c4077e0dd5cf",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-animation-duration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "motion-easing-natural-physics",
+    "path": "claims/motion-easing-natural-physics.md",
+    "sha256": "78f07d2c063ec0cecb561645a3f4a9a0407914093dd46825572174b576f51e2d",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-animation-duration"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "www-smashingmagazine-com-2019-02-animation-design-system"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "motion-purpose-state-and-focus",
+    "path": "claims/motion-purpose-state-and-focus.md",
+    "sha256": "dd00cad61e4b04e08a43d3fa27744cb16cd98ad418042362575c7a62c0e3519a",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-animation-purpose-ux"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "motion-design-and-choreography"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "narrative-conversational-script-pacing",
+    "path": "claims/narrative-conversational-script-pacing.md",
+    "sha256": "e71677656b5b0c524f052572c50f41d87d7dc1d49e8884e00a0c71493f7cfac7",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-wistias-scripting-tips"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "blog-hubspot-com-marketing-demo-video"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "narrative-cta-multimodal-clarity",
+    "path": "claims/narrative-cta-multimodal-clarity.md",
+    "sha256": "feea5f9a8b0ab3ba2bebbbc5df8bf4d318105b47776bb4a93bea6546e99a74ab",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "narrative-single-focused-message",
+    "path": "claims/narrative-single-focused-message.md",
+    "sha256": "ac6779999932d1c2101cf870be750525b3361ea2db9d1861b2cfe4d95360cdad",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "narrative-value-before-features",
+    "path": "claims/narrative-value-before-features.md",
+    "sha256": "6b3cead82a51ddf7e7a3410b119610d1568ca725a6fc855b1cde2685efa046fc",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wyzowl-com-video-marketing-statistics"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "narrative-structure-and-product-demo"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pacing-fractal-rhythm-variation",
+    "path": "claims/pacing-fractal-rhythm-variation.md",
+    "sha256": "a3c462d42ab6b1f3869ba4e9bb98e0404b3a007367596b6a3efc5d074d0c8a13",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc3485803"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pacing-macro-arc-modulation",
+    "path": "claims/pacing-macro-arc-modulation.md",
+    "sha256": "93ad6a7e2b6aa8a1ddc51b6a3d23c37c6cc20d5add0f7c722994e7fb5b7399f7",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5256470"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pacing-shot-length-cognitive-load",
+    "path": "claims/pacing-shot-length-cognitive-load.md",
+    "sha256": "0e518469d71bc1b527944d57682e11a2c36f0c52a4179caad43a0d7115264fef",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5256470"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-hicks-law"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "retention-body-drop-failure",
+    "path": "claims/retention-body-drop-failure.md",
+    "sha256": "377dfd9ca57260972415b3784ad2f5fbbe158fda839bf467b289cc50e3370a2e",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "hook-and-attention-retention"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "rubric-squint-test-verification",
+    "path": "claims/rubric-squint-test-verification.md",
+    "sha256": "fa1d51a0e8c821e5589ccb7aeaab7258d2552b2e2b730c389dde05c41df5899d",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-visual-hierarchy-ux-definition"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "visual-hierarchy-scale-and-contrast-limits",
+    "path": "claims/visual-hierarchy-scale-and-contrast-limits.md",
+    "sha256": "b3e856ffd244ba54ab5bbdd259df18e5679827909f9e428a6b2ca85bf2fc6b9a",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-visual-hierarchy-ux-definition"
+      },
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      },
+      {
+        "link_type": "about",
+        "target_id": "visual-hierarchy"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "visual-hierarchy-and-focal-point"
+      }
+    ],
+    "source_count": 2,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "attention-hook",
+    "path": "entities/attention-hook.md",
+    "sha256": "0bfbdc79057f79e5e910632f5e664bc2fe3c532cb349cc1e9552c5a86abced8e",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "benchmark-abcd-sales-brand-lift"
+      },
+      {
+        "link_type": "about",
+        "source_id": "brand-early-integration"
+      },
+      {
+        "link_type": "about",
+        "source_id": "failure-slow-logo-intro"
+      },
+      {
+        "link_type": "about",
+        "source_id": "hook-and-attention-retention"
+      },
+      {
+        "link_type": "about",
+        "source_id": "hook-first-seconds-retention"
+      },
+      {
+        "link_type": "about",
+        "source_id": "hook-jump-into-action"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-single-focused-message"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-value-before-features"
+      },
+      {
+        "link_type": "about",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 11
+  },
+  {
+    "id": "audio-and-captions",
+    "path": "entities/audio-and-captions.md",
+    "sha256": "43579fe6e1100f40e6812bed823185ee51fc2f3b211bb420de23701b5acff5bd",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "benchmark-cta-placement-quarters"
+      },
+      {
+        "link_type": "about",
+        "source_id": "captions-sound-off-comprehension"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-conversational-script-pacing"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-cta-multimodal-clarity"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 6
+  },
+  {
+    "id": "focal-point",
+    "path": "entities/focal-point.md",
+    "sha256": "fb1df3210d1630dae0c593645608b47b08f989e785465e9828fc96b14f34a8ed",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "failure-competing-focal-points"
+      },
+      {
+        "link_type": "about",
+        "source_id": "focal-point-single-emphasis"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "about",
+        "source_id": "rubric-squint-test-verification"
+      },
+      {
+        "link_type": "about",
+        "source_id": "visual-hierarchy-and-focal-point"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 6
+  },
+  {
+    "id": "motion-choreography",
+    "path": "entities/motion-choreography.md",
+    "sha256": "37ebedcafcd17a45e8fb338d94d17bc33fe30f8170604b2406b6df7dbe991041",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "benchmark-compositor-transform-fps"
+      },
+      {
+        "link_type": "about",
+        "source_id": "failure-autoplay-uncontrolled-motion"
+      },
+      {
+        "link_type": "about",
+        "source_id": "failure-excessive-motion-vestibular"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-duration-scales-with-distance"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-duration-timing-window"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-easing-natural-physics"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-purpose-state-and-focus"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 9
+  },
+  {
+    "id": "pacing-and-rhythm",
+    "path": "entities/pacing-and-rhythm.md",
+    "sha256": "e7dc407ac3a8b46d97ee61c6c51eaf1a2a6d1bb478a057fba5f0f500bd5baf54",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "benchmark-video-length-engagement"
+      },
+      {
+        "link_type": "about",
+        "source_id": "comparison-format-length-tradeoff"
+      },
+      {
+        "link_type": "about",
+        "source_id": "hook-and-attention-retention"
+      },
+      {
+        "link_type": "about",
+        "source_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "about",
+        "source_id": "pacing-fractal-rhythm-variation"
+      },
+      {
+        "link_type": "about",
+        "source_id": "pacing-macro-arc-modulation"
+      },
+      {
+        "link_type": "about",
+        "source_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "about",
+        "source_id": "pacing-shot-length-cognitive-load"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "about",
+        "source_id": "retention-body-drop-failure"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 10
+  },
+  {
+    "id": "visual-hierarchy",
+    "path": "entities/visual-hierarchy.md",
+    "sha256": "57c14ea21497005d2b5a5106da4530591b3afe01d494f5982a93c8e983f03cd7",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "video-element",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "gestalt-proximity-grouping"
+      },
+      {
+        "link_type": "about",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "about",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "about",
+        "source_id": "visual-hierarchy-and-focal-point"
+      },
+      {
+        "link_type": "about",
+        "source_id": "visual-hierarchy-scale-and-contrast-limits"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 5
+  },
+  {
+    "id": "hook-and-attention-retention",
+    "path": "hook-and-attention-retention.md",
+    "sha256": "864b3f0f925a5bdd425bbe1d63423b0bb1148df47188a5bb0add931613568ea2",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "concept",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "Thi\u1ebft k\u1ebf 5 gi\u00e2y \u0111\u1ea7u c\u1ee7a video gi\u1edbi thi\u1ec7u s\u1ea3n ph\u1ea9m ho\u1eb7c ch\u1ea9n \u0111o\u00e1n nguy\u00ean nh\u00e2n ng\u01b0\u1eddi xem tho\u00e1t s\u1edbm."
+    ],
+    "description": "Ph\u00e2n t\u00edch 2%-5 gi\u00e2y m\u1edf \u0111\u1ea7u (the nose), drop-off \u1edf ph\u1ea7n th\u00e2n (the body), c\u00e1ch v\u00e0o th\u1eb3ng tr\u1ecdng t\u00e2m v\u00e0 x\u1eed l\u00fd m\u00e2u thu\u1eabn logo intro theo k\u00eanh ph\u00e2n ph\u1ed1i.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "hook-first-seconds-retention"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "hook-jump-into-action"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "brand-early-integration"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-slow-logo-intro"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "retention-body-drop-failure"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "narrative-structure-and-product-demo"
+      }
+    ],
+    "source_count": 3,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "motion-design-and-choreography",
+    "path": "motion-design-and-choreography.md",
+    "sha256": "36915c863d77036e9766b612c476cb115c92e4889caa26656943aef541078227",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "Thi\u1ebft k\u1ebf animation cho UI showcase, zoom/pan m\u00e0n h\u00ecnh s\u1ea3n ph\u1ea9m ho\u1eb7c ki\u1ec3m tra \u0111\u1ed9 m\u01b0\u1ee3t v\u00e0 an to\u00e0n th\u1ecb gi\u00e1c."
+    ],
+    "description": "H\u01b0\u1edbng d\u1eabn ch\u1ecdn \u0111\u01b0\u1eddng cong easing t\u1ef1 nhi\u00ean, khung th\u1eddi gian 100-500 ms theo qu\u00e3ng di chuy\u1ec3n, t\u1ed1i \u01b0u compositor transform/opacity v\u00e0 ph\u00f2ng tr\u00e1nh l\u1ed7i r\u1ed1i lo\u1ea1n ti\u1ec1n \u0111\u00ecnh.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "motion-easing-natural-physics"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "motion-duration-timing-window"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "motion-duration-scales-with-distance"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "motion-purpose-state-and-focus"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "benchmark-compositor-transform-fps"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-excessive-motion-vestibular"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      },
+      {
+        "link_type": "about",
+        "target_id": "visual-hierarchy"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "visual-hierarchy-and-focal-point"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "pacing-rhythm-and-shot-duration"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "narrative-structure-and-product-demo",
+    "path": "narrative-structure-and-product-demo.md",
+    "sha256": "5aa79b61628bff5aec17faa27006350afb2f3b33a08dc749448099082b5fba97",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "Vi\u1ebft k\u1ecbch b\u1ea3n video gi\u1edbi thi\u1ec7u s\u1ea3n ph\u1ea9m SaaS/app, d\u00e0n \u00fd demo t\u00ednh n\u0103ng v\u00e0 xu\u1ea5t b\u1ea3n video xem \u0111\u01b0\u1ee3c khi t\u1eaft ti\u1ebfng."
+    ],
+    "description": "C\u00e1ch t\u1ed5 ch\u1ee9c 1 th\u00f4ng \u0111i\u1ec7p tr\u1ecdng t\u00e2m, vi\u1ebft tho\u1ea1i h\u1ed9i tho\u1ea1i tr\u00e1nh thu\u1eadt ng\u1eef r\u01b0\u1eddm r\u00e0, \u0111\u1ed3ng b\u1ed9 CTA \u0111a k\u00eanh (h\u00ecnh + ti\u1ebfng) v\u00e0 thi\u1ebft k\u1ebf ph\u1ee5 \u0111\u1ec1/captions kh\u00f4ng che UI.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "narrative-value-before-features"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "narrative-single-focused-message"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "narrative-conversational-script-pacing"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "narrative-cta-multimodal-clarity"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "benchmark-cta-placement-quarters"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "captions-sound-off-comprehension"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "hook-and-attention-retention"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pacing-rhythm-and-shot-duration",
+    "path": "pacing-rhythm-and-shot-duration.md",
+    "sha256": "06ce05dd4433dfb60d70b75a5c33ff4f863c0d20a7812995d52b5df68077ac07",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "concept",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "Quy\u1ebft \u0111\u1ecbnh th\u1eddi l\u01b0\u1ee3ng t\u1eebng c\u1ea3nh, nh\u1ecbp c\u1eaft d\u1ef1ng, t\u1ed1c \u0111\u1ed9 tr\u00ecnh b\u00e0y UI v\u00e0 t\u1ed5ng \u0111\u1ed9 d\u00e0i video gi\u1edbi thi\u1ec7u s\u1ea3n ph\u1ea9m."
+    ],
+    "description": "C\u01a1 ch\u1ebf \u0111i\u1ec1u khi\u1ec3n ch\u00fa \u00fd b\u1eb1ng \u0111\u1ed9 d\u00e0i shot, nh\u1ecbp bi\u1ebfn thi\u00ean 1/f theo h\u1ed3i k\u1ecbch b\u1ea3n, gi\u1edbi h\u1ea1n t\u1ea3i nh\u1eadn th\u1ee9c (Hick's Law) v\u00e0 benchmark \u0111\u1ed9 d\u00e0i video theo t\u1ef7 l\u1ec7 xem h\u1ebft.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "pacing-shot-length-cognitive-load"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "pacing-fractal-rhythm-variation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "pacing-macro-arc-modulation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "benchmark-video-length-engagement"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "product-video-quality-rubric",
+    "path": "product-video-quality-rubric.md",
+    "sha256": "1afc24c0e0a4e02a9dfd43cf9f1d736384af85197680391c5b0c002b3f002085",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "comparison",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "Ch\u1ecdn \u0111\u1ecbnh d\u1ea1ng video ph\u00f9 h\u1ee3p m\u1ee5c ti\u00eau ph\u1ec5u chuy\u1ec3n \u0111\u1ed5i ho\u1eb7c ch\u1ea5m \u0111i\u1ec3m, review b\u1ea3n d\u1ef1ng video s\u1ea3n ph\u1ea9m tr\u01b0\u1edbc khi publish."
+    ],
+    "description": "So s\u00e1nh \u0111\u00e1nh \u0111\u1ed5i gi\u1eefa Social Teaser (<60s), Landing-Page Product Demo (1-3 ph\u00fat) v\u00e0 Deep Walkthrough (5+ ph\u00fat), c\u00f9ng b\u1ed9 ti\u00eau ch\u00ed ki\u1ec3m \u0111\u1ecbnh ch\u1ea5t l\u01b0\u1ee3ng tr\u01b0\u1edbc khi xu\u1ea5t b\u1ea3n.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "benchmark-abcd-sales-brand-lift"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "comparison-format-length-tradeoff"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-autoplay-uncontrolled-motion"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "rubric-squint-test-verification"
+      },
+      {
+        "link_type": "about",
+        "target_id": "attention-hook"
+      },
+      {
+        "link_type": "about",
+        "target_id": "visual-hierarchy"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      },
+      {
+        "link_type": "about",
+        "target_id": "pacing-and-rhythm"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-choreography"
+      },
+      {
+        "link_type": "about",
+        "target_id": "audio-and-captions"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "hook-and-attention-retention"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "visual-hierarchy-and-focal-point"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "narrative-structure-and-product-demo"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "visual-hierarchy-and-focal-point"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "pacing-rhythm-and-shot-duration"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "benchmark-video-length-engagement"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "hook-jump-into-action"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "focal-point-single-emphasis"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "pacing-shot-length-cognitive-load"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "motion-easing-natural-physics"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "narrative-single-focused-message"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "captions-sound-off-comprehension"
+      }
+    ],
+    "links_in": [],
+    "source_count": 9,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
+    "id": "blog-hubspot-com-marketing-demo-video",
+    "path": "sources/blog-hubspot-com-marketing-demo-video.md",
+    "sha256": "92bebcfe0bbc11fdd1f1c002e9d283e21d5cd0305819162422c434788b0fb98b",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "comparison-format-length-tradeoff"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "narrative-conversational-script-pacing"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "developer-mozilla-org-en-us-docs-web-css-media-prefers",
+    "path": "sources/developer-mozilla-org-en-us-docs-web-css-media-prefers.md",
+    "sha256": "5931762e14e875853e52a224fe6d8fb1a9875b95ae2479e27a4155b70670ef1c",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-excessive-motion-vestibular"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "lawsofux-com-hicks-law",
+    "path": "sources/lawsofux-com-hicks-law.md",
+    "sha256": "2c8407357348d18dafae720baf9f3795c1213d629dd5a4007fbd6c21255f2f84",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "pacing-shot-length-cognitive-load"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "lawsofux-com-law-of-proximity",
+    "path": "sources/lawsofux-com-law-of-proximity.md",
+    "sha256": "f875413fda52bd01c0ece32317ce641ac439fa5124ebdb1e9007a0fae14be026",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "gestalt-proximity-grouping"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "lawsofux-com-von-restorff-effect",
+    "path": "sources/lawsofux-com-von-restorff-effect.md",
+    "sha256": "e9e86349b802cec0a47d2f1edd0dea14a2eb4558b0bd6ae045389a82b2d51433",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-competing-focal-points"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "focal-point-single-emphasis"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc3485803",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc3485803.md",
+    "sha256": "57609ad0e0b8b4fadc33c9cc81f6e824045a91e7a8116f77e94376ecde162226",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "pacing-fractal-rhythm-variation"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc5256470",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc5256470.md",
+    "sha256": "8541f22796ac181a137537e75b665f555add0fe00dbbe455b3a55fc146cde8f9",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "pacing-macro-arc-modulation"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "pacing-shot-length-cognitive-load"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "support-google-com-google-ads-answer-14783551",
+    "path": "sources/support-google-com-google-ads-answer-14783551.md",
+    "sha256": "d68460fd172d28088a3dbd8a66ce1d2a67d63294a49d0e0a7a3ab851a220eb6c",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "benchmark-abcd-sales-brand-lift"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "brand-early-integration"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "hook-jump-into-action"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "narrative-cta-multimodal-clarity"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "narrative-single-focused-message"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "visual-hierarchy-scale-and-contrast-limits"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 6
+  },
+  {
+    "id": "web-dev-articles-animations-guide",
+    "path": "sources/web-dev-articles-animations-guide.md",
+    "sha256": "b1a2837bef1e5f6adfddcbc956e1c6e6653b044a4e39903b6fc1f79e6507087c",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "benchmark-compositor-transform-fps"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wistia-com-blog-optimal-video-length",
+    "path": "sources/wistia-com-blog-optimal-video-length.md",
+    "sha256": "4fc57e873d0164c4b7b171399b2fd73df0cdd607ece1dd3c3b7ef3f1c1412043",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "benchmark-cta-placement-quarters"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "benchmark-video-length-engagement"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wistia-com-blog-understanding-audience-retention",
+    "path": "sources/wistia-com-blog-understanding-audience-retention.md",
+    "sha256": "593553233f8dcb1888e52009b57ea6730c663761eb70c6023fa8ed83e327a914",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-slow-logo-intro"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "hook-first-seconds-retention"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "hook-jump-into-action"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "retention-body-drop-failure"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "wistia-com-blog-wistias-scripting-tips",
+    "path": "sources/wistia-com-blog-wistias-scripting-tips.md",
+    "sha256": "edb25f2afb69b7706359e8e58f538ee548eef45c9741746ed829fc275c850d70",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "narrative-conversational-script-pacing"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-nngroup-com-articles-animation-duration",
+    "path": "sources/www-nngroup-com-articles-animation-duration.md",
+    "sha256": "fecd55c1ab165b891cf9ad2e55d61496491e659f120deeb602f2e02d30eaecd0",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "motion-duration-timing-window"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "motion-easing-natural-physics"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "www-nngroup-com-articles-animation-purpose-ux",
+    "path": "sources/www-nngroup-com-articles-animation-purpose-ux.md",
+    "sha256": "477259802b3dd66b55081f912d6c50b372e9e898e23d931ce0e3d12cfd9df00f",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-excessive-motion-vestibular"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "motion-purpose-state-and-focus"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "www-nngroup-com-articles-visual-hierarchy-ux-definition",
+    "path": "sources/www-nngroup-com-articles-visual-hierarchy-ux-definition.md",
+    "sha256": "dfee64151fb0be3db758162482f8b103d6d2792a983e8888e61d43da3963c84d",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-competing-focal-points"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "focal-point-single-emphasis"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "rubric-squint-test-verification"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "visual-hierarchy-scale-and-contrast-limits"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "www-smashingmagazine-com-2019-02-animation-design-system",
+    "path": "sources/www-smashingmagazine-com-2019-02-animation-design-system.md",
+    "sha256": "10bfcb12fb3b1fe7ff9bd4c1d92319aa7fbf0d66b3ee42c76a3a7a9334cfdcb8",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "motion-duration-scales-with-distance"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "motion-easing-natural-physics"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "www-vidyard-com-business-video-benchmarks",
+    "path": "sources/www-vidyard-com-business-video-benchmarks.md",
+    "sha256": "30c0ad19615fb13bffca4a53d775040e9d0a7615fd45ec48b6f0fafac2f89512",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "benchmark-video-length-engagement"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "comparison-format-length-tradeoff"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "hook-first-seconds-retention"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "www-w3-org-wai-wcag22-understanding-animation-from",
+    "path": "sources/www-w3-org-wai-wcag22-understanding-animation-from.md",
+    "sha256": "0b7fb7b7105c7546da53a053e10db12f1e476632bafe087e140b0459a43c956f",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-excessive-motion-vestibular"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-w3-org-wai-wcag22-understanding-captions-prerecorded",
+    "path": "sources/www-w3-org-wai-wcag22-understanding-captions-prerecorded.md",
+    "sha256": "86ab468641788f0dfb46f0e0570fbcdc495421b81e52cfb380f4e8929500138f",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "captions-sound-off-comprehension"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-w3-org-wai-wcag22-understanding-pause-stop-hide-html",
+    "path": "sources/www-w3-org-wai-wcag22-understanding-pause-stop-hide-html.md",
+    "sha256": "41f00bf2f87814622850c10bcfe60068623028c1e29cc04e113cac07b4a068b4",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-autoplay-uncontrolled-motion"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wyzowl-com-video-marketing-statistics",
+    "path": "sources/wyzowl-com-video-marketing-statistics.md",
+    "sha256": "85f90a4ca8631119dc6f57ce76a562b23f50a77102324f381cadfaf2f1142158",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "narrative-value-before-features"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "visual-hierarchy-and-focal-point",
+    "path": "visual-hierarchy-and-focal-point.md",
+    "sha256": "0cd14ac6ca181849eea137c1634c3d76501a0db35953a2d5acb2794f204e929c",
+    "ontology_sha256": "5a075559456dd9185e99594031887892e730f304590108d965f7932d14a41673",
+    "object_type": "concept",
+    "superseded_by": null,
+    "domain": "product-video-craft",
+    "trust_tier": "draft",
+    "when": [
+      "B\u1ed1 c\u1ee5c khung h\u00ecnh demo s\u1ea3n ph\u1ea9m, n\u1ed5i b\u1eadt v\u00f9ng UI tr\u1ecdng t\u00e2m v\u00e0 lo\u1ea1i b\u1ecf nhi\u1ec5u th\u1ecb gi\u00e1c c\u1ea1nh tranh."
+    ],
+    "description": "Nguy\u00ean l\u00fd t\u1ea1o 1 focal point r\u00f5 r\u00e0ng qua t\u01b0\u01a1ng ph\u1ea3n s\u1eafc \u0111\u1ed9/b\u00e3o h\u00f2a, gi\u1edbi h\u1ea1n 3 m\u1ee9c t\u01b0\u01a1ng ph\u1ea3n, hi\u1ec7u \u1ee9ng Von Restorff, quy lu\u1eadt Proximity v\u00e0 ki\u1ec3m tra b\u1eb1ng Squint Test.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "focal-point-single-emphasis"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "visual-hierarchy-scale-and-contrast-limits"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "gestalt-proximity-grouping"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-competing-focal-points"
+      },
+      {
+        "link_type": "about",
+        "target_id": "visual-hierarchy"
+      },
+      {
+        "link_type": "about",
+        "target_id": "focal-point"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "product-video-quality-rubric"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "motion-design-and-choreography"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "product-video-quality-rubric"
+      }
+    ],
+    "source_count": 3,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  }
+]

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Act 1 Motion Video Preview — DSN Roastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --raised: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #b83f0a;
+      --accent-soft: #fff5ef;
+      --accent-border: #f2c4ae;
+      --success: #15803d;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .scene.is-active {
+      display: block;
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .cutout {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 34px rgba(9, 9, 11, 0.10));
+      will-change: transform, opacity;
+    }
+
+    /* ==================== SCENE 1.1: DESK + MACRO AI PROMPT ==================== */
+    #s11-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.08);
+    }
+
+    #s11-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1260px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .s11-bar {
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #ffffff;
+    }
+
+    .s11-prompt-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      min-height: 40px;
+    }
+
+    #s11-caret {
+      display: inline-block;
+      width: 3px;
+      height: 32px;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: -5px;
+    }
+
+    #s11-btn {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 26px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    #s11-result {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+      will-change: opacity, transform;
+    }
+
+    .s11-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .s11-col {
+      padding: 28px 30px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s11-col:last-child { border-right: 0; }
+
+    .s11-col small {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: #a1a1aa;
+    }
+
+    .s11-col strong {
+      font-size: 28px;
+      font-weight: 600;
+      color: #71717a;
+      letter-spacing: -0.02em;
+    }
+
+    .s11-col .dash-row {
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 2px dashed #d4d4d8;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: #a1a1aa;
+    }
+
+    .s11-foot {
+      padding: 18px 32px;
+      background: var(--accent-soft);
+      border-top: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .s11-foot span.tag {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.04em;
+    }
+
+    #s11-cursor {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      left: 0;
+      top: 0;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(9, 9, 11, 0.28));
+      will-change: transform, opacity;
+    }
+
+    #s11-ripple {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      border: 3px solid var(--accent);
+      pointer-events: none;
+      z-index: 19;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* ==================== SCENE 1.2: EDITORIAL PAPER + CUTOUTS + KINETIC TYPE ==================== */
+    #s12-type {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      z-index: 10;
+      width: 1320px;
+    }
+
+    #s12-line1 {
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--ink);
+      will-change: transform, opacity;
+    }
+
+    #s12-line2 {
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--accent);
+      will-change: transform, opacity;
+    }
+
+    #s12-ghost {
+      position: absolute;
+      left: 140px;
+      bottom: 104px;
+      background: #ffffff;
+      border: 2px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 18px 28px;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 500;
+      color: #a1a1aa;
+      will-change: transform, opacity;
+    }
+
+    /* ==================== SCENE 1.3: CAFE PHOTO + STACCATO MACRO NOTE BUBBLES ==================== */
+    #s13-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.14);
+    }
+
+    #s13-stamp {
+      position: absolute;
+      left: 54px;
+      top: 48px;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: rgba(9, 9, 11, 0.84);
+      padding: 12px 24px;
+      border-radius: 8px;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    .macro-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 24px 32px;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 12;
+      will-change: transform, opacity;
+    }
+
+    .macro-bubble .mb-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+    }
+
+    .macro-bubble .mb-text {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .macro-bubble .mb-text .acc { color: var(--accent); }
+
+    /* ==================== SCENE 1.4: RADIAL COLLAGE + CENTER PUNCH ==================== */
+    #s14-lines {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    .s14-chip {
+      position: absolute;
+      background: #ffffff;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px 26px;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 8;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .s14-chip.is-warn {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .s14-chip.is-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    #s14-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #s14-w1 {
+      font-size: 120px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      color: var(--ink);
+      will-change: transform, opacity;
+    }
+
+    #s14-w2 {
+      font-size: 76px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--accent);
+      will-change: transform, opacity;
+    }
+
+    /* Interactive Preview Bar (hidden during ?export=1) */
+    #preview-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: rgba(9, 9, 11, 0.88);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      z-index: 999;
+    }
+    body.is-export #preview-bar { display: none !important; }
+    #preview-bar button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #preview-bar input[type="range"] { width: 320px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+
+    <!-- ==================== S1.1: DESK PHOTO + MACRO AI PROMPT ==================== -->
+    <section class="scene" id="scene-11">
+      <img class="bg-photo" id="s11-bg" src="assets/act1/photo-designer-desk.jpg" alt="" />
+      <div id="s11-scrim"></div>
+
+      <div id="s11-card">
+        <div class="s11-bar">
+          <div class="s11-prompt-wrap">
+            <svg width="32" height="32" viewBox="0 0 256 256" fill="#b83f0a"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
+            <span id="s11-typed"></span><span id="s11-caret"></span>
+          </div>
+          <div id="s11-btn">Tạo ↵</div>
+        </div>
+        <div id="s11-result">
+          <div class="s11-grid">
+            <div class="s11-col" id="s11-c1">
+              <small>S1</small>
+              <strong>Đặt hàng</strong>
+              <div class="dash-row">Hậu trường: —</div>
+            </div>
+            <div class="s11-col" id="s11-c2">
+              <small>S2</small>
+              <strong>Sản xuất</strong>
+              <div class="dash-row">Hậu trường: —</div>
+            </div>
+            <div class="s11-col" id="s11-c3">
+              <small>S3</small>
+              <strong>Giao hàng</strong>
+              <div class="dash-row">Hậu trường: —</div>
+            </div>
+          </div>
+          <div class="s11-foot" id="s11-foot">
+            <span>Mẫu chung · Không có dữ liệu vận hành thật</span>
+            <span class="tag">AI GENERIC</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s11-ripple"></div>
+      <svg id="s11-cursor" viewBox="0 0 24 24" fill="none">
+        <path d="M5 3L19 12L12 13.5L9 20L5 3Z" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <!-- ==================== S1.2: EDITORIAL PAPER + CUTOUTS + KINETIC TYPE ==================== -->
+    <section class="scene" id="scene-12">
+      <img class="cutout" id="s12-kb" src="assets/act1/cutout-keyboard.png" style="width: 470px; left: 110px; top: 82px;" alt="" />
+      <img class="cutout" id="s12-cf" src="assets/act1/cutout-coffee.png" style="width: 270px; right: 170px; top: 68px;" alt="" />
+      <img class="cutout" id="s12-bg" src="assets/act1/cutout-bag.png" style="width: 300px; right: 140px; bottom: 56px;" alt="" />
+      <div id="s12-ghost">SLA: — &nbsp;·&nbsp; Hao hụt: — &nbsp;·&nbsp; QC: —</div>
+
+      <div id="s12-type">
+        <div id="s12-line1">Chỉ ra lý thuyết.</div>
+        <div id="s12-line2">Thiếu hết vận hành sống.</div>
+      </div>
+    </section>
+
+    <!-- ==================== S1.3: CAFE PHOTO + STACCATO MACRO NOTE BUBBLES ==================== -->
+    <section class="scene" id="scene-13">
+      <img class="bg-photo" id="s13-bg" src="assets/act1/photo-cafe-notes.jpg" alt="" />
+      <div id="s13-scrim"></div>
+      <div id="s13-stamp">SAIGON · BUỔI GẶP NGƯỜI THẬT</div>
+
+      <div class="macro-bubble" id="s13-b1" style="left: 64px; top: 185px;">
+        <span class="mb-role"><i class="dot" style="background: var(--success);"></i> QC · Note 01</span>
+        <span class="mb-text">“Nghỉ <span class="acc">24h</span> mới đo Agtron &amp; cupping...”</span>
+      </div>
+
+      <div class="macro-bubble" id="s13-b2" style="right: 68px; top: 112px;">
+        <span class="mb-role"><i class="dot" style="background: var(--accent);"></i> Roaster · Note 02</span>
+        <span class="mb-text">“Hao hụt tối đa <span class="acc">20%</span>, vượt thì rang bù”</span>
+      </div>
+
+      <div class="macro-bubble" id="s13-b3" style="right: 88px; bottom: 68px;">
+        <span class="mb-role"><i class="dot" style="background: var(--ink);"></i> Sale · Note 03</span>
+        <span class="mb-text">“SLA giao <span class="acc">≤ 3 ngày</span> (gồm ~30% buffer)”</span>
+      </div>
+    </section>
+
+    <!-- ==================== S1.4: RADIAL COLLAGE + CENTER PUNCH ==================== -->
+    <section class="scene" id="scene-14">
+      <svg id="s14-lines" viewBox="0 0 1920 1080" fill="none">
+        <path id="s14-p1" d="M280 220 C560 95, 1320 75, 1620 265" stroke="#d4d4d8" stroke-width="3" stroke-dasharray="10 10"/>
+        <path id="s14-p2" d="M230 860 C600 980, 1320 990, 1690 820" stroke="#b83f0a" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
+        <path id="s14-p3" d="M170 440 C290 555, 220 710, 325 835" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
+        <path id="s14-p4" d="M1730 390 C1620 530, 1700 670, 1605 805" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
+      </svg>
+
+      <!-- 4 Physical Cutouts framing corners -->
+      <img class="cutout" id="s14-o1" src="assets/act1/cutout-keyboard.png" style="width: 400px; left: -24px; top: -12px;" alt="" />
+      <img class="cutout" id="s14-o2" src="assets/act1/cutout-coffee.png" style="width: 245px; right: 24px; top: 14px;" alt="" />
+      <img class="cutout" id="s14-o3" src="assets/act1/cutout-notebook.png" style="width: 325px; left: 26px; bottom: -18px;" alt="" />
+      <img class="cutout" id="s14-o4" src="assets/act1/cutout-bag.png" style="width: 295px; right: 24px; bottom: -16px;" alt="" />
+
+      <!-- 6 Scattered Editorial Chips crowding outer rim -->
+      <div class="s14-chip" id="s14-c1" style="left: 485px; top: 58px;"><i class="dot" style="background: var(--success);"></i> 24h nghỉ → Agtron</div>
+      <div class="s14-chip" id="s14-c2" style="right: 355px; top: 68px;"><i class="dot" style="background: var(--accent);"></i> Hao hụt ≤ 20%</div>
+      <div class="s14-chip is-dark" id="s14-c3" style="left: 48px; top: 410px;">Zalo_chat_raw.txt</div>
+      <div class="s14-chip is-dark" id="s14-c4" style="right: 44px; top: 435px;">Pipeline_v3.xlsx</div>
+      <div class="s14-chip is-warn" id="s14-c5" style="left: 448px; bottom: 68px;">Báo giá / Thanh toán: chưa hỏi?</div>
+      <div class="s14-chip" id="s14-c6" style="right: 378px; bottom: 72px;"><i class="dot" style="background: var(--ink);"></i> SLA ≤ 3 ngày</div>
+
+      <div id="s14-center">
+        <div id="s14-w1">Rời rạc.</div>
+        <div id="s14-w2">Rất tốn công.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="preview-bar">
+    <button id="btn-play" type="button">Play</button>
+    <input id="scrubber" type="range" min="0" max="18.768" step="0.016" value="0" />
+    <span id="time-readout">0.00s / 18.77s</span>
+  </div>
+
+  <script>
+    const TIMING = {
+      duration: 18.768,
+      s11: { start: 0.0, end: 5.05, vo: 0.25, click: 3.5 },
+      s12: { start: 5.05, end: 8.75, vo1: 5.13, vo2: 6.7 },
+      s13: { start: 8.75, end: 13.508, vo: 8.87, pop1: 9.511, pop2: 10.844, pop3: 12.081 },
+      s14: { start: 13.508, end: 18.768, vo1: 13.588, vo2: 15.878 }
+    };
+
+    const PROMPT_STR = '“Vẽ Service Blueprint cho nhà rang cà phê”';
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutCubic = (x) => {
+      x = clamp01(x);
+      return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+    };
+    const springPop = (x) => {
+      x = clamp01(x);
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      const c = 1 - Math.exp(-7.5 * x) * Math.cos(10.5 * x);
+      return Math.min(1.06, c);
+    };
+
+    const el = (id) => document.getElementById(id);
+    const sc11 = el('scene-11'), sc12 = el('scene-12'), sc13 = el('scene-13'), sc14 = el('scene-14');
+
+    function setScene(active) {
+      [sc11, sc12, sc13, sc14].forEach((s) => s.classList.toggle('is-active', s === active));
+    }
+
+    function renderS11(t) {
+      setScene(sc11);
+      // Subtle slow Ken Burns settle on oak desk photo
+      const pBg = clamp01(t / TIMING.s11.end);
+      const bgScale = lerp(1.045, 1.0, easeOutCubic(pBg));
+      el('s11-bg').style.transform = `scale(${bgScale.toFixed(4)})`;
+
+      // Card entrance
+      const pCard = springPop((t - 0.08) / 0.42);
+      const cardY = lerp(34, 0, easeOutCubic((t - 0.08) / 0.36));
+      const cardS = lerp(0.95, 1.0, pCard);
+      const cardOp = easeOutCubic((t - 0.04) / 0.22);
+
+      // Result drawer opens right after click
+      const pRes = easeOutCubic((t - TIMING.s11.click) / 0.34);
+      const resH = Math.round(pRes * 320);
+      el('s11-result').style.maxHeight = `${resH}px`;
+      el('s11-result').style.opacity = pRes.toFixed(3);
+      el('s11-card').style.opacity = cardOp.toFixed(3);
+      el('s11-card').style.transform = `translate(-50%, calc(-50% + ${cardY.toFixed(1)}px)) scale(${cardS.toFixed(4)})`;
+
+      // Typing prompt text from 0.14s to 2.35s
+      const pType = clamp01((t - 0.14) / 2.21);
+      const nChars = Math.floor(pType * PROMPT_STR.length);
+      el('s11-typed').textContent = PROMPT_STR.slice(0, nChars);
+      const caretBlink = (Math.floor(t * 2.6) % 2 === 0) || pType < 1;
+      el('s11-caret').style.opacity = (t < TIMING.s11.click && caretBlink) ? '1' : '0';
+
+      // Bezier curved cursor travel dead-center onto Tạo button (2.55s -> 3.46s)
+      const cur = el('s11-cursor');
+      if (t < 2.48) {
+        cur.style.opacity = '0';
+      } else {
+        const pCur = easeInOutCubic((t - 2.55) / 0.91);
+        const curOp = easeOutCubic((t - 2.48) / 0.20);
+        const x0 = 1650, y0 = 860;
+        const cx = 1560, cy = 620;
+        const x1 = 1500, y1 = 540;
+        const u = 1 - pCur;
+        const x = u*u*x0 + 2*u*pCur*cx + pCur*pCur*x1;
+        const y = u*u*y0 + 2*u*pCur*cy + pCur*pCur*y1 - pRes * 119; // stays locked to Tạo button as drawer expands!
+        const clickDip = (t >= TIMING.s11.click && t <= TIMING.s11.click + 0.14) ? 0.88 : 1.0;
+        cur.style.opacity = curOp.toFixed(3);
+        cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${clickDip})`;
+
+        // Button press + Vermilion ripple
+        const btnScale = (t >= TIMING.s11.click && t <= TIMING.s11.click + 0.14) ? 0.93 : 1.0;
+        el('s11-btn').style.transform = `scale(${btnScale})`;
+
+        const rip = el('s11-ripple');
+        if (t >= TIMING.s11.click && t <= TIMING.s11.click + 0.45) {
+          const pr = (t - TIMING.s11.click) / 0.45;
+          rip.style.opacity = (1 - pr).toFixed(3);
+          rip.style.transform = `translate(${(x - 28).toFixed(1)}px, ${(y - 28).toFixed(1)}px) scale(${(0.35 + pr * 1.4).toFixed(3)})`;
+        } else {
+          rip.style.opacity = '0';
+        }
+      }
+
+      // Stagger the 3 hollow columns slightly inside the reveal
+      ['s11-c1', 's11-c2', 's11-c3'].forEach((id, idx) => {
+        const pc = easeOutCubic((t - (TIMING.s11.click + 0.05 + idx * 0.07)) / 0.26);
+        el(id).style.opacity = pc.toFixed(3);
+        el(id).style.transform = `translateY(${lerp(18, 0, pc).toFixed(1)}px)`;
+      });
+    }
+
+    function renderS12(t) {
+      setScene(sc12);
+      const lt = t - TIMING.s12.start;
+
+      // Line 1: "Chỉ ra lý thuyết." — instant presence at frame 0 (no blank flash!)
+      const p1 = springPop((lt + 0.04) / 0.32);
+      const op1 = Math.max(0.25, easeOutCubic((lt + 0.04) / 0.14));
+      el('s12-line1').style.opacity = op1.toFixed(3);
+      el('s12-line1').style.transform = `translateY(${lerp(28, 0, p1).toFixed(1)}px) scale(${lerp(0.94, 1.0, p1).toFixed(4)})`;
+
+      // Line 2: "Thiếu hết vận hành sống."
+      const p2 = springPop((t - TIMING.s12.vo2 + 0.04) / 0.36);
+      const op2 = easeOutCubic((t - TIMING.s12.vo2 + 0.04) / 0.18);
+      el('s12-line2').style.opacity = op2.toFixed(3);
+      el('s12-line2').style.transform = `translateY(${lerp(32, 0, p2).toFixed(1)}px) scale(${lerp(0.94, 1.0, p2).toFixed(4)})`;
+
+      // Cutouts floating gently around edges
+      const drift1 = Math.sin(lt * 2.0) * 8;
+      const drift2 = Math.cos(lt * 1.8) * 9;
+
+      const pKb = springPop((lt - 0.06) / 0.44);
+      el('s12-kb').style.opacity = easeOutCubic((lt - 0.06) / 0.22).toFixed(3);
+      el('s12-kb').style.transform = `translate(${lerp(-90, 0, pKb).toFixed(1)}px, ${(lerp(-50, 0, pKb) + drift1).toFixed(1)}px) rotate(${(-18 + Math.sin(lt*1.3)*1.4).toFixed(2)}deg)`;
+
+      const pCf = springPop((lt - 0.18) / 0.44);
+      el('s12-cf').style.opacity = easeOutCubic((lt - 0.18) / 0.22).toFixed(3);
+      el('s12-cf').style.transform = `translate(${lerp(90, 0, pCf).toFixed(1)}px, ${(lerp(-40, 0, pCf) + drift2).toFixed(1)}px) rotate(${(9 + Math.cos(lt*1.5)*1.5).toFixed(2)}deg)`;
+
+      const pBg = springPop((t - TIMING.s12.vo2 - 0.02) / 0.44);
+      el('s12-bg').style.opacity = easeOutCubic((t - TIMING.s12.vo2 - 0.02) / 0.22).toFixed(3);
+      el('s12-bg').style.transform = `translate(${lerp(80, 0, pBg).toFixed(1)}px, ${(lerp(60, 0, pBg) - drift1).toFixed(1)}px) rotate(${(-10 + Math.sin(lt*1.4)*1.3).toFixed(2)}deg)`;
+
+      const pGh = springPop((t - TIMING.s12.vo2 + 0.06) / 0.42);
+      el('s12-ghost').style.opacity = easeOutCubic((t - TIMING.s12.vo2 + 0.06) / 0.22).toFixed(3);
+      el('s12-ghost').style.transform = `translateY(${lerp(45, 0, pGh).toFixed(1)}px) rotate(3deg)`;
+    }
+
+    function renderS13(t) {
+      setScene(sc13);
+      const lt = t - TIMING.s13.start;
+      const dur = TIMING.s13.end - TIMING.s13.start;
+
+      // Smooth slow push-in on Saigon specialty cafe photo
+      const scale = lerp(1.0, 1.075, easeOutCubic(lt / dur));
+      el('s13-bg').style.transform = `scale(${scale.toFixed(4)})`;
+
+      // Place/time stamp
+      const pSt = easeOutCubic((lt - 0.04) / 0.26);
+      el('s13-stamp').style.opacity = pSt.toFixed(3);
+      el('s13-stamp').style.transform = `translateY(${lerp(-18, 0, pSt).toFixed(1)}px)`;
+
+      // 3 staccato Macro Note Bubbles locked to SFX pop timestamps!
+      const bubbles = [
+        { id: 's13-b1', t0: TIMING.s13.pop1, rot: -1.6 },
+        { id: 's13-b2', t0: TIMING.s13.pop2, rot: 1.8 },
+        { id: 's13-b3', t0: TIMING.s13.pop3, rot: -1.2 },
+      ];
+      bubbles.forEach((b) => {
+        const p = springPop((t - b.t0) / 0.30);
+        const op = easeOutCubic((t - b.t0) / 0.12);
+        const sc = lerp(0.80, 1.0, p);
+        const dy = lerp(24, 0, p);
+        el(b.id).style.opacity = op.toFixed(3);
+        el(b.id).style.transform = `translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${b.rot}deg)`;
+      });
+    }
+
+    function renderS14(t) {
+      setScene(sc14);
+      const lt = t - TIMING.s14.start;
+      const dur = TIMING.s14.end - TIMING.s14.start;
+      // Subtle creeping inward pressure as chaos builds!
+      const squeeze = easeInOutCubic(lt / dur);
+
+      // Center words — instant punch at frame 0 (no blank cream flash!)
+      const pw1 = springPop((lt + 0.05) / 0.30);
+      el('s14-w1').style.opacity = Math.max(0.35, easeOutCubic((lt + 0.05) / 0.14)).toFixed(3);
+      el('s14-w1').style.transform = `scale(${lerp(0.90, 1.0, pw1).toFixed(4)})`;
+
+      const pw2 = springPop((t - TIMING.s14.vo2 + 0.04) / 0.36);
+      el('s14-w2').style.opacity = easeOutCubic((t - TIMING.s14.vo2 + 0.04) / 0.16).toFixed(3);
+      el('s14-w2').style.transform = `translateY(${lerp(28, 0, pw2).toFixed(1)}px) scale(${lerp(0.90, 1.0, pw2).toFixed(4)})`;
+
+      // 4 Physical cutouts snapping in from outer corners
+      const objs = [
+        { id: 's14-o1', delay: 0.04, fx: -140, fy: -110, tx: 22, ty: 16, rot: 12 },
+        { id: 's14-o2', delay: 0.16, fx: 140,  fy: -100, tx: -20, ty: 18, rot: -10 },
+        { id: 's14-o3', delay: 0.28, fx: -140, fy: 120,  tx: 22, ty: -18, rot: 10 },
+        { id: 's14-o4', delay: 0.40, fx: 140,  fy: 120,  tx: -22, ty: -18, rot: 8 },
+      ];
+      objs.forEach((o, i) => {
+        const p = springPop((lt - o.delay) / 0.36);
+        const op = easeOutCubic((lt - o.delay) / 0.16);
+        const x = lerp(o.fx, o.tx * squeeze, p);
+        const y = lerp(o.fy, o.ty * squeeze, p) + Math.sin(lt * 2.2 + i) * 5;
+        el(o.id).style.opacity = op.toFixed(3);
+        el(o.id).style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${o.rot}deg)`;
+      });
+
+      // 6 Editorial chips snapping around the perimeter every 0.18s (synced to SFX!)
+      const chips = [
+        { id: 's14-c1', delay: 0.10, fy: -70, fx: 0, rot: -2.0, sy: 14, sx: 0 },
+        { id: 's14-c2', delay: 0.28, fy: -70, fx: 0, rot: 2.5,  sy: 14, sx: 0 },
+        { id: 's14-c3', delay: 0.46, fy: 0, fx: -120, rot: -4.0, sy: 0, sx: 26 },
+        { id: 's14-c4', delay: 0.64, fy: 0, fx: 120,  rot: 3.0,  sy: 0, sx: -26 },
+        { id: 's14-c5', delay: 0.82, fy: 70, fx: 0, rot: 1.8,  sy: -16, sx: 0 },
+        { id: 's14-c6', delay: 1.00, fy: 70, fx: 0, rot: -2.2, sy: -16, sx: 0 },
+      ];
+      chips.forEach((c) => {
+        const p = springPop((lt - c.delay) / 0.30);
+        const op = easeOutCubic((lt - c.delay) / 0.12);
+        const x = lerp(c.fx, c.sx * squeeze, p);
+        const y = lerp(c.fy, c.sy * squeeze, p);
+        el(c.id).style.opacity = op.toFixed(3);
+        el(c.id).style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${lerp(0.82, 1.0, p).toFixed(4)}) rotate(${c.rot}deg)`;
+      });
+
+      // Dashed connectors fade in cleanly
+      el('s14-lines').style.opacity = easeOutCubic((lt - 0.35) / 0.65).toFixed(3);
+    }
+
+    window.__VIDEO_META__ = TIMING;
+    window.__seekToTime = function(t) {
+      t = Math.max(0, Math.min(TIMING.duration, t));
+      if (t < TIMING.s11.end) renderS11(t);
+      else if (t < TIMING.s12.end) renderS12(t);
+      else if (t < TIMING.s13.end) renderS13(t);
+      else renderS14(t);
+    };
+
+    // Detect ?export=1 mode
+    if (new URLSearchParams(location.search).get('export') === '1') {
+      document.body.classList.add('is-export');
+    } else {
+      const scrubber = el('scrubber');
+      const readout = el('time-readout');
+      const btn = el('btn-play');
+      let playing = false, curT = 0, lastTs = 0;
+
+      function updateUI(t) {
+        window.__seekToTime(t);
+        scrubber.value = t.toFixed(3);
+        readout.textContent = `${t.toFixed(2)}s / ${TIMING.duration.toFixed(2)}s`;
+      }
+      scrubber.addEventListener('input', () => {
+        playing = false;
+        btn.textContent = 'Play';
+        curT = parseFloat(scrubber.value);
+        updateUI(curT);
+      });
+      btn.addEventListener('click', () => {
+        playing = !playing;
+        btn.textContent = playing ? 'Pause' : 'Play';
+        if (playing) {
+          if (curT >= TIMING.duration - 0.05) curT = 0;
+          lastTs = performance.now();
+          requestAnimationFrame(loop);
+        }
+      });
+      function loop(now) {
+        if (!playing) return;
+        curT += (now - lastTs) / 1000;
+        lastTs = now;
+        if (curT >= TIMING.duration) {
+          curT = TIMING.duration;
+          playing = false;
+          btn.textContent = 'Play';
+        }
+        updateUI(curT);
+        if (playing) requestAnimationFrame(loop);
+      }
+      updateUI(0);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractName": "visual-assets-contract",
+  "contractVersion": "1.0.0",
+  "requiredTopLevelKeys": [
+    "meta",
+    "designTokens",
+    "motionGrammar",
+    "assets",
+    "uiLandmarks"
+  ],
+  "meta": {
+    "required": ["contractName", "contractVersion", "slug", "scope", "scriptManifestPath"]
+  },
+  "designTokens": {
+    "required": ["themeMode", "brandOverrideMode", "paletteHex", "fontSans", "fontMono"]
+  },
+  "assetTypes": [
+    "photo",
+    "cutout_png",
+    "live_ui_capture",
+    "svg_icon"
+  ]
+}

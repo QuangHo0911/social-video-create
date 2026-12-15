@@ -1,0 +1,159 @@
+Source-URL: https://wistia.com/blog/optimal-video-length
+Fetched: 2026-12-13T09:05:17+00:00
+
+Skip to content
+Platform
+Platform overview
+Host videos
+Run webinars
+Record videos
+Measure impact
+Wistia’s MCP
+Showcase videos
+IntegrationsViewer data in HubSpot, Marketo, Pardot, and more.Try MochineFix your boring talking head videos.
+Learn
+Blog
+Watch
+Resources
+Customers
+Help center
+Developer docs
+2026 State of Video ReportStrategy insights from 13 million+ videos.
+Pricing
+Watch a demo
+Talk to SalesLog inGet started
+Talk to SalesLog inGet started
+←Back to blog
+←Editing←Video Strategy←Video Distribution
+How to Choose the Right Marketing Video Length for Any Goal
+Ezra Fishman
+Chiara Hoogervorst
+July 1, 2025
+How to Choose the Right Marketing Video Length for Any Goal
+Ezra Fishman
+Chiara Hoogervorst
+July 1, 2025
+Wondering how long your next marketing video should be? It all depends on your goal. A short, snappy video might be just right in one situation. In another, a longer, in-depth video could work better.
+We know that’s not a one-size-fits-all answer, but here’s the good news: We’ve got the data to help you figure it out.
+For our 2026 State of Video Report, we analyzed over 13 million videos uploaded to Wistia and found clear patterns in how video length, type, and placement affect viewer behavior and results.
+What's your marketing goal?
+Goal
+Best length
+Common types of videos
+Raise brand awareness and engage on social
+<1 min
+Promos, product teasers, brand clips
+Educate or explain
+1–5 mins
+How-tos, product demos
+Convert or nurture
+5–30 mins
+Webinars, product walkthroughs, case studies
+Retain or train
+30+ mins
+Full webinars, online courses
+Raise brand awareness and engage on social: <1 minute
+If your goal is to boost visibility and stop the scroll on social media, shorter is better.
+Videos under a minute average a 52% engagement rate. That means viewers typically watch half of the video’s total length. That number holds steady across different types of videos under a minute: 46% for customer testimonial videos and 50% for product videos.
+This length is great for promotional videos, product teasers, or brand awareness clips that need to hook viewers fast and deliver the message upfront.
+Short videos aren’t just great for social. They also work well on websites, especially on home page, in video galleries, and product pages.
+Pro tip
+Make sure your short video gets to the point fast. Short-form content doesn’t leave room for fluff, and viewers expect value right from the start.
+Educate or explain: 1-5 minutes
+Need to break down a concept or show how something works? The 1-5 minute range is the sweet spot.
+This length is ideal for explainer videos, product overviews, or quick feature walkthroughs. These types of videos do pretty well in video galleries and on homepages and product pages. Viewers typically watch over 50% of an educational video and a tutorial video in this range.
+Pro tip
+Since most viewers usually drop off around the halfway point, include the most important or compelling information in the first half of your video.
+Convert or nurture: 5-30 minutes
+Longer videos are great for converting viewers or building deeper relationships with your existing customers. Videos between five and 30 minutes average a 9% click-through rate.
+While engagement naturally declines after the five-minute mark, the viewers who stick around are more invested and more likely to take action. Just keep your video under 30 minutes. Our data shows an 11% drop in engagement once videos cross that line.
+This range is perfect for on-demand webinars, product walkthroughs, and case studies, especially when they lead with value and answer real questions. These videos shine on event pages, resource hubs, and learning centers, where viewers are already eager to dive deeper.
+Pro tip
+Want your viewers to take your desired action? Try adding an interactive feature to your video like an email form, a calendar link, or a “get a demo” button. Our data shows the 1st, 2nd, and 4th quarters are prime spots for a lead generation form.
+Retain or train: 30+ minutes
+When it comes to onboarding, training, or educating customers, long-form content can go the distance.
+Your viewers are actively looking for answers, which means they’re more likely to stick around. This gives you the space to dive deep and fully cover the topic.
+Content like this works best in help centers, customer onboarding hubs, and resource libraries where people come to learn.
+Pro tip
+Break long videos into chapters to help viewers navigate them and find exactly what they need fast. With Wistia, you can generate chapters automatically with AI and fine-tune them within minutes.
+Grab your free copy of the 2026 State of Video Report
+Get the latest trends, insights, and benchmarks you need to create a winning video strategy this year
+Let’s go →
+Related Articles
+3 Video Marketing Frameworks to Make Your Strategy Repeatable
+Discover three video marketing frameworks from Jay Acunzo to test your ideas, help experts shine on camera, and build a repeatable content strategy.
+Meg Dalessandro
+Loom alternative: why teams switch to Wistia
+Looking for a Loom alternative? See what changes when your team records in Wistia, what it costs if you already use Wistia, and who should stay on Loom.
+Courtney Lefferts
+Wistia vs. Zoom Webinars: Which Is Better for Marketers?
+Compare Wistia and Zoom webinars on hosting, branding, lead data, repurposing, and pricing to find the right fit for your marketing team.
+Meg Dalessandro
+Get the resources you need to become a video marketing pro.
+Email addressSubscribe
+By clicking this button, you agree to Wistia’s Terms of Service and Privacy Policy. This site is protected by reCAPTCHA.
+Your complete video marketing platform
+Platform Overview
+The Wistia Platform
+Product Tour
+Request a Demo
+Pricing
+Hosting
+Video Hosting
+Embedding
+Ad-Free Player
+Video Management
+Wistia Channels
+Localization
+Video Podcasts
+Video Analytics
+Video Marketing
+Webinar Hosting
+Wistia Forms
+Marketing Automation
+Video SEO
+Video Creation
+Video Recording
+Video Editing
+Mochine
+Collaboration
+Solutions
+Wistia for Developers
+Wistia for Enterprise
+Wistia for Video Professionals
+Learning Center
+Blog
+Events
+Customer Stories
+Asset Library
+Video Series
+Video Tutorials
+Original Series
+Guides
+State of Video Report
+AI Video Marketing Trends
+Wistia Webinar Guidebook
+Video Repurposing Cookbook
+Guide to Embedding Videos
+Guide to Video Marketing
+Support
+Help Center
+Developer Docs
+Product Changelog
+Wistia Status
+Contact Support
+Privacy & Security
+Security
+AI Policy & Governance
+Company
+About Us
+Brand Assets
+Careers
+Company Values
+DEI & Belonging
+Partner Program
+Affiliates
+SOC 2 Certified
+©2001–2026 All rights reserved. Site Map, Privacy, and Terms
+Follow us on social media!
+Follow us on XFollow us on TikTokFollow us on InstagramFollow us on LinkedInFollow us on Facebook

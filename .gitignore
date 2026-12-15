@@ -1,0 +1,30 @@
+# OS & Python metadata
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.lock
+.venv/
+node_modules/
+
+# Secrets & local credentials (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Large rendered video & audio binaries (keep repo lightweight)
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+
+# Legacy voice experiments & scratch artifacts
+voice-audition/
+voice-audition.html
+voiceover/
+assets/act1_audio/
+assets/act1_audio_neural/
+assets/full_audio_elevenlabs/
+build_full_audio_elevenlabs.py

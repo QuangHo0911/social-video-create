@@ -1,0 +1,181 @@
+{
+  "reviewer_runtime": "antigravity-gemini-flash",
+  "verdict": "pass",
+  "note": "Independent audit passed: all 29 claims (42 evidence atoms) match verbatim frozen captures with 0 pack check failures; failure-slow-logo-intro vs brand-early-integration contradiction resolution is logically sound by distribution context (feed ads vs owned pages); version_applicability=not_applicable and execution_applicability=not_applicable are both justified for a video craft and visual perception pack.",
+  "reviewed_at": "2026-12-13T09:23:32+00:00",
+  "ledger_sha256": "56171d67521910813794eb82f7cc73db6ce1e68c3aea74f10a0dad45e8ac6070",
+  "captures_sha256": "5544f805f0cb252d330893f2a04a944ae14b7ea90a5d299d1f9ca05b481f79c0",
+  "claims_sha256": "4c601e9aaaa1832469105597b5f67c92587cda06a16d326576b6b5555f31c866",
+  "confirm_version_na": true,
+  "confirm_execution_na": true,
+  "sources": [
+    {
+      "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+      "path": "_evidence/product-intro-video-261213/sources/nng-visual-hierarchy.txt",
+      "status": "ok",
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.nngroup.com/articles/animation-purpose-ux/",
+      "path": "_evidence/product-intro-video-261213/sources/nng-animation-purpose.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.nngroup.com/articles/animation-duration/",
+      "path": "_evidence/product-intro-video-261213/sources/nng-animation-duration.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://lawsofux.com/von-restorff-effect/",
+      "path": "_evidence/product-intro-video-261213/sources/lawsofux-von-restorff.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://wistia.com/blog/optimal-video-length",
+      "path": "_evidence/product-intro-video-261213/sources/wistia-optimal-length.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://wistia.com/blog/understanding-audience-retention",
+      "path": "_evidence/product-intro-video-261213/sources/wistia-audience-retention.txt",
+      "status": "ok",
+      "quotes_found": 4,
+      "quotes_total": 4,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://support.google.com/google-ads/answer/14783551?hl=en",
+      "path": "_evidence/product-intro-video-261213/sources/google-abcd-framework.txt",
+      "status": "ok",
+      "quotes_found": 6,
+      "quotes_total": 6,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html",
+      "path": "_evidence/product-intro-video-261213/sources/w3c-wcag-captions.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "path": "_evidence/product-intro-video-261213/sources/w3c-wcag-animation.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.smashingmagazine.com/2019/02/animation-design-system/",
+      "path": "_evidence/product-intro-video-261213/sources/smashing-animation-system.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5256470/",
+      "path": "_evidence/product-intro-video-261213/sources/pmc-cutting-narrative-dynamics.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3485803/",
+      "path": "_evidence/product-intro-video-261213/sources/pmc-cutting-shot-attention.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.vidyard.com/business-video-benchmarks/",
+      "path": "_evidence/product-intro-video-261213/sources/vidyard-video-benchmarks.txt",
+      "status": "ok",
+      "quotes_found": 3,
+      "quotes_total": 3,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://wyzowl.com/video-marketing-statistics/",
+      "path": "_evidence/product-intro-video-261213/sources/wyzowl-video-statistics.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://lawsofux.com/hicks-law/",
+      "path": "_evidence/product-intro-video-261213/sources/lawsofux-hicks-law.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "path": "_evidence/product-intro-video-261213/sources/w3c-wcag-pause-stop-hide.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://blog.hubspot.com/marketing/demo-video",
+      "path": "_evidence/product-intro-video-261213/sources/hubspot-demo.txt",
+      "status": "ok",
+      "quotes_found": 2,
+      "quotes_total": 2,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://wistia.com/blog/wistias-scripting-tips",
+      "path": "_evidence/product-intro-video-261213/sources/wistia-script.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://web.dev/articles/animations-guide",
+      "path": "_evidence/product-intro-video-261213/sources/webdev-animations-guide.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://lawsofux.com/law-of-proximity/",
+      "path": "_evidence/product-intro-video-261213/sources/lawsofux-proximity.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "path": "_evidence/product-intro-video-261213/sources/mdn-reduced-motion.txt",
+      "status": "ok",
+      "quotes_found": 1,
+      "quotes_total": 1,
+      "missing_atoms": []
+    }
+  ]
+}

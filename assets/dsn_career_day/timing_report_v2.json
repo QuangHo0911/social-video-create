@@ -1,0 +1,80 @@
+[
+  {
+    "id": "b1_hook",
+    "slot": [
+      0.08,
+      4.22
+    ],
+    "placed": [
+      0.08,
+      3.84
+    ],
+    "trimmed_s": 3.76,
+    "atempo": 1.0
+  },
+  {
+    "id": "b2_sale_admin",
+    "slot": [
+      4.35,
+      9.75
+    ],
+    "placed": [
+      4.35,
+      9.3
+    ],
+    "trimmed_s": 4.95,
+    "atempo": 1.0
+  },
+  {
+    "id": "b3_roaster",
+    "slot": [
+      9.88,
+      15.1
+    ],
+    "placed": [
+      9.88,
+      15.11
+    ],
+    "trimmed_s": 5.83,
+    "atempo": 1.117
+  },
+  {
+    "id": "b4_qc",
+    "slot": [
+      15.18,
+      20.15
+    ],
+    "placed": [
+      15.18,
+      20.16
+    ],
+    "trimmed_s": 6.3,
+    "atempo": 1.267
+  },
+  {
+    "id": "b5_pack_driver",
+    "slot": [
+      20.25,
+      24.15
+    ],
+    "placed": [
+      20.25,
+      23.66
+    ],
+    "trimmed_s": 3.41,
+    "atempo": 1.0
+  },
+  {
+    "id": "b6_outro",
+    "slot": [
+      24.35,
+      29.85
+    ],
+    "placed": [
+      24.35,
+      29.85
+    ],
+    "trimmed_s": 5.55,
+    "atempo": 1.009
+  }
+]

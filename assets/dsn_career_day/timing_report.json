@@ -1,0 +1,86 @@
+[
+  {
+    "id": "b1_hook",
+    "slot": [
+      0.08,
+      4.22
+    ],
+    "after_pause_trim_s": 4.073,
+    "atempo": 1.0,
+    "placed": [
+      0.08,
+      4.153
+    ],
+    "text": "Tưởng nhà rang chỉ có thợ rang? Theo chân một đơn hàng D.S.N. trong 30 giây nhé!"
+  },
+  {
+    "id": "b2_sale_admin",
+    "slot": [
+      4.35,
+      9.75
+    ],
+    "after_pause_trim_s": 4.44,
+    "atempo": 1.0,
+    "placed": [
+      4.35,
+      8.79
+    ],
+    "text": "Đơn tới, Sale đẩy ngay lên Pipeline; Admin giữ kho nhân xanh dưới 20 độ theo từng mã lô."
+  },
+  {
+    "id": "b3_roaster",
+    "slot": [
+      9.9,
+      15.05
+    ],
+    "after_pause_trim_s": 4.88,
+    "atempo": 1.0,
+    "placed": [
+      9.9,
+      14.78
+    ],
+    "text": "Roaster nhận lệnh: cân hạt, rang đúng profile, giữ hao hụt tối đa 20 phần trăm và ghi log tạo mã mẻ."
+  },
+  {
+    "id": "b4_qc",
+    "slot": [
+      15.12,
+      20.12
+    ],
+    "after_pause_trim_s": 5.821,
+    "atempo": 1.164,
+    "placed": [
+      15.12,
+      20.125
+    ],
+    "text": "Rang xong chưa xuất vội! Q.C. nhặt hạt lỗi, chờ đủ 24 giờ đo màu Agtron rồi lưu mẫu HACCP."
+  },
+  {
+    "id": "b5_pack_driver",
+    "slot": [
+      20.25,
+      24.3
+    ],
+    "after_pause_trim_s": 3.757,
+    "atempo": 1.0,
+    "placed": [
+      20.25,
+      24.007
+    ],
+    "text": "Đạt chuẩn mới đóng gói, dán mã lô truy xuất, tài xế nội bộ giao tận nơi."
+  },
+  {
+    "id": "b6_outro",
+    "slot": [
+      24.45,
+      29.85
+    ],
+    "after_pause_trim_s": 5.845,
+    "atempo": 1.082,
+    "placed": [
+      24.45,
+      29.86
+    ],
+    "text": "Năm vị trí, một dây chuyền chuẩn xác: Q.C. 24 giờ, truy xuất rõ từng lô, giao chuẩn trong 3 ngày."
+  }
+]

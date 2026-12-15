@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSN Roastery — Full 3-Act Service Blueprint Story (1920×1080)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --raised: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #b83f0a;
+      --accent-soft: #fff5ef;
+      --accent-border: #f2c4ae;
+      --success: #15803d;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--paper);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+    .scene { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+    .scene.is-active { display: block; }
+    .bg-photo { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; transform-origin: center center; will-change: transform; }
+    .dot { width: 16px; height: 16px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .cutout { position: absolute; display: block; pointer-events: none; filter: drop-shadow(0 18px 34px rgba(9, 9, 11, 0.10)); will-change: transform, opacity; }
+
+    .cursor-ptr { position: absolute; width: 54px; height: 54px; left: 0; top: 0; z-index: 25; pointer-events: none; filter: drop-shadow(0 6px 12px rgba(9, 9, 11, 0.28)); will-change: transform, opacity; }
+    .click-ripple { position: absolute; width: 72px; height: 72px; border-radius: 999px; border: 3px solid var(--accent); pointer-events: none; z-index: 24; opacity: 0; will-change: transform, opacity; }
+
+    /* ==================== S1.1 ==================== */
+    #s11-scrim { position: absolute; inset: 0; background: rgba(9, 9, 11, 0.08); }
+    #s11-card { position: absolute; left: 50%; top: 50%; width: 1260px; background: rgba(255, 255, 255, 0.97); border: 2.5px solid var(--ink); border-radius: 14px; overflow: hidden; will-change: transform, opacity; }
+    .s11-bar { padding: 26px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffff; }
+    .s11-prompt-wrap { display: inline-flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); min-height: 40px; }
+    #s11-caret { display: inline-block; width: 3px; height: 32px; background: var(--accent); margin-left: 2px; vertical-align: -5px; }
+    #s11-btn { font-family: var(--font-mono); font-size: 22px; font-weight: 600; background: var(--accent); color: #ffffff; padding: 12px 26px; border-radius: 8px; white-space: nowrap; }
+    #s11-result { overflow: hidden; border-top: 1px solid var(--border); background: #fafafa; }
+    .s11-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .s11-col { padding: 28px 30px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .s11-col:last-child { border-right: 0; }
+    .s11-col small { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: #a1a1aa; }
+    .s11-col strong { font-size: 28px; font-weight: 600; color: #71717a; letter-spacing: -0.02em; }
+    .s11-col .dash-row { margin-top: 12px; padding-top: 14px; border-top: 2px dashed #d4d4d8; font-family: var(--font-mono); font-size: 22px; color: #a1a1aa; }
+    .s11-foot { padding: 18px 32px; background: var(--accent-soft); border-top: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: space-between; font-size: 23px; font-weight: 600; color: var(--accent); }
+    .s11-foot span.tag { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.04em; }
+
+    /* ==================== S1.2 ==================== */
+    #s12-type { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; z-index: 10; width: 1320px; }
+    #s12-line1 { font-size: 112px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; color: var(--ink); }
+    #s12-line2 { font-size: 58px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--accent); }
+    #s12-ghost { position: absolute; left: 140px; bottom: 104px; background: #ffffff; border: 2px dashed var(--border-strong); border-radius: 10px; padding: 18px 28px; font-family: var(--font-mono); font-size: 24px; font-weight: 500; color: #a1a1aa; }
+
+    /* ==================== S1.3 ==================== */
+    #s13-scrim { position: absolute; inset: 0; background: rgba(9, 9, 11, 0.14); }
+    .corner-stamp { position: absolute; left: 54px; top: 48px; font-family: var(--font-mono); font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: #ffffff; background: rgba(9, 9, 11, 0.84); padding: 12px 24px; border-radius: 8px; z-index: 10; }
+    .macro-bubble { position: absolute; background: rgba(255, 255, 255, 0.98); border: 2.5px solid var(--ink); border-radius: 12px; padding: 24px 32px; max-width: 680px; display: flex; flex-direction: column; gap: 10px; z-index: 12; }
+    .macro-bubble .mb-role { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 21px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-secondary); }
+    .macro-bubble .mb-text { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: var(--ink); }
+    .macro-bubble .mb-text .acc { color: var(--accent); }
+
+    /* ==================== S1.4 ==================== */
+    #s14-lines { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+    .s14-chip { position: absolute; background: #ffffff; border: 2px solid var(--border-strong); border-radius: 10px; padding: 16px 26px; font-size: 27px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 12px; z-index: 8; white-space: nowrap; }
+    .s14-chip.is-warn { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+    .s14-chip.is-dark { background: var(--ink); border-color: var(--ink); color: #ffffff; font-family: var(--font-mono); font-size: 24px; font-weight: 600; }
+    #s14-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 15; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    #s14-w1 { font-size: 120px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; color: var(--ink); }
+    #s14-w2 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); }
+
+    /* ==================== S2.1: ROASTERY CUPPING + VOICE-NOTE PILL ==================== */
+    #s21-scrim { position: absolute; inset: 0; background: rgba(9, 9, 11, 0.14); }
+    #s21-vn { position: absolute; left: 50%; top: 150px; width: 1360px; background: rgba(255, 255, 255, 0.97); border: 2.5px solid var(--ink); border-radius: 16px; padding: 28px 38px; display: flex; flex-direction: column; gap: 18px; z-index: 12; }
+    .vn-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 22px; color: var(--ink-secondary); }
+    .vn-who { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); }
+    .vn-row { display: flex; align-items: center; gap: 26px; }
+    .vn-play { width: 68px; height: 68px; border-radius: 999px; background: var(--accent); color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #s21-bars { flex: 1; display: flex; align-items: center; gap: 8px; height: 64px; }
+    #s21-bars i { display: block; flex: 1; border-radius: 4px; background: #d4d4d8; transition: none; }
+    #s21-timer { font-family: var(--font-mono); font-size: 26px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 96px; text-align: right; }
+    .vn-foot { border-top: 1.5px solid var(--border); padding-top: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 26px; color: var(--ink-secondary); }
+    .vn-foot strong { color: var(--ink); }
+    .vn-foot .tag { font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: var(--accent); }
+
+    /* ==================== S2.2: PHƯƠNG ÁN A — COLLAGE → SILENCE DROP → SKILL ==================== */
+    #s22-cmd { position: absolute; left: 50%; top: 50%; width: 1320px; background: #ffffff; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; z-index: 14; }
+    .s22-top { padding: 20px 30px; background: #fafafa; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 21px; color: var(--ink-secondary); }
+    .s22-file { display: inline-flex; align-items: center; gap: 10px; background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 6px 16px; color: var(--ink); font-weight: 600; }
+    .s22-main { padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffff; }
+    .s22-str { font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 16px; }
+    #s22-run { font-family: var(--font-mono); font-size: 24px; font-weight: 700; background: var(--accent); color: #ffffff; padding: 14px 30px; border-radius: 9px; white-space: nowrap; }
+    #s22-outs { padding: 20px 34px; background: #fafafa; border-top: 1.5px solid var(--border); display: flex; align-items: center; gap: 18px; }
+    .s22-chip { font-family: var(--font-mono); font-size: 22px; font-weight: 600; color: var(--ink); background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 10px; }
+
+    /* ==================== S2.3: LIVE REF OVERVIEW ==================== */
+    #s23-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; transform-origin: center center; }
+    .hl-box { position: absolute; border: 3.5px solid var(--accent); background: rgba(184, 63, 10, 0.07); border-radius: 10px; pointer-events: none; z-index: 6; }
+    #s23-bar { position: absolute; left: 50%; bottom: 36px; background: rgba(9, 9, 11, 0.94); color: #ffffff; border-radius: 12px; padding: 18px 34px; display: inline-flex; align-items: center; gap: 24px; font-family: var(--font-mono); font-size: 25px; font-weight: 700; white-space: nowrap; z-index: 12; }
+    #s23-bar .acc { color: #f2c4ae; }
+
+    /* ==================== S2.4: LIVE REF S5 QC ZOOM ==================== */
+    #s24-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: 42% 16%; transform-origin: 48% 36%; }
+    #s24-edge { position: absolute; left: 0; top: 0; bottom: 0; width: 3.6%; background: #ffffff; z-index: 5; }
+    #s24-vl { position: absolute; left: 17.8%; top: 0; bottom: 0; width: 19.2%; background: rgba(250, 250, 250, 0.84); border-right: 4px solid var(--accent); z-index: 6; }
+    #s24-vr { position: absolute; right: 0; top: 0; bottom: 0; width: 41.6%; background: rgba(250, 250, 250, 0.90); border-left: 4px solid var(--accent); z-index: 6; }
+    #s24-badge { position: absolute; left: 38.2%; top: 28px; background: var(--accent); color: #ffffff; font-family: var(--font-mono); font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 8px; z-index: 10; }
+    .s24-co { position: absolute; right: 40px; width: 690px; background: #ffffff; border: 2.5px solid var(--ink); border-left: 8px solid var(--accent); border-radius: 12px; padding: 24px 30px; display: flex; flex-direction: column; gap: 10px; z-index: 12; }
+    .s24-co small { font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .s24-co strong { font-size: 32px; font-weight: 700; line-height: 1.28; color: var(--ink); letter-spacing: -0.02em; }
+    .s24-co span { font-size: 24px; color: var(--ink-secondary); line-height: 1.4; }
+
+    /* ==================== S3.1: SLA & UNMEASURED GAPS ==================== */
+    #s31-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; transform-origin: 50% 6%; }
+    #s31-veil { position: absolute; inset: 0; background: rgba(250, 250, 250, 0.36); z-index: 2; }
+    #s31-sla-box { position: absolute; top: 1.0%; left: 41.8%; width: 19.4%; height: 9.8%; border: 4px solid var(--accent); background: rgba(184, 63, 10, 0.08); border-radius: 10px; z-index: 5; }
+    #s31-pill { position: absolute; top: 12.2%; left: 41.8%; background: var(--ink); color: #ffffff; font-family: var(--font-mono); font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 8px; z-index: 8; }
+    #s31-pill .acc { color: #f2c4ae; }
+    #s31-gap { position: absolute; left: 50%; bottom: 48px; width: 1480px; background: var(--warning-soft); border: 2.5px solid var(--warning); border-left: 10px solid var(--warning); border-radius: 14px; padding: 28px 36px; display: flex; flex-direction: column; gap: 12px; z-index: 10; }
+    .s31-gh { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 23px; font-weight: 700; color: var(--warning); text-transform: uppercase; }
+    .s31-gt { font-size: 30px; line-height: 1.45; color: var(--ink); }
+
+    /* ==================== S3.2: LINE OF VISIBILITY — BACK OFFICE EMPATHY ==================== */
+    #s32-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; }
+    #s32-top-veil { position: absolute; left: 0; right: 0; top: 0; height: 29.4%; background: rgba(250, 250, 250, 0.84); z-index: 4; display: flex; align-items: center; justify-content: flex-end; padding: 0 54px; }
+    #s32-above-tag { font-family: var(--font-mono); font-size: 23px; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-muted); background: #ffffff; border: 2px solid var(--border-strong); border-radius: 8px; padding: 10px 22px; }
+    #s32-laser { position: absolute; left: 0; top: 29.4%; height: 6px; width: 1920px; background: var(--accent); transform-origin: left center; z-index: 8; }
+    #s32-lbadge { position: absolute; right: 54px; top: calc(29.4% - 28px); background: var(--accent); color: #ffffff; font-family: var(--font-mono); font-size: 23px; font-weight: 700; letter-spacing: 0.04em; padding: 10px 24px; border-radius: 8px; z-index: 10; }
+    #s32-bar { position: absolute; left: 50%; bottom: 38px; background: rgba(9, 9, 11, 0.94); color: #ffffff; border-radius: 12px; padding: 20px 36px; display: inline-flex; align-items: center; gap: 18px; font-size: 28px; font-weight: 600; white-space: nowrap; z-index: 12; }
+    #s32-bar .acc { color: #f2c4ae; font-weight: 700; }
+
+    /* ==================== S3.3: CLEAN RESOLUTION & GITHUB END-CARD ==================== */
+    #s33-paper { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 60px; }
+    #s33-ghost { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0.06; pointer-events: none; }
+    #s33-kicker { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 26px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .s33-eq { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: center; gap: 36px; width: 1580px; }
+    .s33-pillar { flex: 1; background: #ffffff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 38px 44px; display: flex; flex-direction: column; gap: 16px; }
+    .s33-pillar.is-human { border-top: 8px solid var(--success); }
+    .s33-pillar.is-skill { border-top: 8px solid var(--accent); }
+    .s33-ph { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+    .s33-pillar p { font-size: 29px; line-height: 1.45; color: var(--ink-secondary); }
+    #s33-plus { align-self: center; width: 76px; height: 76px; border-radius: 999px; background: var(--accent-soft); border: 2.5px solid var(--accent-border); color: var(--accent); font-family: var(--font-mono); font-size: 44px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #s33-end { position: relative; z-index: 2; background: var(--ink); color: #ffffff; border-radius: 14px; padding: 22px 42px; display: inline-flex; align-items: center; gap: 22px; font-family: var(--font-mono); font-size: 26px; font-weight: 500; }
+    #s33-end .sep { color: #f2c4ae; border-left: 2px solid rgba(255, 255, 255, 0.25); padding-left: 22px; font-weight: 700; }
+
+    /* Non-exported interactive preview playbar */
+    #preview-bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(9, 9, 11, 0.90); color: #fff; padding: 10px 18px; border-radius: 999px; display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 14px; z-index: 999; }
+    body.is-export #preview-bar { display: none !important; }
+    #preview-bar button { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+    #preview-bar input[type="range"] { width: 380px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+
+    <!-- ==================== ACT 1 (S1.1 – S1.4) ==================== -->
+    <section class="scene" id="scene-11">
+      <img class="bg-photo" id="s11-bg" src="assets/act1/photo-designer-desk.jpg" alt="" />
+      <div id="s11-scrim"></div>
+      <div id="s11-card">
+        <div class="s11-bar">
+          <div class="s11-prompt-wrap">
+            <svg width="32" height="32" viewBox="0 0 256 256" fill="#b83f0a"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
+            <span id="s11-typed"></span><span id="s11-caret"></span>
+          </div>
+          <div id="s11-btn">Tạo ↵</div>
+        </div>
+        <div id="s11-result">
+          <div class="s11-grid">
+            <div class="s11-col" id="s11-c1"><small>S1</small><strong>Đặt hàng</strong><div class="dash-row">Hậu trường: —</div></div>
+            <div class="s11-col" id="s11-c2"><small>S2</small><strong>Sản xuất</strong><div class="dash-row">Hậu trường: —</div></div>
+            <div class="s11-col" id="s11-c3"><small>S3</small><strong>Giao hàng</strong><div class="dash-row">Hậu trường: —</div></div>
+          </div>
+          <div class="s11-foot">
+            <span>Mẫu chung · Không có dữ liệu vận hành thật</span>
+            <span class="tag">AI GENERIC</span>
+          </div>
+        </div>
+      </div>
+      <div class="click-ripple" id="s11-ripple"></div>
+      <svg class="cursor-ptr" id="s11-cursor" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12 13.5L9 20L5 3Z" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </section>
+
+    <section class="scene" id="scene-12">
+      <img class="cutout" id="s12-kb" src="assets/act1/cutout-keyboard.png" style="width: 470px; left: 110px; top: 82px;" alt="" />
+      <img class="cutout" id="s12-cf" src="assets/act1/cutout-coffee.png" style="width: 270px; right: 170px; top: 68px;" alt="" />
+      <img class="cutout" id="s12-bg" src="assets/act1/cutout-bag.png" style="width: 300px; right: 140px; bottom: 56px;" alt="" />
+      <div id="s12-ghost">SLA: — &nbsp;·&nbsp; Hao hụt: — &nbsp;·&nbsp; QC: —</div>
+      <div id="s12-type">
+        <div id="s12-line1">Chỉ ra lý thuyết.</div>
+        <div id="s12-line2">Thiếu hết vận hành sống.</div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-13">
+      <img class="bg-photo" id="s13-bg" src="assets/act1/photo-cafe-notes.jpg" alt="" />
+      <div id="s13-scrim"></div>
+      <div class="corner-stamp" id="s13-stamp">SAIGON · BUỔI GẶP NGƯỜI THẬT</div>
+      <div class="macro-bubble" id="s13-b1" style="left: 64px; top: 185px;">
+        <span class="mb-role"><i class="dot" style="background: var(--success);"></i> QC · Note 01</span>
+        <span class="mb-text">“Nghỉ <span class="acc">24h</span> mới đo Agtron &amp; cupping...”</span>
+      </div>
+      <div class="macro-bubble" id="s13-b2" style="right: 68px; top: 112px;">
+        <span class="mb-role"><i class="dot" style="background: var(--accent);"></i> Roaster · Note 02</span>
+        <span class="mb-text">“Hao hụt tối đa <span class="acc">20%</span>, vượt thì rang bù”</span>
+      </div>
+      <div class="macro-bubble" id="s13-b3" style="right: 88px; bottom: 68px;">
+        <span class="mb-role"><i class="dot" style="background: var(--ink);"></i> Sale · Note 03</span>
+        <span class="mb-text">“SLA giao <span class="acc">≤ 3 ngày</span> (gồm ~30% buffer)”</span>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-14">
+      <svg id="s14-lines" viewBox="0 0 1920 1080" fill="none">
+        <path d="M280 220 C560 95, 1320 75, 1620 265" stroke="#d4d4d8" stroke-width="3" stroke-dasharray="10 10"/>
+        <path d="M230 860 C600 980, 1320 990, 1690 820" stroke="#b83f0a" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
+        <path d="M170 440 C290 555, 220 710, 325 835" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
+        <path d="M1730 390 C1620 530, 1700 670, 1605 805" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
+      </svg>
+      <img class="cutout" id="s14-o1" src="assets/act1/cutout-keyboard.png" style="width: 400px; left: -24px; top: -12px;" alt="" />
+      <img class="cutout" id="s14-o2" src="assets/act1/cutout-coffee.png" style="width: 245px; right: 24px; top: 14px;" alt="" />
+      <img class="cutout" id="s14-o3" src="assets/act1/cutout-notebook.png" style="width: 325px; left: 26px; bottom: -18px;" alt="" />
+      <img class="cutout" id="s14-o4" src="assets/act1/cutout-bag.png" style="width: 295px; right: 24px; bottom: -16px;" alt="" />
+      <div class="s14-chip" id="s14-c1" style="left: 485px; top: 58px;"><i class="dot" style="background: var(--success);"></i> 24h nghỉ → Agtron</div>
+      <div class="s14-chip" id="s14-c2" style="right: 355px; top: 68px;"><i class="dot" style="background: var(--accent);"></i> Hao hụt ≤ 20%</div>
+      <div class="s14-chip is-dark" id="s14-c3" style="left: 48px; top: 410px;">Zalo_chat_raw.txt</div>
+      <div class="s14-chip is-dark" id="s14-c4" style="right: 44px; top: 435px;">Pipeline_v3.xlsx</div>
+      <div class="s14-chip is-warn" id="s14-c5" style="left: 448px; bottom: 68px;">Báo giá / Thanh toán: chưa hỏi?</div>
+      <div class="s14-chip" id="s14-c6" style="right: 378px; bottom: 72px;"><i class="dot" style="background: var(--ink);"></i> SLA ≤ 3 ngày</div>
+      <div id="s14-center">
+        <div id="s14-w1">Rời rạc.</div>
+        <div id="s14-w2">Rất tốn công.</div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2 (S2.1 – S2.4) ==================== -->
+    <section class="scene" id="scene-21">
+      <img class="bg-photo" id="s21-bg" src="assets/act2/photo-roastery-cupping.jpg" alt="" />
+      <div id="s21-scrim"></div>
+      <div class="corner-stamp" id="s21-stamp">NHÀ RANG DSN · GẶP TRỰC TIẾP QC (B2B)</div>
+      <div id="s21-vn">
+        <div class="vn-top">
+          <span class="vn-who"><i class="dot" style="background: var(--success);"></i> Buổi trò chuyện vận hành · QC Nhà Rang B2B</span>
+          <span>TP. HỒ CHÍ MINH</span>
+        </div>
+        <div class="vn-row">
+          <div class="vn-play">
+            <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+          </div>
+          <div id="s21-bars"></div>
+          <span id="s21-timer">00:00</span>
+        </div>
+        <div class="vn-foot">
+          <span><strong>2 mô hình:</strong> Rang gia công (White-label) &amp; Bán thành phẩm</span>
+          <span class="tag">LIVE CAPTURE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-22">
+      <!-- 4 cutouts zip inward & vanish cleanly on Silence Drop! -->
+      <img class="cutout" id="s22-o1" src="assets/act1/cutout-keyboard.png" style="width: 340px; left: 40px; top: 30px;" alt="" />
+      <img class="cutout" id="s22-o2" src="assets/act1/cutout-coffee.png" style="width: 210px; right: 60px; top: 30px;" alt="" />
+      <img class="cutout" id="s22-o3" src="assets/act1/cutout-notebook.png" style="width: 260px; left: 60px; bottom: 30px;" alt="" />
+      <img class="cutout" id="s22-o4" src="assets/act1/cutout-bag.png" style="width: 240px; right: 60px; bottom: 30px;" alt="" />
+
+      <div id="s22-cmd">
+        <div class="s22-top">
+          <span class="s22-file">
+            <svg width="24" height="24" viewBox="0 0 256 256" fill="#52525b"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>
+            dsn-roastery-qc-capture.md
+          </span>
+          <span>100% DỮ LIỆU THẬT · 0 TỰ BỊA</span>
+        </div>
+        <div class="s22-main">
+          <span class="s22-str">
+            <svg width="36" height="36" viewBox="0 0 256 256" fill="#b83f0a"><path d="M117.31,134l-72,64a8,8,0,1,1-10.63-12L100,128,34.69,70a8,8,0,1,1,10.63-12l72,64a8,8,0,0,1,0,12ZM216,184H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Z"/></svg>
+            /service-blueprint-brainstorm
+          </span>
+          <div id="s22-run">Chạy ↵</div>
+        </div>
+        <div id="s22-outs">
+          <span class="s22-chip" id="s22-p1"><i class="dot" style="background: var(--accent);"></i> Ma trận 7×5</span>
+          <span class="s22-chip" id="s22-p2"><i class="dot" style="background: var(--success);"></i> Vật tư 32</span>
+          <span class="s22-chip" id="s22-p3"><i class="dot" style="background: var(--ink);"></i> Điểm nghẽn 5</span>
+        </div>
+      </div>
+
+      <div class="click-ripple" id="s22-ripple"></div>
+      <svg class="cursor-ptr" id="s22-cursor" viewBox="0 0 24 24" fill="none"><path d="M5 3L19 12L12 13.5L9 20L5 3Z" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </section>
+
+    <section class="scene" id="scene-23">
+      <img id="s23-img" src="assets/act2/ref-dsn-overview.png" alt="" />
+      <div class="hl-box" id="s23-hl1" style="top: 2.2%; left: 30.2%; width: 47.2%; height: 10.5%;"></div>
+      <div class="hl-box" id="s23-hl2" style="top: 21.8%; left: 14.5%; width: 6.4%; height: 4.5%;"></div>
+      <div id="s23-bar">
+        <span class="acc">7 GIAI ĐOẠN</span><span>·</span>
+        <span class="acc">5 TẦNG VẬN HÀNH</span><span>·</span>
+        <span>6 VAI TRÒ</span><span>·</span>
+        <span>32 HẠNG MỤC</span>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-24">
+      <img id="s24-img" src="assets/act2/ref-dsn-s5-qc.png" alt="" />
+      <div id="s24-edge"></div>
+      <div id="s24-vl"></div>
+      <div id="s24-vr"></div>
+      <div id="s24-badge">S5 · KIỂM SOÁT CHẤT LƯỢNG (QC)</div>
+      <div class="s24-co" id="s24-c1" style="top: 210px;">
+        <small>● QC · CHI TIẾT ĐỜI #1</small>
+        <strong>Nghỉ bắt buộc 24 giờ sau rang → đo màu Agtron &amp; cupping</strong>
+        <span>Máy quang phổ RoastRite: 70g nguyên hạt + 12g bột xay</span>
+      </div>
+      <div class="s24-co" id="s24-c2" style="bottom: 135px;">
+        <small>● QC · CHI TIẾT ĐỜI #2</small>
+        <strong>Ngưỡng hao hụt tối đa 20%</strong>
+        <span>Nhặt 100g defect ngay sau rang — vượt 20% → Roaster rang bù</span>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3 (S3.1 – S3.3) ==================== -->
+    <section class="scene" id="scene-31">
+      <img id="s31-img" src="assets/act3/ref-dsn-sla-gaps.png" alt="" />
+      <div id="s31-veil"></div>
+      <div id="s31-sla-box"></div>
+      <div id="s31-pill">SLA ≤ 3 NGÀY <span class="acc">(~30% BUFFER)</span></div>
+      <div id="s31-gap">
+        <div class="s31-gh">
+          <span style="display:inline-flex;align-items:center;gap:12px;">
+            <svg width="28" height="28" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg>
+            CHỈ RÕ KHOẢNG TRỐNG DỮ LIỆU ĐỂ ĐI HỎI TIẾP
+          </span>
+          <span>KHÔNG TỰ BỊA</span>
+        </div>
+        <p class="s31-gt">
+          <strong>Chưa đo thực tế:</strong> thời lượng từng giai đoạn S1–S4 · <strong>Chưa ghi nhận:</strong> quy trình báo giá, thanh toán và kênh khách gửi đơn cụ thể.
+        </p>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-32">
+      <img id="s32-img" src="assets/act3/ref-dsn-line-visibility.png" alt="" />
+      <div id="s32-top-veil">
+        <span id="s32-above-tag">PHẦN NỔI · KHÁCH HÀNG THẤY</span>
+      </div>
+      <div id="s32-laser"></div>
+      <div id="s32-lbadge">LINE OF VISIBILITY · BÊN DƯỚI TẦM NHÌN</div>
+      <div id="s32-bar">
+        <i class="dot" style="background: #f2c4ae;"></i>
+        <span>Toàn bộ công việc thầm lặng phía sau của đội ngũ <span class="acc">Back Office</span> (QC · Roaster · Admin · Kho lạnh)</span>
+      </div>
+    </section>
+
+    <section class="scene" id="scene-33">
+      <div id="s33-paper">
+        <img id="s33-ghost" src="assets/act3/ref-dsn-overview-en.png" alt="" />
+        <div id="s33-kicker">LÀM SERVICE BLUEPRINT HIỆU QUẢ NHẤT</div>
+        <div class="s33-eq">
+          <div class="s33-pillar is-human" id="s33-p1">
+            <div class="s33-ph">
+              <svg width="42" height="42" viewBox="0 0 256 256" fill="#15803d"><path d="M169.57,72.59A80,80,0,0,0,16,104v66a14,14,0,0,0,14,14H86.67A80.15,80.15,0,0,0,160,232h66a14,14,0,0,0,14-14V152A80,80,0,0,0,169.57,72.59ZM32,104a64,64,0,1,1,64,64H32ZM224,216H160a64.14,64.14,0,0,1-55.68-32.43A79.93,79.93,0,0,0,174.7,89.71,64,64,0,0,1,224,152Z"/></svg>
+              Gặp người thật
+            </div>
+            <p>Ra ngoài nói chuyện trực tiếp để lấy dữ liệu vận hành sống.</p>
+          </div>
+          <div id="s33-plus">+</div>
+          <div class="s33-pillar is-skill" id="s33-p2">
+            <div class="s33-ph">
+              <svg width="42" height="42" viewBox="0 0 256 256" fill="#b83f0a"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+              Dùng đúng Skill
+            </div>
+            <p>Để công cụ thay mình tổng hợp thủ công thành bức tranh toàn cảnh.</p>
+          </div>
+        </div>
+        <div id="s33-end">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>QuangHo0911/service-blueprint-brainstorm</span>
+          <span class="sep">Interactive Demo · VI / EN</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="preview-bar">
+    <button id="btn-play" type="button">Play</button>
+    <input id="scrubber" type="range" min="0" max="60" step="0.033" value="0" />
+    <span id="time-readout">0.00s</span>
+  </div>
+
+  <script>
+    // Injected dynamically by render_full.py (or defaults for offline inspection)
+    let TIMING = window.__INJECTED_TIMING__ || {
+      duration: 60.0,
+      s11: { start: 0.0, end: 5.05, vo: 0.25, click: 3.5 },
+      s12: { start: 5.05, end: 8.75, vo1: 5.13, vo2: 6.7 },
+      s13: { start: 8.75, end: 13.5, vo: 8.87, pop1: 9.5, pop2: 10.8, pop3: 12.1 },
+      s14: { start: 13.5, end: 18.5, vo1: 13.6, vo2: 15.8 },
+      s21: { start: 18.5, end: 27.4, vo: 18.7 },
+      s22: { start: 27.4, end: 34.7, vo: 27.6, silence: 27.8, click: 33.9 },
+      s23: { start: 34.7, end: 45.5, vo: 34.9 },
+      s24: { start: 45.5, end: 55.2, vo: 45.7, c2: 51.0 },
+      s31: { start: 55.2, end: 64.0, vo: 55.4, gap: 59.8 },
+      s32: { start: 64.0, end: 74.3, vo: 64.2 },
+      s33: { start: 74.3, end: 88.0, vo: 74.5, p2: 80.5, endcard: 85.5 }
+    };
+
+    const PROMPT_STR = '“Vẽ Service Blueprint cho nhà rang cà phê”';
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeInOutCubic = (x) => { x = clamp01(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+    const springPop = (x) => { x = clamp01(x); if (x === 0) return 0; if (x === 1) return 1; return Math.min(1.06, 1 - Math.exp(-7.5 * x) * Math.cos(10.5 * x)); };
+    const el = (id) => document.getElementById(id);
+
+    // Populate 32 deterministic waveform bars in S2.1
+    const BAR_HEIGHTS = [16,38,54,28,46,32,58,24,52,34,44,22,48,60,30,42,20,36,50,26,44,56,34,24,42,52,28,38,48,22,34,18];
+    const barsWrap = el('s21-bars');
+    const barEls = BAR_HEIGHTS.map((h) => {
+      const i = document.createElement('i');
+      i.style.height = h + 'px';
+      barsWrap.appendChild(i);
+      return i;
+    });
+
+    const SCENES = ['scene-11','scene-12','scene-13','scene-14','scene-21','scene-22','scene-23','scene-24','scene-31','scene-32','scene-33'].map(el);
+    function setScene(activeId) {
+      SCENES.forEach((s) => s.classList.toggle('is-active', s.id === activeId));
+    }
+
+    function renderS11(t) {
+      setScene('scene-11');
+      const T = TIMING.s11;
+      el('s11-bg').style.transform = `scale(${lerp(1.045, 1.0, easeOutCubic(t / T.end)).toFixed(4)})`;
+      const pCard = springPop((t - 0.08) / 0.42);
+      const pRes = easeOutCubic((t - T.click) / 0.34);
+      el('s11-result').style.maxHeight = `${Math.round(pRes * 320)}px`;
+      el('s11-result').style.opacity = pRes.toFixed(3);
+      el('s11-card').style.opacity = easeOutCubic((t - 0.04) / 0.22).toFixed(3);
+      el('s11-card').style.transform = `translate(-50%, calc(-50% + ${lerp(34, 0, easeOutCubic((t - 0.08)/0.36)).toFixed(1)}px)) scale(${lerp(0.95, 1.0, pCard).toFixed(4)})`;
+
+      const pType = clamp01((t - 0.14) / 2.21);
+      el('s11-typed').textContent = PROMPT_STR.slice(0, Math.floor(pType * PROMPT_STR.length));
+      el('s11-caret').style.opacity = (t < T.click && ((Math.floor(t * 2.6) % 2 === 0) || pType < 1)) ? '1' : '0';
+
+      const cur = el('s11-cursor');
+      if (t < T.click - 1.05) { cur.style.opacity = '0'; el('s11-ripple').style.opacity = '0'; }
+      else {
+        const pCur = easeInOutCubic((t - (T.click - 0.95)) / 0.91);
+        const u = 1 - pCur;
+        const x = u*u*1650 + 2*u*pCur*1560 + pCur*pCur*1500;
+        const y = u*u*860 + 2*u*pCur*620 + pCur*pCur*540 - pRes * 119;
+        const dip = (t >= T.click && t <= T.click + 0.14) ? 0.88 : 1.0;
+        cur.style.opacity = easeOutCubic((t - (T.click - 1.05)) / 0.20).toFixed(3);
+        cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${dip})`;
+        el('s11-btn').style.transform = `scale(${dip === 0.88 ? 0.93 : 1.0})`;
+        const rip = el('s11-ripple');
+        if (t >= T.click && t <= T.click + 0.45) {
+          const pr = (t - T.click) / 0.45;
+          rip.style.opacity = (1 - pr).toFixed(3);
+          rip.style.transform = `translate(${(x - 28).toFixed(1)}px, ${(y - 28).toFixed(1)}px) scale(${(0.35 + pr * 1.4).toFixed(3)})`;
+        } else rip.style.opacity = '0';
+      }
+      ['s11-c1','s11-c2','s11-c3'].forEach((id, idx) => {
+        const pc = easeOutCubic((t - (T.click + 0.05 + idx * 0.07)) / 0.26);
+        el(id).style.opacity = pc.toFixed(3);
+        el(id).style.transform = `translateY(${lerp(18, 0, pc).toFixed(1)}px)`;
+      });
+    }
+
+    function renderS12(t) {
+      setScene('scene-12');
+      const T = TIMING.s12, lt = t - T.start;
+      const p1 = springPop((lt + 0.04) / 0.32);
+      el('s12-line1').style.opacity = Math.max(0.25, easeOutCubic((lt + 0.04) / 0.14)).toFixed(3);
+      el('s12-line1').style.transform = `translateY(${lerp(28, 0, p1).toFixed(1)}px) scale(${lerp(0.94, 1.0, p1).toFixed(4)})`;
+
+      const p2 = springPop((t - T.vo2 + 0.04) / 0.36);
+      el('s12-line2').style.opacity = easeOutCubic((t - T.vo2 + 0.04) / 0.18).toFixed(3);
+      el('s12-line2').style.transform = `translateY(${lerp(32, 0, p2).toFixed(1)}px) scale(${lerp(0.94, 1.0, p2).toFixed(4)})`;
+
+      const d1 = Math.sin(lt * 2.0) * 8, d2 = Math.cos(lt * 1.8) * 9;
+      const pKb = springPop((lt - 0.04) / 0.44);
+      el('s12-kb').style.opacity = easeOutCubic((lt - 0.04) / 0.20).toFixed(3);
+      el('s12-kb').style.transform = `translate(${lerp(-90, 0, pKb).toFixed(1)}px, ${(lerp(-50, 0, pKb) + d1).toFixed(1)}px) rotate(${(-18 + Math.sin(lt*1.3)*1.4).toFixed(2)}deg)`;
+
+      const pCf = springPop((lt - 0.16) / 0.44);
+      el('s12-cf').style.opacity = easeOutCubic((lt - 0.16) / 0.20).toFixed(3);
+      el('s12-cf').style.transform = `translate(${lerp(90, 0, pCf).toFixed(1)}px, ${(lerp(-40, 0, pCf) + d2).toFixed(1)}px) rotate(${(9 + Math.cos(lt*1.5)*1.5).toFixed(2)}deg)`;
+
+      const pBg = springPop((t - T.vo2 - 0.02) / 0.44);
+      el('s12-bg').style.opacity = easeOutCubic((t - T.vo2 - 0.02) / 0.22).toFixed(3);
+      el('s12-bg').style.transform = `translate(${lerp(80, 0, pBg).toFixed(1)}px, ${(lerp(60, 0, pBg) - d1).toFixed(1)}px) rotate(${(-10 + Math.sin(lt*1.4)*1.3).toFixed(2)}deg)`;
+
+      const pGh = springPop((t - T.vo2 + 0.06) / 0.42);
+      el('s12-ghost').style.opacity = easeOutCubic((t - T.vo2 + 0.06) / 0.22).toFixed(3);
+      el('s12-ghost').style.transform = `translateY(${lerp(45, 0, pGh).toFixed(1)}px) rotate(3deg)`;
+    }
+
+    function renderS13(t) {
+      setScene('scene-13');
+      const T = TIMING.s13, lt = t - T.start, dur = T.end - T.start;
+      el('s13-bg').style.transform = `scale(${lerp(1.0, 1.075, easeOutCubic(lt / dur)).toFixed(4)})`;
+      const pSt = easeOutCubic((lt - 0.04) / 0.26);
+      el('s13-stamp').style.opacity = pSt.toFixed(3);
+      el('s13-stamp').style.transform = `translateY(${lerp(-18, 0, pSt).toFixed(1)}px)`;
+
+      [{id:'s13-b1',t0:T.pop1,rot:-1.6},{id:'s13-b2',t0:T.pop2,rot:1.8},{id:'s13-b3',t0:T.pop3,rot:-1.2}].forEach((b) => {
+        const p = springPop((t - b.t0) / 0.30);
+        el(b.id).style.opacity = easeOutCubic((t - b.t0) / 0.12).toFixed(3);
+        el(b.id).style.transform = `translateY(${lerp(24, 0, p).toFixed(1)}px) scale(${lerp(0.80, 1.0, p).toFixed(4)}) rotate(${b.rot}deg)`;
+      });
+    }
+
+    function renderS14(t) {
+      setScene('scene-14');
+      const T = TIMING.s14, lt = t - T.start, dur = T.end - T.start;
+      const squeeze = easeInOutCubic(lt / dur);
+      const pw1 = springPop((lt + 0.05) / 0.30);
+      el('s14-w1').style.opacity = Math.max(0.35, easeOutCubic((lt + 0.05) / 0.14)).toFixed(3);
+      el('s14-w1').style.transform = `scale(${lerp(0.90, 1.0, pw1).toFixed(4)})`;
+
+      const pw2 = springPop((t - T.vo2 + 0.04) / 0.36);
+      el('s14-w2').style.opacity = easeOutCubic((t - T.vo2 + 0.04) / 0.16).toFixed(3);
+      el('s14-w2').style.transform = `translateY(${lerp(28, 0, pw2).toFixed(1)}px) scale(${lerp(0.90, 1.0, pw2).toFixed(4)})`;
+
+      [
+        {id:'s14-o1',d:0.04,fx:-140,fy:-110,tx:22,ty:16,rot:12},
+        {id:'s14-o2',d:0.16,fx:140,fy:-100,tx:-20,ty:18,rot:-10},
+        {id:'s14-o3',d:0.28,fx:-140,fy:120,tx:22,ty:-18,rot:10},
+        {id:'s14-o4',d:0.40,fx:140,fy:120,tx:-22,ty:-18,rot:8}
+      ].forEach((o, i) => {
+        const p = springPop((lt - o.d) / 0.36);
+        el(o.id).style.opacity = easeOutCubic((lt - o.d) / 0.16).toFixed(3);
+        el(o.id).style.transform = `translate(${lerp(o.fx, o.tx*squeeze, p).toFixed(1)}px, ${(lerp(o.fy, o.ty*squeeze, p) + Math.sin(lt*2.2+i)*5).toFixed(1)}px) rotate(${o.rot}deg)`;
+      });
+
+      [
+        {id:'s14-c1',d:0.10,fy:-70,fx:0,rot:-2.0,sy:14,sx:0},
+        {id:'s14-c2',d:0.28,fy:-70,fx:0,rot:2.5,sy:14,sx:0},
+        {id:'s14-c3',d:0.46,fy:0,fx:-120,rot:-4.0,sy:0,sx:26},
+        {id:'s14-c4',d:0.64,fy:0,fx:120,rot:3.0,sy:0,sx:-26},
+        {id:'s14-c5',d:0.82,fy:70,fx:0,rot:1.8,sy:-16,sx:0},
+        {id:'s14-c6',d:1.00,fy:70,fx:0,rot:-2.2,sy:-16,sx:0}
+      ].forEach((c) => {
+        const p = springPop((lt - c.d) / 0.30);
+        el(c.id).style.opacity = easeOutCubic((lt - c.d) / 0.12).toFixed(3);
+        el(c.id).style.transform = `translate(${lerp(c.fx, c.sx*squeeze, p).toFixed(1)}px, ${lerp(c.fy, c.sy*squeeze, p).toFixed(1)}px) scale(${lerp(0.82, 1.0, p).toFixed(4)}) rotate(${c.rot}deg)`;
+      });
+      el('s14-lines').style.opacity = easeOutCubic((lt - 0.35) / 0.65).toFixed(3);
+    }
+
+    function renderS21(t) {
+      setScene('scene-21');
+      const T = TIMING.s21, lt = t - T.start, dur = T.end - T.start;
+      el('s21-bg').style.transform = `scale(${lerp(1.0, 1.07, easeOutCubic(lt / dur)).toFixed(4)})`;
+      el('s21-stamp').style.opacity = easeOutCubic((lt - 0.04) / 0.24).toFixed(3);
+
+      const pVn = springPop((lt + 0.04) / 0.40);
+      el('s21-vn').style.opacity = Math.max(0.3, easeOutCubic((lt + 0.04) / 0.18)).toFixed(3);
+      el('s21-vn').style.transform = `translate(-50%, ${lerp(24, 0, pVn).toFixed(1)}px) scale(${lerp(0.95, 1.0, pVn).toFixed(4)})`;
+
+      // Animated waveform playhead sweeping across bars + live timer
+      const prog = clamp01((lt - 0.15) / Math.max(1.0, dur - 0.4));
+      const playedIdx = Math.floor(prog * barEls.length);
+      barEls.forEach((b, idx) => {
+        const baseH = BAR_HEIGHTS[idx];
+        const pulse = idx <= playedIdx ? (0.82 + 0.26 * Math.abs(Math.sin(lt * 7.5 + idx * 0.65))) : 1.0;
+        b.style.height = `${Math.round(baseH * pulse)}px`;
+        b.style.background = idx <= playedIdx ? '#b83f0a' : '#d4d4d8';
+      });
+      const fakeSec = Math.round(prog * 2712); // sweeps cleanly up to 45:12
+      const mm = String(Math.floor(fakeSec / 60)).padStart(2, '0');
+      const ss = String(fakeSec % 60).padStart(2, '0');
+      el('s21-timer').textContent = `${mm}:${ss}`;
+    }
+
+    function renderS22(t) {
+      setScene('scene-22');
+      const T = TIMING.s22, lt = t - T.start;
+      // Phương án A: rapid inward zip (0 -> 0.45s) then CLEAN SILENCE DROP!
+      const pZip = easeInOutCubic(lt / 0.45);
+      const zipOp = clamp01(1 - (lt - 0.12) / 0.34);
+      [
+        {id:'s22-o1',tx:540,ty:320,rot:12},
+        {id:'s22-o2',tx:-540,ty:320,rot:-10},
+        {id:'s22-o3',tx:540,ty:-320,rot:-10},
+        {id:'s22-o4',tx:-540,ty:-320,rot:9}
+      ].forEach((o) => {
+        el(o.id).style.opacity = zipOp.toFixed(3);
+        el(o.id).style.transform = `translate(${(o.tx * pZip).toFixed(1)}px, ${(o.ty * pZip).toFixed(1)}px) scale(${lerp(1.0, 0.32, pZip).toFixed(3)}) rotate(${o.rot}deg)`;
+      });
+
+      // Command bar emerges cleanly right after the collapse!
+      const pCmd = springPop((lt - 0.24) / 0.42);
+      const cmdOp = easeOutCubic((lt - 0.22) / 0.20);
+      el('s22-cmd').style.opacity = cmdOp.toFixed(3);
+      el('s22-cmd').style.transform = `translate(-50%, -50%) scale(${lerp(0.90, 1.0, pCmd).toFixed(4)})`;
+
+      // Cursor arcs onto Vermilion Chạy ↵ at T.click
+      const cur = el('s22-cursor');
+      if (t < T.click - 1.1) { cur.style.opacity = '0'; el('s22-ripple').style.opacity = '0'; }
+      else {
+        const pCur = easeInOutCubic((t - (T.click - 0.95)) / 0.90);
+        const u = 1 - pCur;
+        const x = u*u*1720 + 2*u*pCur*1600 + pCur*pCur*1530;
+        const y = u*u*860 + 2*u*pCur*610 + pCur*pCur*540;
+        const dip = (t >= T.click && t <= T.click + 0.14) ? 0.88 : 1.0;
+        cur.style.opacity = easeOutCubic((t - (T.click - 1.1)) / 0.20).toFixed(3);
+        cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${dip})`;
+        el('s22-run').style.transform = `scale(${dip === 0.88 ? 0.92 : 1.0})`;
+        const rip = el('s22-ripple');
+        if (t >= T.click && t <= T.click + 0.45) {
+          const pr = (t - T.click) / 0.45;
+          rip.style.opacity = (1 - pr).toFixed(3);
+          rip.style.transform = `translate(${(x - 28).toFixed(1)}px, ${(y - 28).toFixed(1)}px) scale(${(0.35 + pr * 1.4).toFixed(3)})`;
+        } else rip.style.opacity = '0';
+      }
+
+      // 3 output chips pop right after command bar settles (zero empty bar!) and pulse on click
+      ['s22-p1','s22-p2','s22-p3'].forEach((id, idx) => {
+        const dChip = 0.72 + idx * 0.14;
+        const p = springPop((lt - dChip) / 0.30);
+        const chipEl = el(id);
+        chipEl.style.opacity = easeOutCubic((lt - dChip) / 0.16).toFixed(3);
+        const activeClick = t >= T.click;
+        chipEl.style.borderColor = activeClick ? '#b83f0a' : '#d4d4d8';
+        chipEl.style.background = activeClick ? '#fff5ef' : '#ffffff';
+        chipEl.style.transform = `translateY(${lerp(14, 0, p).toFixed(1)}px) scale(${lerp(0.92, 1.0, p).toFixed(4)})`;
+      });
+    }
+
+    function renderS23(t) {
+      setScene('scene-23');
+      const T = TIMING.s23, lt = t - T.start, dur = T.end - T.start;
+      const sc = lerp(0.97, 1.015, easeOutCubic(lt / dur));
+      el('s23-img').style.transform = `scale(${sc.toFixed(4)})`;
+
+      // Highlight boxes breathe in nicely around mid-shot when Bodi names the 4 KPIs
+      const pHl1 = easeOutCubic((lt - 1.6) / 0.45);
+      el('s23-hl1').style.opacity = pHl1.toFixed(3);
+      const pHl2 = easeOutCubic((lt - 3.6) / 0.45);
+      el('s23-hl2').style.opacity = pHl2.toFixed(3);
+
+      const pBar = springPop((lt - 2.0) / 0.40);
+      el('s23-bar').style.opacity = easeOutCubic((lt - 2.0) / 0.22).toFixed(3);
+      el('s23-bar').style.transform = `translate(-50%, ${lerp(36, 0, pBar).toFixed(1)}px)`;
+    }
+
+    function renderS24(t) {
+      setScene('scene-24');
+      const T = TIMING.s24, lt = t - T.start, dur = T.end - T.start;
+      // Smooth spring zoom into S5 QC column (1.06 -> 1.18)
+      const z = lerp(1.06, 1.18, easeOutCubic(lt / 1.4));
+      el('s24-img').style.transform = `scale(${z.toFixed(4)})`;
+
+      const pVeil = easeOutCubic((lt - 0.12) / 0.45);
+      el('s24-vl').style.opacity = pVeil.toFixed(3);
+      el('s24-vr').style.opacity = pVeil.toFixed(3);
+      el('s24-badge').style.opacity = easeOutCubic((lt - 0.18) / 0.30).toFixed(3);
+
+      // Callout #1 (24h resting -> Agtron & cupping)
+      const pc1 = springPop((lt - 0.45) / 0.38);
+      el('s24-c1').style.opacity = easeOutCubic((lt - 0.45) / 0.18).toFixed(3);
+      el('s24-c1').style.transform = `translateX(${lerp(60, 0, pc1).toFixed(1)}px)`;
+
+      // Callout #2 (Max 20% loss) pops right at T.c2!
+      const pc2 = springPop((t - T.c2 + 0.05) / 0.38);
+      el('s24-c2').style.opacity = easeOutCubic((t - T.c2 + 0.05) / 0.18).toFixed(3);
+      el('s24-c2').style.transform = `translateX(${lerp(60, 0, pc2).toFixed(1)}px)`;
+    }
+
+    function renderS31(t) {
+      setScene('scene-31');
+      const T = TIMING.s31, lt = t - T.start, dur = T.end - T.start;
+      el('s31-img').style.transform = `scale(${lerp(1.0, 1.012, easeOutCubic(lt / dur)).toFixed(4)})`;
+      el('s31-veil').style.opacity = easeOutCubic((lt - 0.15) / 0.45).toFixed(3);
+
+      const pSla = easeOutCubic((lt - 0.22) / 0.32);
+      el('s31-sla-box').style.opacity = pSla.toFixed(3);
+      el('s31-pill').style.opacity = pSla.toFixed(3);
+      el('s31-pill').style.transform = `translateY(${lerp(-14, 0, pSla).toFixed(1)}px)`;
+
+      // Amber Gap card pops cleanly right when Bodi mentions missing data!
+      const pGap = springPop((t - T.gap + 0.08) / 0.40);
+      el('s31-gap').style.opacity = easeOutCubic((t - T.gap + 0.08) / 0.18).toFixed(3);
+      el('s31-gap').style.transform = `translate(-50%, ${lerp(42, 0, pGap).toFixed(1)}px)`;
+    }
+
+    function renderS32(t) {
+      setScene('scene-32');
+      const T = TIMING.s32, lt = t - T.start, dur = T.end - T.start;
+      // Gentle slow drift downward to emphasize the deep Backstage/Support engine
+      el('s32-img').style.transform = `scale(${lerp(1.0, 1.035, easeOutCubic(lt / dur)).toFixed(4)})`;
+
+      // Vermilion laser beam sweeps left -> right along the REAL Line of Visibility (0.08s -> 0.95s)
+      const pLaser = easeInOutCubic((lt - 0.08) / 0.88);
+      el('s32-laser').style.transform = `scaleX(${pLaser.toFixed(4)})`;
+
+      // Top Frontstage dims gently as the line draws across
+      const pTop = easeOutCubic((lt - 0.45) / 0.65);
+      el('s32-top-veil').style.opacity = pTop.toFixed(3);
+      el('s32-lbadge').style.opacity = easeOutCubic((lt - 0.65) / 0.32).toFixed(3);
+
+      // Grounded empathy bar rises cleanly on the emotional peak
+      const pBar = springPop((lt - 1.85) / 0.48);
+      el('s32-bar').style.opacity = easeOutCubic((lt - 1.85) / 0.28).toFixed(3);
+      el('s32-bar').style.transform = `translate(-50%, ${lerp(34, 0, pBar).toFixed(1)}px)`;
+    }
+
+    function renderS33(t) {
+      setScene('scene-33');
+      const T = TIMING.s33, lt = t - T.start;
+      const pKick = easeOutCubic((lt + 0.04) / 0.30);
+      el('s33-kicker').style.opacity = Math.max(0.3, pKick).toFixed(3);
+
+      // Pillar 1 ("Gặp người thật")
+      const p1 = springPop((lt - 0.35) / 0.42);
+      el('s33-p1').style.opacity = easeOutCubic((lt - 0.35) / 0.22).toFixed(3);
+      el('s33-p1').style.transform = `translateY(${lerp(32, 0, p1).toFixed(1)}px)`;
+
+      // Plus + Pillar 2 ("Dùng đúng Skill") syncs to T.p2!
+      const pPlus = springPop((t - T.p2 + 0.20) / 0.34);
+      el('s33-plus').style.opacity = easeOutCubic((t - T.p2 + 0.20) / 0.18).toFixed(3);
+      el('s33-plus').style.transform = `scale(${lerp(0.6, 1.0, pPlus).toFixed(4)})`;
+
+      const p2 = springPop((t - T.p2 + 0.05) / 0.42);
+      el('s33-p2').style.opacity = easeOutCubic((t - T.p2 + 0.05) / 0.22).toFixed(3);
+      el('s33-p2').style.transform = `translateY(${lerp(32, 0, p2).toFixed(1)}px)`;
+
+      // Authentic SVGL GitHub End-Card rises cleanly & holds completely static for final ~2.35s!
+      const pEnd = springPop((t - T.endcard + 0.35) / 0.44);
+      el('s33-end').style.opacity = easeOutCubic((t - T.endcard + 0.35) / 0.24).toFixed(3);
+      el('s33-end').style.transform = `translateY(${lerp(28, 0, pEnd).toFixed(1)}px)`;
+    }
+
+    window.__setTiming = function(newTiming) {
+      TIMING = newTiming;
+      const sc = el('scrubber');
+      if (sc) sc.max = String(TIMING.duration);
+    };
+
+    window.__seekToTime = function(t) {
+      t = Math.max(0, Math.min(TIMING.duration, t));
+      if (t < TIMING.s11.end) renderS11(t);
+      else if (t < TIMING.s12.end) renderS12(t);
+      else if (t < TIMING.s13.end) renderS13(t);
+      else if (t < TIMING.s14.end) renderS14(t);
+      else if (t < TIMING.s21.end) renderS21(t);
+      else if (t < TIMING.s22.end) renderS22(t);
+      else if (t < TIMING.s23.end) renderS23(t);
+      else if (t < TIMING.s24.end) renderS24(t);
+      else if (t < TIMING.s31.end) renderS31(t);
+      else if (t < TIMING.s32.end) renderS32(t);
+      else renderS33(t);
+    };
+
+    if (new URLSearchParams(location.search).get('export') === '1') {
+      document.body.classList.add('is-export');
+    } else {
+      fetch('assets/full_audio_bodi/full_timing.json').then(r => r.json()).then(d => {
+        window.__setTiming(d);
+        window.__seekToTime(0);
+      }).catch(() => window.__seekToTime(0));
+      const scrubber = el('scrubber'), readout = el('time-readout'), btn = el('btn-play');
+      let playing = false, curT = 0, lastTs = 0;
+      function upd(t) {
+        window.__seekToTime(t);
+        scrubber.value = t.toFixed(3);
+        readout.textContent = `${t.toFixed(2)}s / ${TIMING.duration.toFixed(2)}s`;
+      }
+      scrubber.addEventListener('input', () => { playing = false; btn.textContent = 'Play'; curT = parseFloat(scrubber.value); upd(curT); });
+      btn.addEventListener('click', () => {
+        playing = !playing; btn.textContent = playing ? 'Pause' : 'Play';
+        if (playing) { if (curT >= TIMING.duration - 0.05) curT = 0; lastTs = performance.now(); requestAnimationFrame(loop); }
+      });
+      function loop(now) {
+        if (!playing) return;
+        curT += (now - lastTs) / 1000; lastTs = now;
+        if (curT >= TIMING.duration) { curT = TIMING.duration; playing = false; btn.textContent = 'Play'; }
+        upd(curT);
+        if (playing) requestAnimationFrame(loop);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+Source-URL: https://lawsofux.com/hicks-law/
+Fetched: 2026-12-13T09:06:20+00:00
+
+Skip to main content
+Laws of UX
+Menu
+Articles
+Book
+Cards
+Info
+Store
+Back to all
+Dark Mode
+Light Mode
+English
+English
+Español
+Francais
+عربي
+فارسی
+English
+Español
+Francais
+عربي
+فارسی
+Hick’s Law
+The time it takes to make a decision increases with the number and complexity of choices.
+The time it takes to make a decision increases with the number and complexity of choices.
+Takeaways
+Minimize choices when response times are critical to decrease decision time.
+Break complex tasks into smaller steps in order to decrease cognitive load.
+Avoid overwhelming users by highlighting recommended options.
+Use progressive onboarding to minimize cognitive load for new users.
+Be careful not to simplify to the point of abstraction.
+Examples
+Google Homepage
+Google keeps the decisions required to enter a keyword to a minimum by eliminating any additional content that could distract from the act of typing a keyword or require additional decision-making.
+Apple TV Remote
+Apple TV remotes don’t require a substantial amount of working memory and therefore incurs much less cognitive load. By transferring complexity to the TV interface itself, information can be effectively organized and progressively disclosed within menus.
+Slack’s Progressive Onboarding
+Instead of dropping users into a fully featured app after enduring a few onboarding slides, Slack uses a bot to engage users and prompt them to learn the messaging feature consequence-free. To prevent new users from feeling overwhelmed, Slack hides all features except for the messaging input. Once users have learned how to message via Slackbot, they are progressively introduced to additional features.
+Origins
+Hick’s Law (or the Hick-Hyman Law) is named after a British and an American psychologist team of William Edmund Hick and Ray Hyman. In 1952, this pair set out to examine the relationship between the number of stimuli present and an individual’s reaction time to any given stimulus. As you would expect, the more stimuli to choose from, the longer it takes the user to make a decision on which one to interact with. Users bombarded with choices have to take time to interpret and decide, giving them work they don’t want.
+Source
+Further Reading
+UX Psychology: Google Search
+Jon Yablonski
+The Choice Overload Effect: Why simplicity is the key to perfecting your experience
+Jennifer Clinehens | Medium
+Hick’s Law: Making the choice easier for users
+Mads Soegaard | Interaction Design Foundation
+Hick’s Law — Quick Decision Making
+Anton Nikolov | Medium.com
+The Psychology Principles Every UI/UX Designer Needs to Know
+Thanasis Rigopoulos | Marvel
+Hick’s Law on Wikipedia
+Wikipedia
+Buy Large Format Poster
+Download free poster
+Related
+Choice Overload
+The tendency for people to get overwhelmed when they are presented with a large number of options, often used interchangeably with the term paradox of choice.
+Doherty Threshold
+Productivity soars when a computer and its users interact at a pace (<400ms) that ensures that neither has to wait on the other.
+Fitts’s Law
+The time to acquire a target is a function of the distance to and size of the target.
+Next
+Jakob’s Law
+Back to Top
+Laws of UX © Jon Yablonski 2026
+Contact
+|
+Privacy |
+License

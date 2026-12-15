@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractName": "bodi-audio-contract",
+  "contractVersion": "1.0.0",
+  "requiredTopLevelKeys": [
+    "meta",
+    "artifacts",
+    "clips",
+    "loudness",
+    "listeningAudit"
+  ],
+  "meta": {
+    "required": ["contractName", "contractVersion", "slug", "scope", "provider", "voice", "modelsUsed"]
+  },
+  "artifacts": {
+    "required": ["masterWavPath", "voCheckMp3Path", "timingJsonPath"]
+  },
+  "loudness": {
+    "targetLufs": -16.0,
+    "toleranceLufs": 1.0
+  }
+}

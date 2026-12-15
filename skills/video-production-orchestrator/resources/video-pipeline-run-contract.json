@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractName": "video-pipeline-run-contract",
+  "contractVersion": "1.0.0",
+  "requiredTopLevelKeys": [
+    "meta",
+    "pipelineConfig",
+    "reusedSkills",
+    "stageManifests",
+    "humanGateApprovals",
+    "handoffReadiness"
+  ],
+  "meta": {
+    "required": ["contractName", "contractVersion", "slug", "projectDir", "aspectRatio"]
+  },
+  "pipelineConfig": {
+    "required": ["mode", "approvalMode", "voiceEngine", "voiceName", "defaultSpeed", "speedVariants"]
+  },
+  "stageManifests": {
+    "required": [
+      "stage1ScriptJson",
+      "stage1ScriptMd",
+      "stage2AssetsManifest",
+      "stage3StoryboardManifest",
+      "stage4AudioManifest",
+      "stage5RenderManifest"
+    ]
+  }
+}

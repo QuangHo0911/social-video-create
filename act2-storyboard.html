@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Act 2 Visual Storyboard — DSN Roastery (Shapes Mixed-Media × Live Ref)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f0ec;
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --raised: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #b83f0a;
+      --accent-soft: #fff5ef;
+      --accent-border: #f2c4ae;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 32px 44px;
+    }
+
+    .board-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .board-h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .board-sub {
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .board-kpis {
+      display: flex;
+      gap: 26px;
+      flex-shrink: 0;
+    }
+
+    .kpi { display: flex; flex-direction: column; gap: 2px; }
+    .kpi small { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; }
+    .kpi strong { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .act2-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .shot-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+    }
+
+    .shot-id.is-accent { background: var(--accent); }
+
+    .shot-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      flex: 1;
+    }
+
+    .shot-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .frame-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-meta {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    .vo-line { font-size: 13px; line-height: 1.52; color: var(--ink); }
+
+    .vo-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .vo-line code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--raised);
+      border: 1px solid var(--border);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .spec-strip {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+    .spec-strip b { color: var(--ink); }
+
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .cursor-ptr {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    /* ==================== S2.1: ROASTERY CUPPING + VOICE-NOTE CAPTURE PILL ==================== */
+    .s21-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.14);
+    }
+
+    .s21-stamp {
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      background: rgba(9, 9, 11, 0.82);
+      padding: 4px 10px;
+      border-radius: 4px;
+      z-index: 6;
+    }
+
+    /* Exact Shapes 22.8s-26.5s Audio Player Pill over real documentary backdrop */
+    .vn-pill {
+      position: absolute;
+      left: 50%;
+      top: 14%;
+      transform: translateX(-50%);
+      width: 72%;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 8;
+    }
+
+    .vn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+    }
+
+    .vn-who {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .vn-player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vn-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vn-bars {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 26px;
+    }
+
+    .vn-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--ink);
+    }
+
+    .vn-bars i.played { background: var(--accent); }
+    .vn-bars i.dim { background: #d4d4d8; }
+
+    .vn-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vn-quote {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vn-quote strong { color: var(--ink); }
+
+    /* ==================== S2.2: PHƯƠNG ÁN A — COLLAGE → SILENCE DROP → SKILL BAR ==================== */
+    .s22-paper {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .s22-ghost-cutout {
+      position: absolute;
+      opacity: 0.22;
+      filter: grayscale(30%);
+      pointer-events: none;
+    }
+
+    .s22-converge-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .s22-silence-tag {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 8;
+    }
+
+    .s22-cmd {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 72%;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .s22-cmd-top {
+      padding: 10px 14px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+    }
+
+    .s22-file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 7px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .s22-cmd-main {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .s22-cmd-str {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s22-run-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 6px 13px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .s22-cmd-out {
+      padding: 9px 16px;
+      background: #fafafa;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s22-out-chip {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 3px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ==================== S2.3: LIVE REF OVERVIEW + VERMILION KPI HIGHLIGHTS ==================== */
+    .s23-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .s23-kpi-hl {
+      position: absolute;
+      top: 2.2%;
+      left: 30.2%;
+      width: 47.2%;
+      height: 10.5%;
+      border: 2px solid var(--accent);
+      background: rgba(184, 63, 10, 0.06);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .s23-tab-hl {
+      position: absolute;
+      top: 21.8%;
+      left: 14.5%;
+      width: 6.4%;
+      height: 4.5%;
+      border: 2px solid var(--accent);
+      background: rgba(184, 63, 10, 0.08);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .s23-float-strip {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      background: rgba(9, 9, 11, 0.92);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 8;
+    }
+
+    .s23-float-strip .acc { color: #f2c4ae; }
+
+    /* ==================== S2.4: LIVE REF S5 QC ZOOM + LIGHT VEIL SPOTLIGHT ==================== */
+    .s24-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 16%;
+      transform: scale(1.18);
+      transform-origin: 48% 36%;
+    }
+
+    /* Soft light veil dimming non-S5 columns (pixel-locked to S4/S5/S6 borders!) */
+    .s24-edge-clean {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2.2%;
+      background: #fafafa;
+      z-index: 5;
+    }
+
+    .s24-veil-left {
+      position: absolute;
+      left: 17.8%;
+      top: 0;
+      bottom: 0;
+      width: 19.2%;
+      background: rgba(250, 250, 250, 0.82);
+      border-right: 2px solid var(--accent);
+      z-index: 4;
+    }
+
+    .s24-veil-right {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 41.6%;
+      background: rgba(250, 250, 250, 0.88);
+      border-left: 2px solid var(--accent);
+      z-index: 4;
+    }
+
+    .s24-callout {
+      position: absolute;
+      right: 16px;
+      width: 35.5%;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 8;
+    }
+
+    .s24-callout small {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .s24-callout strong {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .s24-callout span {
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .s24-stage-badge {
+      position: absolute;
+      left: 38.2%;
+      top: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      z-index: 9;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-wrap">
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">ACT 2 VISUAL STORYBOARD · CHỐT TĨNH TRƯỚC KHI RENDER VIDEO</div>
+        <h1 class="board-h1">Act 2 — Real Talk, Silence Drop &amp; Live Blueprint Proof (~22s)</h1>
+        <p class="board-sub">
+          Giữ nguyên 1 giọng <code>Bodi</code> · <strong>Phương án A</strong> (Collage → Silence Drop → <code>/service-blueprint-brainstorm</code>) · Dùng <strong>DOM thật 100%</strong> của <code>DSN Roastery ?lang=vn</code>
+        </p>
+      </div>
+      <div class="board-kpis">
+        <div class="kpi"><small>Thời lượng Act 2</small><strong>~22 giây · 4 Shots</strong></div>
+        <div class="kpi"><small>Giọng đọc</small><strong>Bodi (Gemini TTS)</strong></div>
+        <div class="kpi"><small>Assets dùng</small><strong>1 Photo QC · 4 Cutouts · 2 Live DOM</strong></div>
+      </div>
+    </header>
+
+    <main class="act2-grid">
+
+      <!-- ==================== SHOT S2.1 ==================== -->
+      <article class="shot-card" id="shot-2-1">
+        <div class="shot-head">
+          <span class="shot-id">S2.1</span>
+          <h2 class="shot-title">Roastery Cupping Table + Diegetic Voice-Note Capture Pill</h2>
+          <span class="shot-time">00:00.0 – 00:05.5 (~5.5s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="bg-photo" src="assets/act2/photo-roastery-cupping.jpg" alt="Roastery QC Agtron and cupping table" />
+          <div class="s21-scrim"></div>
+          <span class="s21-stamp">NHÀ RANG DSN · GẶP TRỰC TIẾP QC (B2B)</span>
+
+          <div class="vn-pill">
+            <div class="vn-top">
+              <span class="vn-who"><i class="dot" style="background: var(--success);"></i> Buổi trò chuyện vận hành · QC Nhà Rang B2B</span>
+              <span>TP. HỒ CHÍ MINH</span>
+            </div>
+            <div class="vn-player">
+              <div class="vn-play">
+                <svg width="13" height="13" viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>
+              </div>
+              <div class="vn-bars">
+                <i class="played" style="height:8px"></i><i class="played" style="height:18px"></i><i class="played" style="height:24px"></i><i class="played" style="height:12px"></i>
+                <i class="played" style="height:20px"></i><i class="played" style="height:15px"></i><i class="played" style="height:25px"></i><i class="played" style="height:10px"></i>
+                <i class="played" style="height:22px"></i><i class="played" style="height:14px"></i><i class="played" style="height:19px"></i><i class="played" style="height:9px"></i>
+                <i class="dim" style="height:16px"></i><i class="dim" style="height:22px"></i><i class="dim" style="height:11px"></i><i class="dim" style="height:18px"></i>
+                <i class="dim" style="height:8px"></i><i class="dim" style="height:14px"></i><i class="dim" style="height:20px"></i><i class="dim" style="height:10px"></i>
+              </div>
+              <span class="vn-dur">45:12</span>
+            </div>
+            <div class="vn-quote">
+              <span><strong>2 mô hình:</strong> Rang gia công (White-label) &amp; Bán thành phẩm</span>
+              <span style="font-family:var(--font-mono);font-size:10px;color:var(--accent);font-weight:600;">LIVE CAPTURE</span>
+            </div>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Hôm trước mình xử lý cả hai đầu theo cách khác: đi gặp trực tiếp một bạn làm <code>QC</code> ở một nhà rang cà phê <code>B2B</code> để nghe kể chuyện vận hành thật.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 22.8s–26.5s Audio pill over real backdrop</span>
+            <span><b>Motion:</b> Slow push-in Agtron table · Playhead sweeps bars</span>
+            <span><b>SFX:</b> Play click + nhịp ấm mở lại</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S2.2 ==================== -->
+      <article class="shot-card" id="shot-2-2">
+        <div class="shot-head">
+          <span class="shot-id is-accent">S2.2 · PHƯƠNG ÁN A</span>
+          <h2 class="shot-title">Collage Converge → Silence Drop → Skill Command</h2>
+          <span class="shot-time">00:05.5 – 00:10.5 (~5.0s)</span>
+        </div>
+        <div class="frame-16x9">
+          <div class="s22-paper">
+            <!-- Converging arrows illustrating rapid collapse into clean silence -->
+            <svg class="s22-converge-svg" viewBox="0 0 760 428" fill="none">
+              <path d="M120 85 L235 160" stroke="#b83f0a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+              <path d="M645 85 L525 160" stroke="#b83f0a" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+              <path d="M125 350 L235 280" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+              <path d="M635 350 L525 280" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+            </svg>
+
+            <!-- Ghosted cutouts collapsing & vanishing on Silence Drop -->
+            <img class="s22-ghost-cutout" src="assets/act1/cutout-keyboard.png" style="width:125px;left:18px;top:16px;transform:rotate(12deg);" alt="" />
+            <img class="s22-ghost-cutout" src="assets/act1/cutout-coffee.png" style="width:76px;right:24px;top:14px;transform:rotate(-8deg);" alt="" />
+            <img class="s22-ghost-cutout" src="assets/act1/cutout-notebook.png" style="width:94px;left:24px;bottom:14px;transform:rotate(-10deg);" alt="" />
+            <img class="s22-ghost-cutout" src="assets/act1/cutout-bag.png" style="width:90px;right:22px;bottom:14px;transform:rotate(9deg);" alt="" />
+
+            <span class="s22-silence-tag">SILENCE DROP · MỌI NHIỄU BIẾN MẤT</span>
+
+            <div class="s22-cmd">
+              <div class="s22-cmd-top">
+                <span class="s22-file-pill">
+                  <svg width="12" height="12" viewBox="0 0 256 256" fill="#52525b"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>
+                  dsn-roastery-qc-capture.md
+                </span>
+                <span>100% DỮ LIỆU THẬT · 0 TỰ BỊA</span>
+              </div>
+              <div class="s22-cmd-main">
+                <span class="s22-cmd-str">
+                  <svg width="16" height="16" viewBox="0 0 256 256" fill="#b83f0a"><path d="M117.31,134l-72,64a8,8,0,1,1-10.63-12L100,128,34.69,70a8,8,0,1,1,10.63-12l72,64a8,8,0,0,1,0,12ZM216,184H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Z"/></svg>
+                  /service-blueprint-brainstorm
+                </span>
+                <span class="s22-run-btn">Chạy ↵</span>
+              </div>
+              <div class="s22-cmd-out">
+                <span class="s22-out-chip"><i class="dot" style="background:var(--accent);"></i> Ma trận 7×5</span>
+                <span class="s22-out-chip"><i class="dot" style="background:var(--success);"></i> Vật tư 32</span>
+                <span class="s22-out-chip"><i class="dot" style="background:var(--ink);"></i> Điểm nghẽn 5</span>
+              </div>
+            </div>
+
+            <svg class="cursor-ptr" style="right: 15.8%; top: 53%;" viewBox="0 0 24 24" fill="none">
+              <path d="M5 3L19 12L12 13.5L9 20L5 3Z" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Rồi thay vì ngồi sắp xếp thủ công, mình đưa toàn bộ thông tin <code>capture</code> được vào <code>skill</code> <code>service-blueprint-brainstorm</code>.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 38.7s→41.1s Collage collapse → pure silence drop</span>
+            <span><b>Motion:</b> Cutouts zip inward &amp; vanish → Click <code>Chạy</code> → morph vào HTML</span>
+            <span><b>SFX:</b> Hard silence drop + 1 tiếng click chốt cực gọn</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S2.3 ==================== -->
+      <article class="shot-card" id="shot-2-3">
+        <div class="shot-head">
+          <span class="shot-id">S2.3</span>
+          <h2 class="shot-title">Live Ref Reveal: Bản Service Blueprint Thật (Nhà Rang DSN)</h2>
+          <span class="shot-time">00:10.5 – 00:16.5 (~6.0s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="s23-img" src="assets/act2/ref-dsn-overview.png" alt="Live DSN Roastery Service Blueprint overview" />
+          <div class="s23-kpi-hl"></div>
+          <div class="s23-tab-hl"></div>
+          <div class="s23-float-strip">
+            <span class="acc">7 GIAI ĐOẠN</span>
+            <span>·</span>
+            <span class="acc">5 TẦNG VẬN HÀNH</span>
+            <span>·</span>
+            <span>6 VAI TRÒ</span>
+            <span>·</span>
+            <span>32 HẠNG MỤC</span>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Chỉ từ một buổi trò chuyện, mọi thứ được hệ thống lại thành một bản <code>Service Blueprint</code> tương tác hoàn chỉnh: <strong>7 giai đoạn, 5 tầng vận hành, 6 vai trò và 32 hạng mục</strong>.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Source:</b> DOM thật 100% từ <code>service-blueprint-dsn-roastery-vn-en.html?lang=vn</code></span>
+            <span><b>Motion:</b> Clean scale-in 0.96→1.0 · KPI underline chạy khớp 4 con số</span>
+            <span><b>SFX:</b> 1 hợp âm ấm mở ra (giải tỏa căng thẳng)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S2.4 ==================== -->
+      <article class="shot-card" id="shot-2-4">
+        <div class="shot-head">
+          <span class="shot-id">S2.4</span>
+          <h2 class="shot-title">Focus Zoom S5 QC: 24h Nghỉ Agtron &amp; Hao Hụt ≤ 20%</h2>
+          <span class="shot-time">00:16.5 – 00:22.5 (~6.0s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="s24-img" src="assets/act2/ref-dsn-s5-qc.png" alt="Live DSN Roastery S5 QC Backstage column" />
+          <div class="s24-edge-clean"></div>
+          <div class="s24-veil-left"></div>
+          <div class="s24-veil-right"></div>
+
+          <span class="s24-stage-badge">S5 · KIỂM SOÁT CHẤT LƯỢNG (QC)</span>
+
+          <div class="s24-callout" style="top: 22%;">
+            <small>● QC · CHI TIẾT ĐỜI #1</small>
+            <strong>Nghỉ bắt buộc 24 giờ sau rang → đo màu Agtron &amp; cupping</strong>
+            <span>Máy quang phổ RoastRite: 70g nguyên hạt + 12g bột xay</span>
+          </div>
+
+          <div class="s24-callout" style="bottom: 14%;">
+            <small>● QC · CHI TIẾT ĐỜI #2</small>
+            <strong>Ngưỡng hao hụt tối đa 20%</strong>
+            <span>Nhặt 100g defect ngay sau rang — vượt 20% → Roaster rang bù</span>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Bodi</span>
+            “Giữ nguyên những chi tiết rất đời — như <strong>24 giờ nghỉ</strong> sau rang trước khi đo màu <code>Agtron</code> và <code>cupping</code>, hay ngưỡng hao hụt tối đa <strong>20%</strong>.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Focal Rule:</b> Light veil 0.82 che cột phụ · chỉ cô lập cột <code>S5</code></span>
+            <span><b>Motion:</b> Spring zoom 1.0→1.25× · 2 callout bật khớp VO (reading hold 1.3s)</span>
+            <span><b>SFX:</b> 2 tiếng focus-lock mảnh</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contractName": "motion-render-contract",
+  "contractVersion": "1.0.0",
+  "requiredTopLevelKeys": [
+    "meta",
+    "sources",
+    "outputs",
+    "qaEvidence"
+  ],
+  "meta": {
+    "required": ["contractName", "contractVersion", "slug", "width", "height", "fps", "productDesignerActivated"]
+  },
+  "sources": {
+    "required": ["htmlPath", "audioWavPath", "timingJsonPath"]
+  },
+  "outputItemRequired": [
+    "variantId",
+    "speed",
+    "mp4Path",
+    "contactSheetPath"
+  ]
+}

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Act 1 Visual Storyboard — DSN Roastery (Shapes Mixed-Media × Editorial Vermilion)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f0ec;
+      --paper: #f7f6f2;
+      --surface: #ffffff;
+      --raised: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #b83f0a;
+      --accent-soft: #fff5ef;
+      --accent-border: #f2c4ae;
+      --success: #15803d;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 28px 32px 44px;
+    }
+
+    .board-wrap {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Editorial Top Header (Zero shadow, hairline rules) */
+    .board-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .board-h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .board-sub {
+      margin-top: 5px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .board-kpis {
+      display: flex;
+      gap: 26px;
+      flex-shrink: 0;
+    }
+
+    .kpi {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi small {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .kpi strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2x2 Master Grid for Act 1 (4 high-impact shots) */
+    .act1-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shot-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .shot-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+    }
+
+    .shot-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      flex: 1;
+    }
+
+    .shot-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 16:9 Frame Container */
+    .frame-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Shot Meta Footer */
+    .shot-meta {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      flex: 1;
+    }
+
+    .vo-line {
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .vo-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .vo-line code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--raised);
+      border: 1px solid var(--border);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+
+    .spec-strip {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+
+    .spec-strip b { color: var(--ink); }
+
+    /* Shared editorial icons/dots */
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .cursor-ptr {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* ==================== SHOT S1.1: DESK PHOTO + MACRO AI PROMPT OVERLAY ==================== */
+    .s11-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.08);
+    }
+
+    .s11-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 68%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .s11-prompt-bar {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .s11-prompt-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .s11-enter-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .s11-hollow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #fafafa;
+    }
+
+    .s11-col {
+      padding: 12px 13px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .s11-col:last-child { border-right: 0; }
+
+    .s11-col small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #a1a1aa;
+      font-weight: 600;
+    }
+
+    .s11-col strong {
+      font-size: 12.5px;
+      color: #71717a;
+      font-weight: 600;
+    }
+
+    .s11-col .empty-dash {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #d4d4d8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+
+    .s11-foot {
+      padding: 8px 14px;
+      background: var(--accent-soft);
+      border-top: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ==================== SHOT S1.2: FLOATING CUTOUTS + NAKED CENTER KINETIC TYPE ==================== */
+    .s12-paper {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+    }
+
+    .cutout-img {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(9, 9, 11, 0.08));
+    }
+
+    .s12-type {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 5;
+      width: 68%;
+    }
+
+    .s12-type h2 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .s12-type p {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .s12-ghost-tag {
+      position: absolute;
+      background: #ffffff;
+      border: 1px dashed var(--border-strong);
+      border-radius: 5px;
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #a1a1aa;
+    }
+
+    /* ==================== SHOT S1.3: CAFE PHOTO + STACCATO MACRO NOTE OVERLAYS ==================== */
+    .s13-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.14);
+    }
+
+    .macro-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 14px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 5;
+    }
+
+    .macro-bubble .mb-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .macro-bubble .mb-text {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .macro-bubble .mb-text .acc { color: var(--accent); }
+
+    .s13-time-stamp {
+      position: absolute;
+      left: 18px;
+      top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(9, 9, 11, 0.78);
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      z-index: 6;
+    }
+
+    /* ==================== SHOT S1.4: RADIAL COLLAGE FRAMING CENTER TYPE ==================== */
+    .s14-paper {
+      position: absolute;
+      inset: 0;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .s14-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .s14-chip {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
+    .s14-chip.is-warn {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .s14-chip.is-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .s14-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .s14-center h2 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .s14-center span {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="board-wrap">
+    <header class="board-header">
+      <div>
+        <div class="eyebrow">ACT 1 VISUAL STORYBOARD · CHỐT TRƯỚC KHI QUA ACT 2 &amp; ACT 3</div>
+        <h1 class="board-h1">Act 1 — The Dual Trap (00:00.0 – 00:12.5)</h1>
+        <p class="board-sub">
+          Mixed-Media Kinetic Collage (style <code>a_day_in_hr</code>) × Editorial Monochrome &amp; Vermilion <code>#b83f0a</code> (ref <code>DSN Roastery ?lang=vn</code>) · 0 phụ đề đáy truyền thống
+        </p>
+      </div>
+      <div class="board-kpis">
+        <div class="kpi"><small>Thời lượng Act 1</small><strong>12.5 giây · 4 Shots</strong></div>
+        <div class="kpi"><small>Tỷ lệ &amp; Nhịp</small><strong>16:9 · Staccato ~3s/shot</strong></div>
+        <div class="kpi"><small>Assets dùng</small><strong>2 Photo · 4 Cutouts · Macro UI</strong></div>
+      </div>
+    </header>
+
+    <main class="act1-grid">
+
+      <!-- ==================== SHOT S1.1 ==================== -->
+      <article class="shot-card" id="shot-1-1">
+        <div class="shot-head">
+          <span class="shot-id">S1.1</span>
+          <h2 class="shot-title">Desk Photo + Macro AI Prompt &amp; Hollow 3-Step Grid</h2>
+          <span class="shot-time">00:00.0 – 00:03.2 (3.2s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="bg-photo" src="assets/act1/photo-designer-desk.jpg" alt="Designer desk" />
+          <div class="s11-scrim"></div>
+
+          <div class="s11-overlay">
+            <div class="s11-prompt-bar">
+              <div class="s11-prompt-text">
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="#b83f0a"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
+                “Vẽ Service Blueprint cho nhà rang cà phê”
+              </div>
+              <span class="s11-enter-btn">Tạo ↵</span>
+            </div>
+            <div class="s11-hollow-grid">
+              <div class="s11-col">
+                <small>S1</small>
+                <strong>Đặt hàng</strong>
+                <div class="empty-dash">Hậu trường: —</div>
+              </div>
+              <div class="s11-col">
+                <small>S2</small>
+                <strong>Sản xuất</strong>
+                <div class="empty-dash">Hậu trường: —</div>
+              </div>
+              <div class="s11-col">
+                <small>S3</small>
+                <strong>Giao hàng</strong>
+                <div class="empty-dash">Hậu trường: —</div>
+              </div>
+            </div>
+            <div class="s11-foot">
+              <span>Mẫu chung · Không có dữ liệu vận hành thật</span>
+              <span style="font-family: var(--font-mono); font-size: 10px;">AI GENERIC</span>
+            </div>
+          </div>
+
+          <svg class="cursor-ptr" style="right: 17.5%; top: 37%;" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3L19 12L12 13.5L9 20L5 3Z" fill="#09090b" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Giọng 1</span>
+            “Ngồi vẽ <code>Service Blueprint</code> bằng cách tự đoán… hay hỏi <code>AI</code> suông?”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 00:00.9 desk + 13.7s diegetic menu</span>
+            <span><b>Cut/Motion:</b> Typing snap → Cursor click <code>Tạo</code> → 3 ô rỗng bật ra</span>
+            <span><b>SFX:</b> Gõ phím + click chuột tách</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S1.2 ==================== -->
+      <article class="shot-card" id="shot-1-2">
+        <div class="shot-head">
+          <span class="shot-id">S1.2</span>
+          <h2 class="shot-title">Editorial Paper + Cutouts + Naked Center Kinetic Type</h2>
+          <span class="shot-time">00:03.2 – 00:06.0 (2.8s)</span>
+        </div>
+        <div class="frame-16x9">
+          <div class="s12-paper">
+            <!-- Real cropped Nano Banana cutouts floating around center text (exact 19.2s Shapes spacing!) -->
+            <img class="cutout-img" src="assets/act1/cutout-keyboard.png" style="width: 195px; left: 46px; top: 34px; transform: rotate(-18deg);" alt="" />
+            <img class="cutout-img" src="assets/act1/cutout-coffee.png" style="width: 108px; right: 78px; top: 24px; transform: rotate(9deg);" alt="" />
+            <img class="cutout-img" src="assets/act1/cutout-bag.png" style="width: 118px; right: 66px; bottom: 18px; transform: rotate(-10deg);" alt="" />
+
+            <div class="s12-ghost-tag" style="left: 56px; bottom: 38px; transform: rotate(3deg);">
+              SLA: — &nbsp;·&nbsp; Hao hụt: — &nbsp;·&nbsp; QC: —
+            </div>
+
+            <div class="s12-type">
+              <h2>Chỉ ra lý thuyết.</h2>
+              <p>Thiếu hết vận hành sống.</p>
+            </div>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Giọng 1</span>
+            “Thường chỉ ra <strong>lý thuyết</strong> — thiếu hết những chi tiết vận hành sống.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 19.2s cutouts framing naked center type</span>
+            <span><b>Cut/Motion:</b> Hard cut từ desk → 2 cụm chữ bật khớp phách</span>
+            <span><b>SFX:</b> Pizzicato ngắt 2 nhịp (pizz-pizz)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S1.3 ==================== -->
+      <article class="shot-card" id="shot-1-3">
+        <div class="shot-head">
+          <span class="shot-id">S1.3</span>
+          <h2 class="shot-title">Cafe Interview Table + Staccato Macro Note Bubbles</h2>
+          <span class="shot-time">00:06.0 – 00:09.5 (3.5s)</span>
+        </div>
+        <div class="frame-16x9">
+          <img class="bg-photo" src="assets/act1/photo-cafe-notes.jpg" alt="Cafe interview table" />
+          <div class="s13-scrim"></div>
+
+          <span class="s13-time-stamp">SAIGON · BUỔI GẶP NGƯỜI THẬT</span>
+
+          <div class="macro-bubble" style="left: 24px; top: 68px; transform: rotate(-1.5deg);">
+            <span class="mb-role"><i class="dot" style="background: var(--success);"></i> QC · Note 01</span>
+            <span class="mb-text">“Nghỉ <span class="acc">24h</span> mới đo Agtron &amp; cupping...”</span>
+          </div>
+
+          <div class="macro-bubble" style="right: 26px; top: 44px; transform: rotate(1.8deg);">
+            <span class="mb-role"><i class="dot" style="background: var(--accent);"></i> Roaster · Note 02</span>
+            <span class="mb-text">“Hao hụt tối đa <span class="acc">20%</span>, vượt thì rang bù”</span>
+          </div>
+
+          <div class="macro-bubble" style="right: 36px; bottom: 24px; transform: rotate(-1.2deg);">
+            <span class="mb-role"><i class="dot" style="background: var(--ink);"></i> Sale · Note 03</span>
+            <span class="mb-text">“SLA giao <span class="acc">≤ 3 ngày</span> (gồm ~30% buffer)”</span>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Giọng 1</span>
+            “Còn nếu đi gặp người thật, rồi tự ghi chép, tổng hợp thủ công…”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 06.4s messy desk + 30.1s zoomed chat overlays</span>
+            <span><b>Cut/Motion:</b> Slow zoom-in 1.0→1.06 · 3 macro slips pop staccato (0.7s)</span>
+            <span><b>SFX:</b> Tiếng ly đá nhẹ + 3 tiếng pop gọn</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== SHOT S1.4 ==================== -->
+      <article class="shot-card" id="shot-1-4">
+        <div class="shot-head">
+          <span class="shot-id">S1.4</span>
+          <h2 class="shot-title">Edge-Crowding Collage + Center Punch ("Rời rạc. Rất tốn công.")</h2>
+          <span class="shot-time">00:09.5 – 00:12.5 (3.0s)</span>
+        </div>
+        <div class="frame-16x9">
+          <div class="s14-paper">
+            <!-- Tangled hairline strokes around margins -->
+            <svg class="s14-lines" viewBox="0 0 760 428" fill="none">
+              <path d="M110 90 C220 40, 520 30, 640 105" stroke="#d4d4d8" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <path d="M90 340 C240 390, 520 395, 670 325" stroke="#b83f0a" stroke-width="1.3" stroke-dasharray="4 5" opacity="0.5"/>
+              <path d="M68 175 C115 220, 88 280, 128 330" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <path d="M685 155 C640 210, 675 265, 635 318" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 4"/>
+            </svg>
+
+            <!-- Physical cutouts hugging outer perimeter (exact Shapes 35.6s framing!) -->
+            <img class="cutout-img" src="assets/act1/cutout-notebook.png" style="width: 132px; left: 10px; bottom: -8px; transform: rotate(10deg);" alt="" />
+            <img class="cutout-img" src="assets/act1/cutout-coffee.png" style="width: 96px; right: 12px; top: 4px; transform: rotate(-10deg);" alt="" />
+            <img class="cutout-img" src="assets/act1/cutout-keyboard.png" style="width: 162px; left: -12px; top: -6px; transform: rotate(12deg);" alt="" />
+            <img class="cutout-img" src="assets/act1/cutout-bag.png" style="width: 118px; right: 10px; bottom: -8px; transform: rotate(8deg);" alt="" />
+
+            <!-- Scattered Editorial UI / Note Chips framing the clean middle -->
+            <div class="s14-chip" style="left: 192px; top: 22px; transform: rotate(-2deg);">
+              <i class="dot" style="background: var(--success);"></i> 24h nghỉ → Agtron
+            </div>
+            <div class="s14-chip" style="right: 140px; top: 26px; transform: rotate(2.5deg);">
+              <i class="dot" style="background: var(--accent);"></i> Hao hụt ≤ 20%
+            </div>
+            <div class="s14-chip is-dark" style="left: 18px; top: 158px; transform: rotate(-4deg);">
+              Zalo_chat_raw.txt
+            </div>
+            <div class="s14-chip is-dark" style="right: 16px; top: 170px; transform: rotate(3deg);">
+              Pipeline_v3.xlsx
+            </div>
+            <div class="s14-chip is-warn" style="left: 180px; bottom: 26px; transform: rotate(1.8deg);">
+              Báo giá / Thanh toán: chưa hỏi?
+            </div>
+            <div class="s14-chip" style="right: 152px; bottom: 28px; transform: rotate(-2.2deg);">
+              <i class="dot" style="background: var(--ink);"></i> SLA ≤ 3 ngày
+            </div>
+
+            <!-- Naked Center Kinetic Typography -->
+            <div class="s14-center">
+              <h2>Rời rạc.</h2>
+              <span>Rất tốn công.</span>
+            </div>
+          </div>
+        </div>
+        <div class="shot-meta">
+          <p class="vo-line">
+            <span class="vo-pill">VO · Giọng 1</span>
+            “…thì thông tin lại <strong>rời rạc</strong>, rất tốn công để sắp xếp thành một bản đồ hoàn chỉnh.”
+          </p>
+          <div class="spec-strip">
+            <span><b>Ref Parallel:</b> 35.6s radial perimeter collage around clean text</span>
+            <span><b>Cut/Motion:</b> Cutouts + chips snap in around edges → cut phựt sang Act 2</span>
+            <span><b>SFX:</b> Giấy sột soạt + nhịp dây tăng tốc</span>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+</body>
+</html>
