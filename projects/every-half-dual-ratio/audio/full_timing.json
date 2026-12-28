@@ -1,0 +1,51 @@
+{
+  "voice": "Đức Trí (VieNeu-TTS v3 Turbo)",
+  "scope": "act1",
+  "duration": 49.601,
+  "shots": {
+    "s11": {
+      "start": 0.0,
+      "vo": 0.22,
+      "split": 9.34,
+      "audioCue": "tension_pulse",
+      "end": 12.604
+    },
+    "s12": {
+      "start": 12.604,
+      "vo": 12.744,
+      "split": 20.594,
+      "audioCue": "steady_groove",
+      "end": 33.054
+    },
+    "s13": {
+      "start": 33.054,
+      "vo": 33.194,
+      "split": 40.644,
+      "audioCue": "warm_reveal",
+      "endcard": 47.251,
+      "end": 49.601
+    }
+  },
+  "s11": {
+    "start": 0.0,
+    "vo": 0.22,
+    "split": 9.34,
+    "audioCue": "tension_pulse",
+    "end": 12.604
+  },
+  "s12": {
+    "start": 12.604,
+    "vo": 12.744,
+    "split": 20.594,
+    "audioCue": "steady_groove",
+    "end": 33.054
+  },
+  "s13": {
+    "start": 33.054,
+    "vo": 33.194,
+    "split": 40.644,
+    "audioCue": "warm_reveal",
+    "endcard": 47.251,
+    "end": 49.601
+  }
+}

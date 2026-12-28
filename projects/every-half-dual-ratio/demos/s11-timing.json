@@ -1,0 +1,14 @@
+{
+  "voice": "Đức Trí (VieNeu-TTS v3 Turbo)",
+  "scope": "s11-demo",
+  "duration": 12.604,
+  "shots": {
+    "s11": {
+      "start": 0.0,
+      "vo": 0.22,
+      "split": 9.34,
+      "audioCue": "tension_pulse",
+      "end": 12.604
+    }
+  }
+}

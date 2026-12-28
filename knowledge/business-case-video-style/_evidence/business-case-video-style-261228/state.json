@@ -1,0 +1,25 @@
+{
+  "run_id": "business-case-video-style-261228",
+  "round": 0,
+  "status": "RUNNING",
+  "budget_used": 21,
+  "budget_total": 60,
+  "remaining_budget_calls": 39,
+  "gaps": [],
+  "resolved": [],
+  "required_claim_ids": [],
+  "minimum_independent_sources": 2,
+  "last_weighted_delta": 1.75,
+  "researcher_runtime": "antigravity",
+  "resolutions": [
+    {
+      "atom": "a17",
+      "reason": "Superseded by a17b which records explicit metadata.contradicts=a18; both stand because animation excels for procedural/spatial changes rather than universally."
+    }
+  ],
+  "version_applicability": "not_applicable",
+  "version_reason": "Conceptual video-style decision framework pack with no target software library or pinned runtime API version.",
+  "execution_applicability": "not_applicable",
+  "execution_reason": "Research and editorial framework pack; claims are grounded in quoted peer-reviewed and industry sources rather than executable code benchmarks.",
+  "consecutive_low_delta_rounds": 0
+}

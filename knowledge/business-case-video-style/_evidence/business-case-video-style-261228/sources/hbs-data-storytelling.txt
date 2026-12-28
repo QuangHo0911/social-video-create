@@ -1,0 +1,261 @@
+Source-URL: https://online.hbs.edu/blog/post/data-storytelling
+Fetched: 2026-12-28T09:06:29+00:00
+
+Skip to Main Content
+Harvard Business School
+Online
+Online
+Courses & Programs
+For Organizations
+Insights
+Why HBS Online
+Help Center
+Online
+More
+Log In
+Academic Programs
+Back
+Academic Programs
+Combining bold ideas, powerful pedagogy, and collaborative cohort-based learning to deliver unparalleled management education and foster lifelong learning networks.
+MBA Program
+Back
+MBA Program
+Two Years. A World of Difference.
+Academic Experience
+Entrepreneurship
+Student Life
+Career Path
+Admissions
+Commencement
+Financial Aid
+Doctoral Programs
+Back
+Doctoral Programs
+New ideas for a changing world
+Overview
+PhD Programs
+Research Community
+Admissions & Financial Support
+Placement
+Executive Education
+Back
+Executive Education
+Breakthrough learning for leaders.
+Programs
+Experience
+Admissions
+Solutions for Organizations
+Online
+Back
+Online
+Learn online from the leaders in business education.
+Courses
+For Organizations
+Insights
+More Info
+Faculty & Research
+Back
+Faculty & Research
+Bold ideas developed by world-class researchers working with real-world practitioners, and a powerful pedagogy built around participant-centered learning in highly structured, interactive engagements.
+Faculty
+Research
+Back
+Research
+Research grounded in practice.
+Publications
+Global Research Centers
+HBS Case Collection
+Initiatives & Projects
+Research Services
+Seminars & Conferences
+Research Topics
+Back
+Research Topics
+Business & Environment
+Business History
+Entrepreneurship
+Finance
+Globalization
+Health Care
+Human Behavior & Decision-Making
+Leadership
+Social Enterprise
+Technology & Innovation
+Academic Units
+Back
+Academic Units
+Accounting & Management
+Business, Government & the International Economy
+Entrepreneurial Management
+Finance
+General Management
+Marketing
+Negotiations, Organizations & Markets
+Organizational Behavior
+Strategy
+Technology & Operations Management
+Alumni
+Back
+Alumni
+Powerful learning networks that change the trajectory of careers, positively impact organizations, and make a difference in the world.
+Stories
+Alumni Directory
+Lifelong Learning
+Careers
+Programs & Events
+Back
+Programs & Events
+Doing Business in a Divided World
+FAQs for Alumni Virtual Programs
+HBS Entrepreneurship Summit
+HBS Global Networking Night
+New Venture Competition
+Reunions
+Live from Klarman Hall
+Recent Alumni Regional Events
+Women at HBS
+AASU50
+Giving
+About
+Back
+About HBS
+We educate leaders who make a difference in the world.
+History
+Annual Report
+Campus & Culture
+Back
+Campus & Culture
+Our vibrant residential campus is designed to develop skills and build relationships that last a lifetime.
+Community at a Glance
+A Vital Residential Community
+A Campus Built on Philanthropy
+Contemporary Art
+Commencement
+Community Values
+Policies
+In-Person Campus Tours
+Leadership
+Newsroom
+Contact
+Back
+Contact Us
+Maps & Directions
+Contact Information
+Insights
+Back
+Insights
+Thought leadership from the HBS community.
+Working Knowledge
+Podcasts
+Faculty Publications
+Harvard Business Review
+Recruiting
+Back
+Recruiting
+HBS students and alumni are serious, collaborative learners with diverse backgrounds and perspectives that positively impact organizations and make a difference in the world.
+Find Talent
+Back
+Find Talent
+Engage with Students
+Back
+Engage with Students
+Guides and Stories
+Back
+Guides & Stories
+Contact Us
+Baker Library
+Back
+Baker Library
+Delivering distinctive information expertise, services, and products so that our community excels.
+Explore Databases
+Ask Us
+Special Collections & Archives
+FAQs
+Browse All Services
+Hours
+Initiatives
+Back
+Initiatives
+Critical mass and critical thinking around critically important topics.
+Business & Environment
+Business History
+Entrepreneurship (Rock Center)
+Health Care
+Leadership
+Race, Gender & Equity
+Social Enterprise
+Make a Gift
+HBS FacebookHBS LinkedInHBS InstagramHBS YoutubeHBS XCold Call Podcast iTunesHBS TikTok
+Digital Transformation & AI
+Data Storytelling: How to Effectively Tell a Story with Data
+By Catherine Cote on November 23, 2021
+...
+Posts
+Data Storytelling: How to Effectively Tell a Story with Data
+Share via Facebook
+Share via LinkedIn
+Print
+Share via email
+When you hear the term “data analysis,” what do you think of? Your mind may jump to scouring spreadsheets, implementing algorithms, and making mathematical calculations—all “hard skills” of data analysis. Yet, hard skills are useless without their soft skill counterparts. It’s not enough to just analyze data; you need to know how to communicate the story it tells in a clear, compelling manner—a skill called data storytelling.
+According to the Bureau of Labor Statistics, the demand for research analysts is expected to grow 25 percent between 2020 and 2030, much faster than the average across all industries. Many companies have begun including data storytelling as a required skill in analyst job descriptions, while others have opted to hire for data storyteller positions to supplement their existing analytics teams’ abilities. Possessing the skills to both analyze data and communicate its insights can help you stand out as a well-rounded candidate.
+Here’s a primer on the key components of data storytelling, why storytelling is an impactful communication tool, and how to craft a compelling narrative of your own.
+Free E-Book
+A Beginner’s Guide to Data & Analytics
+Through this e-book, you’ll gain an introduction to data literacy that can put you on track to be a data-driven professional.
+What Is Data Storytelling?
+Data storytelling is the ability to effectively communicate insights from a dataset using narratives and visualizations. It can be used to put data insights into context for and inspire action from your audience.
+There are three key components to data storytelling:
+Data: Thorough analysis of accurate, complete data serves as the foundation of your data story. Analyzing data using descriptive, diagnostic, predictive, and prescriptive analysis can enable you to understand its full picture.
+Narrative: A verbal or written narrative, also called a storyline, is used to communicate insights gleaned from data, the context surrounding it, and actions you recommend and aim to inspire in your audience.
+Visualizations: Visual representations of your data and narrative can be useful for communicating its story clearly and memorably. These can be charts, graphs, diagrams, pictures, or videos.
+Data storytelling can be used internally (for instance, to communicate the need for product improvements based on user data) or externally (for instance, to create a compelling case for buying your product to potential customers).
+The Psychological Power of Storytelling
+Humans have told stories since the Cro-Magnon era to communicate with others for survival and record accounts of daily life. While storytelling methods have come a long way since the days of cave paintings, its psychological power holds true tens of thousands of years later.
+The brain’s preference for stories over pure data stems from the fact that it takes in so much information every day and needs to determine what’s important to process and remember and what can be discarded.
+When someone hears a story, multiple parts of the brain are engaged, including:
+Wernicke’s area, which controls language comprehension
+The amygdala, which processes emotional response
+Mirror neurons, which play a role in empathizing with others
+When multiple areas of the brain are engaged, the hippocampus—which stores short-term memories—is more likely to convert the experience of hearing a story into a long-term memory.
+Rather than presenting your team with a spreadsheet of data and rattling off numbers, consider how you can engage multiple parts of their brains. Using data storytelling, you can evoke an emotional response on a neural level that can help your points be remembered and acted upon.
+Featured Multi-Course Program
+Core Business Essentials
+Build fluency in the language of business and gain the confidence to make an immediate impact on your career and organization.
+Self-Paced | 17 Weeks | 5-8 Hours per Module | $2,799
+Learn More
+How to Craft a Compelling Data Narrative
+Data storytelling uses the same narrative elements as any story you’ve read or heard before: characters, setting, conflict, and resolution.
+To help illustrate this, imagine you’re a data analyst and just discovered your company’s recent decline in sales has been driven by customers of all genders between the ages of 14 and 23. You find that the drop was caused by a viral social media post highlighting your company’s negative impact on the environment, and craft a narrative using the four key story elements:
+Characters: The players and stakeholders include customers between the ages of 14 and 23, environmentally conscious consumers, and your internal team. This doesn’t need to be part of your presentation, but you should define the key players for yourself beforehand.
+Setting: Set the scene by explaining there’s been a recent drop in sales driven by customers of all genders, ages 14 to 23. Use a data visualization to show the decline across audience types and highlight the largest drop in young users.
+Conflict: Describe the root issue: A viral social media post highlighted your company’s negative impact on the environment and caused tens of thousands of young customers to stop using your product. Incorporate research (such as this article in the Harvard Business Review) about how consumers are more environmentally conscious than ever and how sustainably-marketed products can potentially drive more revenue than their unsustainable counterparts. Remind the team of your company’s current unsustainable manufacturing practices to clarify why customers stopped purchasing your product. Use visualizations here, too.
+Resolution: Propose your solution. Based on this data, you present a long-term goal to pivot to sustainable manufacturing practices. You also center marketing and public relations efforts on making this pivot visible across all audience segments. Use visualizations that show the investment required for sustainable manufacturing practices can pay off in the form of earning customers from the growing environmentally conscious market segment.
+If there isn’t a conflict in your data story—for instance, if the data showed your current marketing campaign was driving traffic and exceeding your goal—you can skip that element and go straight to recommending that the current course of action be maintained.
+Whatever story the data tells, you can communicate it effectively by formatting your narrative with these elements and walking your audience through each piece with the help of visualizations.
+Featured Certificate Course
+Business Analytics
+Build practical skills that will prepare you to interpret data, test ideas, and apply predictive and AI insights to real-world business decisions.
+Start Anytime | 4 Modules | 4-6 Hours per Module | $1,949
+Learn More
+Communicating the Need for Action
+Data storytelling can help turn data insights into action. Without effective communication, insights can go unnoticed or unremembered by your audience; both hard and soft skills are crucial for leveraging data to its fullest potential.
+Harvard Business School Professor Jan Hammond speaks to this in the online course Business Analytics, one of the courses that make up the Core Business Essentials program.
+“Always remember that applying analytical techniques to managerial problems requires both art and science,” Hammond says. “Over my career, I’ve learned that it’s the soft skills that are the hardest to master, but they’re critically important.”
+Do you want to become a data-driven professional? Explore our Business Analytics course and our Core Business Essentials program to deepen your analytical skills and apply them to real-world business problems.
+This post was updated on May 21, 2026. It was originally published on November 23, 2021.
+Author:
+Catherine Cote
+Topics:
+Business EssentialsDigital Transformation & AI
+Harvard Business School
+Online
+Harvard Business School
+Soldiers Field
+Boston, MA 02163
+About
+Contact Us
+Legal
+Request Information
+HBS Online XHBS Online FacebookHBS Online InstagramHBS Online YoutubeHBS Online LinkedInHBS Online TikTokHBS Online Threads
+© President & Fellows of Harvard College
+Site MapJobsHarvard UniversityTrademarksPoliciesAccessibilityDigital Accessibility

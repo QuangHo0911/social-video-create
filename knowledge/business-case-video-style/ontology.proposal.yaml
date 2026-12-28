@@ -1,0 +1,48 @@
+# ontology.proposal.yaml: merge into ontology.yaml only after owner approval (Rule R1)
+# Pack topic: Business Case Study Video Style Selection Framework
+# Core question: "When producing a single business case-study video (same content and length,
+#   dual-rendered for 9:16 mobile-first TikTok/Shorts/Reels AND 16:9 desktop Facebook/YouTube),
+#   which video style should be chosen based on empirical frameworks for attention, comprehension,
+#   storytelling, cross-ratio reflow, and production constraints?"
+# Starter ontology already provides:
+#   - Document types (implementing sourced-document): concept, guide, comparison, decision-record
+#   - Core types: claim (claims/), source (sources/), entity (entities/)
+#   - Link types: cites, supported-by, contradicts, compares, depends-on, about
+# Proposed pack modules (6 documents):
+#   1. video-style-selection-framework (decision-record)
+#   2. style-archetypes-comparison (comparison)
+#   3. cognitive-multimedia-learning-principles (concept)
+#   4. cross-ratio-retention-and-packaging (concept)
+#   5. business-storytelling-narrative-arcs (guide)
+#   6. channel-style-selection-matrix (guide)
+# Target library / executable code: not_applicable (conceptual decision-framework pack; R13)
+
+object_types:
+  video-style:
+    folder: entities
+    properties:
+      - name: visual_mode
+        type: enum
+        values: [illustration-led, diagram-data, mixed-media-doc, talking-head, hybrid]
+      - name: production_tier
+        type: enum
+        values: [low-solo, mid-motion, high-studio]
+      - name: reframe_ease
+        type: enum
+        values: [high, medium, low]
+
+link_types:
+  - {link_type: about, from: [sourced-document, claim], to: [entity, video-style], cardinality: many-to-many}
+
+# Rationale & Cost:
+#   - video-style entity: The 5 candidate styles (minimalist-single-illustration,
+#     motion-doc-mixed-media, diagram-whiteboard-data, talking-head-broll,
+#     hybrid-character-animation) are shared across multiple documents and claims.
+#     Modeling them as first-class entities avoids duplicating definitions and enables
+#     structured comparison and traversal via `about` links.
+#   - visual_mode enum: Deterministic filtering by primary visual mechanism instead of free text.
+#   - production_tier enum: Deterministic filtering by solo vs motion-team vs studio effort.
+#   - reframe_ease enum: Deterministic filtering for same-content/same-length dual publishing
+#     across 9:16 mobile-first (TikTok, Shorts, Reels) and 16:9 desktop (Facebook, YouTube).
+#   - Cost: Every video-style object lives in entities/ and must declare `visual_mode`,
+#     `production_tier`, and `reframe_ease`. No other document or link types are altered.

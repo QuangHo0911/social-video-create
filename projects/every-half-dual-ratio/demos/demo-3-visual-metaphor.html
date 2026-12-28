@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo 3 · Visual Metaphor / Pictogram Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  /* Pure Visualize-Value / Pictogram monochrome aesthetic: zero color noise, zero shadows */
+  :root {
+    --bg: #070707;
+    --ink: #FFFFFF;
+    --dim: rgba(255,255,255,0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000000;
+    font-family: "Be Vietnam Pro", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  #stage-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #canvas {
+    position: relative;
+    width: 1080px; height: 1920px;
+    background: var(--bg);
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    padding: 320px 110px 710px 110px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 82px;
+  }
+  .glyph-box {
+    position: relative;
+    width: 460px; height: 460px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .glyph-layer {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    will-change: opacity, transform;
+  }
+  .copy-slot {
+    width: 100%;
+    text-align: center;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 150px;
+  }
+  .vv-label {
+    font-size: 62px; line-height: 1.2; font-weight: 700;
+    letter-spacing: -0.025em; color: var(--ink);
+    will-change: opacity, transform;
+  }
+  .vv-rule {
+    width: 64px; height: 2px; background: var(--dim);
+    margin-bottom: 34px;
+  }
+  .progress-bar {
+    position: absolute; left: 110px; right: 110px; top: 266px; height: 2px;
+    background: rgba(255,255,255,0.16);
+  }
+  .progress-fill { width: 0%; height: 100%; background: #FFFFFF; }
+  #preview-bar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.12); color: #fff;
+    padding: 8px 18px; border-radius: 999px; display: flex; gap: 12px; align-items: center;
+    font-family: ui-monospace, monospace; font-size: 13px;
+  }
+  #preview-bar button { background: #fff; color: #000; border: 0; border-radius: 999px; padding: 5px 14px; cursor: pointer; font-weight: 700; }
+  body.export-mode #preview-bar { display: none; }
+</style>
+</head>
+<body>
+<div id="stage-wrap">
+  <div id="canvas">
+    <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+    <section class="scene" id="scene-s11" data-shot-id="s11">
+      <div class="glyph-box">
+        <!-- Metaphor 1: Heavy expensive stack (3 tall coins + cup silhouette) -->
+        <div class="glyph-layer" id="g1">
+          <svg width="380" height="380" viewBox="0 0 380 380" fill="none">
+            <rect x="64" y="64" width="252" height="252" rx="18" stroke="#FFFFFF" stroke-width="2" opacity="0.22" />
+            <line x1="126" y1="286" x2="126" y2="112" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <line x1="190" y1="286" x2="190" y2="96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <line x1="254" y1="286" x2="254" y2="112" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <circle cx="126" cy="112" r="24" fill="#070707" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="190" cy="96" r="24" fill="#070707" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="254" cy="112" r="24" fill="#070707" stroke="#FFFFFF" stroke-width="4" />
+            <line x1="90" y1="286" x2="290" y2="286" stroke="#FFFFFF" stroke-width="4" />
+          </svg>
+        </div>
+
+        <!-- Metaphor 2: Bisected circle — literally "Every Half" -->
+        <div class="glyph-layer" id="g2" style="opacity:0;">
+          <svg width="380" height="380" viewBox="0 0 380 380" fill="none">
+            <circle cx="190" cy="190" r="126" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 10" opacity="0.32" />
+            <path d="M190 64 A126 126 0 0 0 190 316 Z" fill="#FFFFFF" />
+            <line id="bisect-line" x1="190" y1="34" x2="190" y2="346" stroke="#FFFFFF" stroke-width="4" />
+          </svg>
+        </div>
+
+        <!-- Metaphor 3: Crisp ~15% wedge carved cleanly from whole circle -->
+        <div class="glyph-layer" id="g3" style="opacity:0;">
+          <svg width="380" height="380" viewBox="0 0 380 380" fill="none">
+            <circle cx="190" cy="190" r="126" stroke="#FFFFFF" stroke-width="4" opacity="0.3" />
+            <path id="wedge" d="M190 190 L190 64 A126 126 0 0 1 292 115 Z" fill="#FFFFFF" />
+            <circle cx="190" cy="190" r="126" stroke="#FFFFFF" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="copy-slot">
+        <div class="vv-rule"></div>
+        <h1 class="vv-label" id="vv-lbl">Cà phê đặc sản</h1>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="preview-bar">
+  <button id="btn-play">Play</button>
+  <input id="scrubber" type="range" min="0" max="12.6" step="0.05" value="0" />
+  <span id="tlbl">0.0s</span>
+</div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("export") === "1") document.body.classList.add("export-mode");
+  let DUR = 12.604;
+
+  function fit() {
+    if (document.body.classList.contains("export-mode")) return;
+    const s = Math.min((window.innerWidth - 24) / 1080, (window.innerHeight - 80) / 1920);
+    document.getElementById("canvas").style.transform = `scale(${s})`;
+  }
+  window.addEventListener("resize", fit); fit();
+
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+  // Every label is ONE crisp verbatim keyword phrase from s11.ttsText
+  const STATES = [
+    { t: 0.00, g: 1, label: "Cà phê đặc sản" },
+    { t: 4.55, g: 2, label: "Every Half" },
+    { t: 9.05, g: 3, label: "mười lăm phần trăm" }
+  ];
+
+  window.__setTiming = function(cfg) {
+    if (cfg && cfg.duration) DUR = cfg.duration;
+    const sc = document.getElementById("scrubber");
+    if (sc) sc.max = DUR.toFixed(2);
+    window.__seekToTime(0);
+  };
+
+  window.__seekToTime = function(tRaw) {
+    const t = clamp(tRaw, 0, DUR);
+    document.getElementById("prog").style.width = `${(t / DUR) * 100}%`;
+
+    let st = STATES[0];
+    for (const s of STATES) if (t >= s.t) st = s;
+    const lt = t - st.t;
+
+    const lbl = document.getElementById("vv-lbl");
+    lbl.textContent = st.label;
+    const pTxt = easeOut(clamp(lt / 0.5));
+    lbl.style.opacity = (0.12 + 0.88 * pTxt).toFixed(3);
+    lbl.style.transform = `translate3d(0, ${(1 - pTxt) * 14}px, 0)`;
+
+    // Crossfade geometric metaphors cleanly
+    [1, 2, 3].forEach(n => {
+      const el = document.getElementById(`g${n}`);
+      if (st.g === n) {
+        const p = easeOut(clamp(lt / 0.55));
+        el.style.opacity = p.toFixed(3);
+        el.style.transform = `scale(${(0.92 + 0.08 * p).toFixed(4)})`;
+      } else {
+        el.style.opacity = "0";
+      }
+    });
+
+    // Subtle wedge pop for 15% metaphor
+    if (st.g === 3) {
+      const pw = easeOut(clamp((lt - 0.1) / 0.6));
+      document.getElementById("wedge").style.transformOrigin = "190px 190px";
+      document.getElementById("wedge").style.transform = `translate3d(${(pw * 10).toFixed(1)}px, ${(-pw * 8).toFixed(1)}px, 0)`;
+    }
+
+    const tl = document.getElementById("tlbl");
+    if (tl) tl.textContent = `${t.toFixed(1)}s`;
+    const sc = document.getElementById("scrubber");
+    if (sc && document.activeElement !== sc) sc.value = t.toFixed(2);
+  };
+
+  let playing = false, raf = 0, last = 0, curT = 0;
+  function tick(ts) {
+    if (!playing) return;
+    if (!last) last = ts;
+    curT = Math.min(DUR, curT + (ts - last) / 1000);
+    last = ts;
+    window.__seekToTime(curT);
+    if (curT < DUR) raf = requestAnimationFrame(tick);
+    else { playing = false; document.getElementById("btn-play").textContent = "Play"; }
+  }
+  document.getElementById("btn-play").onclick = () => {
+    playing = !playing;
+    document.getElementById("btn-play").textContent = playing ? "Pause" : "Play";
+    if (playing) { if (curT >= DUR) curT = 0; last = 0; raf = requestAnimationFrame(tick); }
+    else cancelAnimationFrame(raf);
+  };
+  document.getElementById("scrubber").oninput = e => { curT = parseFloat(e.target.value); window.__seekToTime(curT); };
+  window.__seekToTime(0);
+})();
+</script>
+</body>
+</html>

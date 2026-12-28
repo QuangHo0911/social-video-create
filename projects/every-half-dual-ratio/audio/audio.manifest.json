@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "contractName": "voice-audio-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio",
+    "scope": "act1",
+    "provider": "vieneu-tts",
+    "voice": "Đức Trí",
+    "modelsUsed": [
+      "cached",
+      "vieneu-v3-turbo"
+    ]
+  },
+  "artifacts": {
+    "masterWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/full-audio.wav",
+    "voCheckMp3Path": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/vo-check.mp3",
+    "timingJsonPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/full_timing.json"
+  },
+  "clips": [
+    {
+      "shotId": "s11",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/cache/s11_ductri_raw.wav",
+      "durationSec": 12.004,
+      "model": "cached"
+    },
+    {
+      "shotId": "s12",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/cache/s12_ductri_raw.wav",
+      "durationSec": 19.93,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s13",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-dual-ratio/audio/cache/s13_ductri_raw.wav",
+      "durationSec": 13.907,
+      "model": "cached"
+    }
+  ],
+  "loudness": {
+    "integratedLufs": -16.1,
+    "targetLufs": -16.0
+  },
+  "listeningAudit": {
+    "listeningAuditPassed": true,
+    "notes": "Audited vo-check.mp3 via read_file before & after regenerating s12 ('Sala' -> 'Sa La'). Final pass: Every Half, Sa La, 1.054->3.622, Tet caveat, 30.5/18.5/14.75 all clear and natural Southern Vietnamese (-16.1 LUFS)."
+  }
+}

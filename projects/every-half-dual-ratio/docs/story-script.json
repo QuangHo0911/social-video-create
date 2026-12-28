@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "contractName": "shot-script-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio",
+    "title": "Every Half giữ giá 50–85k và lãi quán 14,75% nhờ 4 đòn bẩy nào? (Dual-Ratio 9:16 + 16:9)",
+    "aspectRatio": "9:16",
+    "dualAspectTargets": ["9:16", "16:9"],
+    "visualSystem": "Vector-First Dual-Ratio Core (diagram-whiteboard-data + minimalist-single-illustration, Brand DNA #F6F6F3/#111111/#6E58A0)",
+    "languageMode": "vi_en_bilingual",
+    "targetVoice": "Đức Trí",
+    "sourceEssay": "/Users/apple/fnb-business-analyze/case-study/every-half/index.html",
+    "estimatedDurationSec": 165
+  },
+  "sourceStory": {
+    "formula": "ABT",
+    "delegatedToShareYourThought": true,
+    "tone": "Phân tích sắc nét, trò chuyện tự nhiên, trung thực dữ liệu tầng 1/2/3 (không giật tít)",
+    "summary": "AND: Every Half bán cà phê đặc sản 50–85k ₫ tại 47 quán. BUT: giá hạt và mặt bằng thường bóp nghẹt biên lãi, và họ vẫn gọi 11 triệu USD dù đã lãi hoạt động +0,93 tỷ/tháng. THEREFORE: 3 đòn bẩy tại quán giữ Store EBIT 14,75% (tự rang, Oatside rẻ hơn Meiji 3.500đ, cắt ca tối văn phòng), đòn bẩy quy mô 47 quán nén G&A xuống 10,2%, song vốn mở mới và gom hạt mùa vụ là bài toán sống còn chặng 100 quán."
+  },
+  "logicAudit": {
+    "challengeStatement": "Làm sao Every Half bán cà phê đặc sản chỉ 50.000–85.000 ₫ (thấp hơn hẳn specialty độc lập 90–180k) mà vẫn giữ Store EBIT ước tính 14,75%, vượt điểm hòa vốn tập đoàn ở 47 quán, nhưng vẫn phải gọi thêm 8 triệu USD Series A?",
+    "actionStatement": "Giải trình đúng 1-1: (1) Tự rang hạt Việt giảm 5–8k/ly; (2) Miễn phí đổi Oatside rẻ hơn Meiji 3.500đ/ly; (3) Office lobby đóng 18:00 nén nhân sự 16,6% & thuê 15–16%; (4) Mạng lưới 47 quán nén G&A xuống 10,2%; (5) Gọi 8 triệu USD để bù phần hụt CapEx mở 20 quán/năm (3,4 tỷ vs dòng tiền 2,4 tỷ) và 8–10 tỷ gom hạt mùa vụ.",
+    "challengeActionAligned": true,
+    "fabricatedDataCount": 0,
+    "sourceDiscrepancyNotes": [
+      "index.html TL;DR ghi điểm hòa vốn quanh 360 triệu ₫/quán/tháng trong khi bảng độ nhạy ghi ~389 triệu ₫/quán/tháng — kịch bản tránh nêu 1 con số đơn lẻ chưa đối chiếu và dùng mốc 35 cửa hàng / +0,93 tỷ/tháng.",
+      "Lệch kỳ Tết 2025 (ôm Tết Ất Tỵ) và 2026 (trước Tết Bính Ngọ) — kịch bản giữ nguyên cảnh báo chưa thể kết luận YoY."
+    ]
+  },
+  "empathyBeats": [
+    {
+      "afterShotId": "s32",
+      "shotId": "s33",
+      "purpose": "Nghịch lý & áp lực dòng tiền thật của người làm chuỗi: cửa hàng có lãi trên giấy không đồng nghĩa công ty dư tiền mặt khi mở nhanh và tự rang."
+    }
+  ],
+  "acts": [
+    { "actId": "act1", "title": "Hồi 1 — Nghịch lý giá mềm & Chứng cứ hóa đơn", "goal": "Mở hook BUT ngay giây 0, trình bày bill Sala và mã thuế kèm cảnh báo lệch kỳ Tết." },
+    { "actId": "act2", "title": "Hồi 2 — 3 Đòn bẩy tại quán giữ lãi 14,75%", "goal": "Mổ xẻ cấu trúc 100đ, tự rang, nghịch lý sữa yến mạch (silence_drop) và mô hình 5 biến thể mặt bằng." },
+    { "actId": "act3", "title": "Hồi 3 — Quy mô 47 quán & Nghịch lý gọi vốn", "goal": "Hiển thị 47 ô cửa hàng, điểm hòa vốn HQ mốc 35 quán và lý do vẫn cần 8 triệu USD Series A." },
+    { "actId": "act4", "title": "Hồi 4 — Ngưỡng xưởng rang & Giữ khách (Tầng 3)", "goal": "Điều kiện biên xưởng rang Thảo Điền và 4 điểm chạm CX kèm minh bạch thiếu số kiểm toán." },
+    { "actId": "act5", "title": "Hồi 5 — Đối chuẩn Starbucks & 3 Rủi ro chặng 100 quán", "goal": "Đặt cạnh FY2024 Starbucks (kèm lưu ý nhượng quyền), chốt 3 rủi ro gãy luận điểm và sai số mô hình." }
+  ],
+  "shots": [
+    {
+      "shotId": "s11",
+      "actId": "act1",
+      "beatRole": "hook_but",
+      "displayText": "50k–85k ₫ · Lãi quán 14,75%",
+      "ttsText": "Cà phê đặc sản thường chín mươi đến một trăm tám mươi nghìn một ly — nhưng Every Half chỉ bán năm mươi đến tám mươi lăm nghìn, mà vẫn ước lãi gần mười lăm phần trăm tại quán.",
+      "ttsStyle": "Ấm, rõ nhịp tương phản, nhấn nhẹ cụm 'năm mươi đến tám mươi lăm nghìn' và 'mười lăm phần trăm'. Kiểm tra phát âm 'Every Half'.",
+      "audioCue": "tension_pulse",
+      "visualIntent": "Minimalist central coffee cup vector (#F6F6F3 background, plum #6E58A0 sticker) + huge price contrast pill 50k–85k vs 90k–180k.",
+      "proofFacts": ["[T1] Khung giá 50.000–85.000 ₫", "[T1] DSG 07/2026: Store EBIT 14%–16% (ước 14,75%)"]
+    },
+    {
+      "shotId": "s12",
+      "actId": "act1",
+      "beatRole": "receipt_proof",
+      "displayText": "1.054 → 3.622 đơn/ngày*",
+      "ttsText": "Trên hóa đơn công khai tại Sa La lúc sáu giờ hai lăm tối thứ Bảy, số thứ tự đã là hai trăm bốn bốn — còn mã thuế hai mươi ba ký tự ghi nhận từ một nghìn không trăm năm tư lên ba nghìn sáu trăm hai hai đơn mỗi ngày, nhưng lệch kỳ Tết nên chưa thể kết luận tăng trưởng cùng kỳ.",
+      "ttsStyle": "Khách quan, mạch lạc; ngắt rõ sau 'hai trăm bốn bốn' và hạ giọng cẩn trọng ở câu cảnh báo lệch kỳ Tết. Kiểm tra đọc 'Sala'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Clean receipt card vector highlighting #120244 & tax code LY0RV counter jumping 1.054 → 3.622 with crisp footnote badge '*Lệch kỳ Tết 2025–2026'.",
+      "proofFacts": ["[T1] Bill Sala #120244 lúc 18:25 T7 12/09/2026", "[T1] Scribd 1C25MVN-10049 (1.054/ngày) vs 1C26MAR-2399 (3.622/ngày)", "Caveat: lệch kỳ Tết"]
+    },
+    {
+      "shotId": "s13",
+      "actId": "act1",
+      "beatRole": "store_pnl_map",
+      "displayText": "100 ₫ → 14,75 ₫ EBIT",
+      "ttsText": "Tách thử một trăm đồng doanh thu tại quán: khoảng ba mươi phẩy năm đồng giá vốn, mười tám phẩy năm nhân sự, ba mươi mặt bằng vận hành, gần sáu đồng khấu hao — còn lại mười bốn phẩy bảy lăm đồng lãi hoạt động.",
+      "ttsStyle": "Nhịp đếm rõ từng cấu phần, chậm lại 300ms trước câu chốt 'mười bốn phẩy bảy lăm đồng'.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Single animated 2-ring donut/stacked bar morphing 100 → COGS 30.5% / Labor 18.5% / OpEx 30.0% / D&A 5.75% / EBIT 14.75%.",
+      "proofFacts": ["[T2/T3] COGS 30,5%, Labor 18,5%, OpEx 30,0%, D&A 5,75%, Store EBIT 14,75%"]
+    },
+    {
+      "shotId": "s21",
+      "actId": "act2",
+      "beatRole": "lever1_roast",
+      "displayText": "Tự rang · 3,3–4,3k ₫/shot",
+      "ttsText": "Đòn bẩy thứ nhất là tự rang hạt Việt từ Đắk Lắk, Cầu Đất, Điện Biên — kéo giá vốn mỗi shot xuống ba nghìn ba đến bốn nghìn ba, rẻ hơn năm đến tám nghìn so với mua hạt rang sẵn.",
+      "ttsStyle": "Tự tin, nhấn mạnh chênh lệch 'rẻ hơn năm đến tám nghìn'. Kiểm tra 'Đắk Lắk', 'shot'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Direct-trade bean → drum roaster SVG icon with clean bar delta: 9–13k (mua ngoài) vs 3.3–4.3k (tự rang).",
+      "proofFacts": ["[T1] Thu mua Đắk Lắk, Cầu Đất, Điện Biên; Loring S15 & Giesen", "[T2/T3] 150–185k/kg, 3.300–4.300 ₫/shot vs 9–13k ₫/ly"]
+    },
+    {
+      "shotId": "s22",
+      "actId": "act2",
+      "beatRole": "lever2_oat_paradox",
+      "displayText": "Oat Milk 0 ₫ · −3.500 ₫",
+      "ttsText": "Nhưng bất ngờ nhất là đòn bẩy hai. Miễn phí đổi sữa yến mạch tưởng là chấp nhận giảm lãi — thực tế giá sỉ Oatside chỉ sáu nghìn hai một ly, rẻ hơn sữa tươi Meiji tới ba nghìn rưỡi.",
+      "ttsStyle": "Silence drop trước câu 'Nhưng bất ngờ nhất'; giọng sáng và tò mò khi lật ngược kỳ vọng. Kiểm tra 'Oatside', 'Meiji'.",
+      "audioCue": "silence_drop",
+      "visualIntent": "2-bar comparison graphic (180ml Latte): Meiji 9.700 ₫ vs Oatside 6.200 ₫ (−36%, save 3.500 ₫/ly).",
+      "proofFacts": ["[T1] Miễn phụ phí đổi Oat Milk", "[T2] Giá sỉ TP.HCM 180ml: Meiji 9.700 ₫ vs Oatside Barista 6.200 ₫ (−3.500 ₫)"]
+    },
+    {
+      "shotId": "s23",
+      "actId": "act2",
+      "beatRole": "lever3_location",
+      "displayText": "Đóng 18:00 · NS 16,6%",
+      "ttsText": "Đòn bẩy ba nằm ở chỗ né ngã tư đắt đỏ. Khóa tiền thuê quanh mười lăm đến mười sáu phần trăm — và tại sảnh văn phòng, đóng cửa lúc sáu giờ tối cắt trọn ca vắng, kéo nhân sự còn mười sáu phẩy sáu phần trăm.",
+      "ttsStyle": "Nhanh vừa, dứt khoát, nhấn nhịp giờ đóng cửa 'sáu giờ tối'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Timeline clock diagram 07:00 → 18:00 (active plum zone) vs 18:00–22:00 (muted cut zone) + rent badge 15–16%.",
+      "proofFacts": ["[T1] mPlaza, The Hallmark đóng 18:00", "[T2/T3] Thuê 15%–16%, nhân sự 16,6% (đã gồm BHXH 21,5% & tháng 13)"]
+    },
+    {
+      "shotId": "s24",
+      "actId": "act2",
+      "beatRole": "variant_tradeoff",
+      "displayText": "Office 20,5% ↔ Sala 15,1%",
+      "ttsText": "Đánh đổi là sảnh văn phòng lãi tới hai mươi phẩy năm phần trăm và hoàn vốn ước tám tháng, nhưng vắng cuối tuần — còn shophouse như Sala tốn gần hai tỷ vẫn giữ dòng tiền đều cả bảy ngày.",
+      "ttsStyle": "Cân bằng hai vế so sánh, ngắt rõ giữa 'cuối tuần' và 'còn shophouse'. Kiểm tra 'shophouse'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Clean 2-pole tradeoff chart: Office Lobby (20.5% EBIT, 8.2m payback, Mon–Fri) vs Shophouse A (15.1%, 13.3m, 7 days).",
+      "proofFacts": ["[T2/T3] Office 20,5% / 8,2 th / ~800tr vs Shophouse A 15,1% / 13,3 th / ~2 tỷ"]
+    },
+    {
+      "shotId": "s31",
+      "actId": "act3",
+      "beatRole": "network_grid",
+      "displayText": "47 quán · 72% TP.HCM",
+      "ttsText": "Phóng ra toàn chuỗi, bốn mươi bảy quán gom bảy mươi hai phần trăm ở Thành phố Hồ Chí Minh để dồn mật độ giao nhận — chia năm nhóm mặt bằng bù trừ khung giờ cho nhau.",
+      "ttsStyle": "Mở rộng không gian, mạch lạc, rõ con số 'bốn mươi bảy' và 'bảy mươi hai phần trăm'.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "47-unit geometric dot grid colored by 5 variants (10 Office, 14 Shophouse, 11 Core/Flagship, 12 Hospitality/Kiosk) with HCMC 34/47 bracket.",
+      "proofFacts": ["[T1] 47 quán: 34 TP.HCM (72%), 8 HN, 3 ĐN/HA, 2 Đà Lạt/BD"]
+    },
+    {
+      "shotId": "s32",
+      "actId": "act3",
+      "beatRole": "lever4_scale",
+      "displayText": ">35 quán → +0,93 tỷ/th",
+      "ttsText": "Đòn bẩy thứ tư là quy mô. Bộ máy trụ sở tốn ước hai phẩy hai lăm tỷ mỗi tháng — phải vượt mốc ba mươi lăm quán, lên bốn mươi bảy quán doanh thu hai mươi hai tỷ, tỷ lệ G. và A. mới nén còn mười phẩy hai phần trăm để lãi dương gần một tỷ mỗi tháng.",
+      "ttsStyle": "Tăng dần năng lượng đến điểm vượt hòa vốn 'mốc ba mươi lăm quán'. Kiểm tra phát âm 'G. và A.'.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Breakeven scale curve (10 → 80 stores), crossing zero at ~35 stores, highlighting 47 stores: G&A 10.2%, EBIT +0.93B/month.",
+      "proofFacts": ["[T2/T3] G&A ~2,25 tỷ/th (~45 nhân sự HQ), DT hợp nhất ~22 tỷ/th (20 bán lẻ + 2 B2B/CPG), EBIT +0,93 tỷ/th"]
+    },
+    {
+      "shotId": "s33",
+      "actId": "act3",
+      "beatRole": "empathy_cash_paradox",
+      "displayText": "Vẫn cần 8 triệu USD?",
+      "ttsText": "Nhưng có lãi trên bảng không có nghĩa là dư tiền mặt. Mở hai mươi quán một năm ngốn ba phẩy bốn tỷ mỗi tháng, trong khi dòng tiền hoạt động mới tạo hai phẩy bốn — cộng tám đến mười tỷ gom hạt đầu mùa, chuỗi vẫn cần tám triệu USD vòng Series A.",
+      "ttsStyle": "Chậm lại, đồng cảm thực tế kinh doanh, nhấn rõ khoảng hụt 'một tỷ mỗi tháng' và 'tám đến mười tỷ gom hạt'. Kiểm tra 'USD', 'Series A'.",
+      "audioCue": "empathy_stillness",
+      "visualIntent": "Cash bridge / bucket diagram: Operating Cash (+2.4B) vs Expansion CapEx (−3.4B) + Seasonal Green Bean Tank (−8 to 10B/harvest) → Series A $8M.",
+      "proofFacts": ["[T1] Pre-Series A $3M + Series A $8M = $11M", "[T2/T3] 20 quán/năm ≈ 3,4 tỷ/th vs OCF 2,4 tỷ/th; gom hạt T11–T2 ≈ 8–10 tỷ/vụ"]
+    },
+    {
+      "shotId": "s41",
+      "actId": "act4",
+      "beatRole": "roastery_boundary",
+      "displayText": "Xưởng rang ≥20–40 quán",
+      "ttsText": "Nhìn rộng hơn, xưởng rang kép Loring ở Thảo Điền giúp tránh hai cực đại trà và nhập khẩu — nhưng tự rang chỉ thật sự có lợi khi vượt hai mươi đến bốn mươi quán. Dưới ngưỡng đó, định phí sẽ ăn ngược vào biên lãi.",
+      "ttsStyle": "Điềm tĩnh, phân tích điều kiện biên rõ ràng. Kiểm tra 'Loring'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "3-tier positioning scatter: Highlands (industrial 500B) | Every Half (600m² Loring S15, 50–85k, ≥20–40 stores) | XLIII (100% import, 90–300k+).",
+      "proofFacts": ["[T1] Thảo Điền >600m² điện mặt trời, Loring S15/Giesen", "[T2/T3] Ngưỡng hòa vốn 20–40 quán"]
+    },
+    {
+      "shotId": "s42",
+      "actId": "act4",
+      "beatRole": "cx_layer_caveat",
+      "displayText": "Modbar · VAT 8% · Zalo",
+      "ttsText": "Để giữ máy chạy trên ba nghìn sáu trăm đơn mỗi ngày mà không phá giá, Every Half dùng quầy mở Modbar, hóa đơn V.A.T. tám phần trăm qua Q.R. — và sau tranh luận bỏ thẻ giấy giữa năm hai nghìn không trăm hai sáu, chuyển hẳn sang Zalo Mini App.",
+      "ttsStyle": "Trung lập, mạch lạc; ngắt nhẹ sau 'qua Q.R.'. Kiểm tra 'Modbar', 'V.A.T.', 'Q.R.', 'Zalo Mini App'.",
+      "audioCue": "contrast_cut",
+      "visualIntent": "Clean 3-node journey strip: Modbar open bar → QR VAT 8% (2h) → Zalo Mini App (card friction fix, 06/2026).",
+      "proofFacts": ["[T1] Modbar, VAT 8% trong 2h, bỏ thẻ giấy 06/2026 → Zalo Mini App", "Caveat: hiệu quả chuyển đổi là giả thuyết tầng 3"]
+    },
+    {
+      "shotId": "s43",
+      "actId": "act4",
+      "beatRole": "loyalty_cpg",
+      "displayText": "10 tem + 1 · Drip Bag",
+      "ttsText": "Thay vì voucher giảm năm mươi phần trăm, họ giữ tần suất bằng mười tem tặng một, bốn hạng thành viên và kệ Drip Bag mang về. Dù vậy, phần giữ chân này chưa có số kiểm toán công khai nên mới dừng ở giả thuyết tầng ba.",
+      "ttsStyle": "Thẳng thắn, đáng tin khi chốt giới hạn dữ liệu. Kiểm tra 'Drip Bag'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Dual-loop loyalty diagram: 10-stamp loop (drinks) + 4-tier points (NEW→SOULMATE) + Drip Bag CPG shelf + subtle 'Tầng 3' badge.",
+      "proofFacts": ["[T1] 10 tem tặng 1, 1.000₫=1 điểm (4 hạng), Drip Bag đa kênh", "[T3] Chưa có số kiểm toán retention/CPG"]
+    },
+    {
+      "shotId": "s51",
+      "actId": "act5",
+      "beatRole": "starbucks_bench",
+      "displayText": "Starbucks vs Every Half",
+      "ttsText": "Đặt cạnh báo cáo năm hai nghìn không trăm hai tư của Starbucks, giá vốn và vận hành quán đã khá sát. Khoảng cách lớn nằm ở khấu hao và G. và A. do đang mở nóng — dù cũng phải nhớ gần nửa mạng lưới Starbucks là nhượng quyền.",
+      "ttsStyle": "Chắc chắn, công bằng hai chiều. Kiểm tra 'Starbucks', 'G. và A.'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Minimal paired horizontal bars (COGS 32.7 vs 30.9, OpEx 44.1 vs 42.0, D&A 6.1 vs 4.2, G&A 10.2 vs 7.0) + footnote '~50% nhượng quyền · GAAP +0,6%'.",
+      "proofFacts": ["[T1/T2] Starbucks FY2024 Form 10-K vs Every Half est (GAAP EBIT 15,0% vs 5,2%/4,23% làm tròn)"]
+    },
+    {
+      "shotId": "s52",
+      "actId": "act5",
+      "beatRole": "failure_risks",
+      "displayText": "3 rủi ro → 100 quán",
+      "ttsText": "Chặng từ năm mươi lên một trăm quán sẽ gãy nếu dính một trong ba rủi ro: chất lượng trượt khi mở gần hai quán mỗi tháng, giá nhân xanh tăng kéo dài, hoặc kênh đóng gói chậm thành nguồn lãi thứ hai.",
+      "ttsStyle": "Nghiêm túc, rõ 3 nhịp 1–2–3.",
+      "audioCue": "tension_pulse",
+      "visualIntent": "3 warning node icons appearing sequentially: Speed/QC → Green Bean Cost → CPG Scale.",
+      "proofFacts": ["[T3] 3 rủi ro cốt lõi trong kết luận index.html"]
+    },
+    {
+      "shotId": "s53",
+      "actId": "act5",
+      "beatRole": "closing_takeaway",
+      "displayText": "4 đòn bẩy · Không phá giá",
+      "ttsText": "Tóm lại, Every Half giữ giá dễ tiếp cận không phải nhờ phép màu hay giảm giá sâu — mà nhờ bốn đòn bẩy chi phí và quy mô khớp chặt với nhau. Số liệu ước tính từ dữ liệu công khai, sai số khoảng mười đến mười lăm phần trăm.",
+      "ttsStyle": "Ấm áp, trọn vẹn, lắng nhẹ ở câu miễn trừ sai số.",
+      "audioCue": "clean_resolve",
+      "visualIntent": "4 interlocking lever cards locking into Every Half logo mark + clean footer badge 'Ước tính bottom-up · ±10–15%'.",
+      "proofFacts": ["[T1/T2/T3] Tổng hợp 4 đòn bẩy + Disclaimer sai số ±10%–15%"]
+    }
+  ]
+}

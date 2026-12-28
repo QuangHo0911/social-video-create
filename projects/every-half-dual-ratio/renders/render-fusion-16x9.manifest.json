@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "contractName": "motion-render-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio-act1-fusion-16x9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "productDesignerActivated": true
+  },
+  "sources": {
+    "htmlPath": "act1-fusion.html",
+    "audioWavPath": "../audio/full-audio.wav",
+    "timingJsonPath": "../audio/full_timing.json"
+  },
+  "outputs": [
+    {
+      "variantId": "act1-fusion-16x9-x1.2",
+      "speed": 1.2,
+      "mp4Path": "every-half-act1-fusion-16x9-x1.2.mp4",
+      "contactSheetPath": "every-half-act1-fusion-16x9-x1.2-contact-sheet.png",
+      "durationSec": 41.348,
+      "sizeMB": 3.65,
+      "integratedLufs": -16.3,
+      "ffmpegDecodeErrors": 0
+    }
+  ],
+  "qaEvidence": {
+    "spotCheckPaths": [
+      "spotchecks/every-half-act1-fusion-16x9-x1.2-spot1.png",
+      "spotchecks/every-half-act1-fusion-16x9-x1.2-spot2.png",
+      "spotchecks/every-half-act1-fusion-16x9-x1.2-spot3.png",
+      "spotchecks/every-half-act1-fusion-16x9-x1.2-spot4.png"
+    ],
+    "pixelQaPassed": true,
+    "notes": "Kinetic Typography + Visual Metaphor fusion 2-column split; left-aligned spring pops, zero orphan wraps, zero em-dash, 41/41 verbatim ttsText beats."
+  }
+}

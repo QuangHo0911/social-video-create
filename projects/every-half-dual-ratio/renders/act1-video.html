@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Every Half — Act 1 Dual-Ratio Motion Engine (9:16 &amp; 16:9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6F6F3;
+    --grid: #DCD8CE;
+    --surface: #FFFFFF;
+    --ink: #111111;
+    --muted: #5C574F;
+    --hair: #E2DED5;
+    --plum: #6E58A0;
+    --plum-dark: #4F3D78;
+    --plum-tint: #F1EDF8;
+    --cogs: #F37043;
+    --labor: #4A6FA5;
+    --opex: #D9A441;
+    --da: #8E897F;
+    --sage: #7B9F65;
+    --warn-bg: #FCF3DC;
+    --warn-ink: #7A4E00;
+    --warn-border: #E8CF8E;
+    --shadow-card: 0 1px 2px rgba(17,17,17,0.04), 0 8px 20px -6px rgba(17,17,17,0.07), 0 22px 40px -14px rgba(17,17,17,0.09);
+    --shadow-pill: 0 1px 2px rgba(17,17,17,0.05), 0 6px 16px -4px rgba(110,88,160,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #1C1B19;
+    font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* Viewport scaler for interactive preview */
+  #stage-wrap {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  #canvas {
+    position: relative;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, rgba(140,134,120,0.34) 1.3px, transparent 1.3px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    overflow: hidden;
+    transform-origin: center center;
+  }
+
+  /* Subtle top/bottom ambient warm vignette */
+  #canvas::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.52) 0%, rgba(246,246,243,0) 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* RATIO DIMENSIONS */
+  body[data-ratio="9:16"] #canvas { width: 1080px; height: 1920px; }
+  body[data-ratio="16:9"] #canvas { width: 1920px; height: 1080px; }
+
+  /* Subtle hairline outer editorial frame (outside safe zone for polish) */
+  .frame-chrome {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+  }
+
+  /* Progress rail along very top of safe area */
+  .top-meta {
+    position: absolute;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 10;
+  }
+  .brand-chip {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand-chip img {
+    display: block; object-fit: contain;
+  }
+  .mono-label {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .step-dots {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-dot {
+    height: 7px; border-radius: 99px;
+    background: #D5D1C7;
+    transition: none;
+  }
+  .step-dot.is-active { background: var(--plum); }
+
+  /* Scene container */
+  .scene {
+    position: absolute; inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    will-change: opacity, transform;
+  }
+
+  /* Layout slots reflow cleanly between 9:16 and 16:9 */
+  body[data-ratio="9:16"] .top-meta {
+    left: 76px; right: 132px; top: 270px; height: 44px;
+  }
+  body[data-ratio="9:16"] .brand-chip img { width: 36px; height: 36px; }
+  body[data-ratio="9:16"] .mono-label { font-size: 18px; }
+  body[data-ratio="9:16"] .step-dot { width: 12px; }
+  body[data-ratio="9:16"] .step-dot.is-active { width: 36px; }
+
+  body[data-ratio="9:16"] .visual-slot {
+    position: absolute;
+    left: 76px; width: 872px;
+    top: 342px; height: 556px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body[data-ratio="9:16"] .copy-slot {
+    position: absolute;
+    left: 76px; width: 872px;
+    top: 918px; height: auto;
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: flex-start;
+    gap: 14px;
+  }
+  body[data-ratio="9:16"] .eyebrow-tag {
+    font-size: 17px; padding: 6px 13px;
+  }
+  body[data-ratio="9:16"] .headline {
+    font-size: 62px; line-height: 1.15; font-weight: 800;
+    letter-spacing: -0.03em; color: var(--ink);
+  }
+  body[data-ratio="9:16"] .sub-pill {
+    font-size: 24px; font-weight: 700; padding: 11px 20px; border-radius: 999px;
+  }
+  body[data-ratio="9:16"] .foot-note {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 17px; line-height: 1.35; color: var(--muted); letter-spacing: 0.01em;
+  }
+  body[data-ratio="9:16"] .safe-progress-rail {
+    position: absolute; left: 76px; width: 872px; top: 322px; height: 4px;
+    background: #E2DED5; border-radius: 4px; overflow: hidden; z-index: 12;
+  }
+
+  /* 16:9 DESKTOP EDITORIAL SPREAD */
+  body[data-ratio="16:9"] .top-meta {
+    left: 112px; right: 112px; top: 72px; height: 56px;
+  }
+  body[data-ratio="16:9"] .brand-chip img { width: 42px; height: 42px; }
+  body[data-ratio="16:9"] .mono-label { font-size: 20px; }
+  body[data-ratio="16:9"] .step-dot { width: 14px; }
+  body[data-ratio="16:9"] .step-dot.is-active { width: 44px; }
+
+  body[data-ratio="16:9"] .copy-slot {
+    position: absolute;
+    left: 112px; width: 740px;
+    top: 230px; bottom: 140px;
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: center;
+    gap: 28px;
+  }
+  body[data-ratio="16:9"] .visual-slot {
+    position: absolute;
+    left: 910px; width: 898px;
+    top: 164px; height: 760px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  body[data-ratio="16:9"] .headline {
+    font-size: 86px; line-height: 1.15; font-weight: 800;
+    letter-spacing: -0.032em; color: var(--ink);
+  }
+  body[data-ratio="16:9"] .sub-pill {
+    font-size: 28px; font-weight: 700; padding: 14px 26px; border-radius: 999px;
+  }
+  body[data-ratio="16:9"] .foot-note {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 19px; color: var(--muted); letter-spacing: 0.01em;
+    line-height: 1.45;
+  }
+  body[data-ratio="16:9"] .safe-progress-rail {
+    position: absolute; left: 112px; right: 112px; bottom: 68px; height: 4px;
+    background: #E2DED5; border-radius: 4px; overflow: hidden; z-index: 12;
+  }
+
+  .safe-progress-fill {
+    width: 0%; height: 100%; background: var(--plum);
+  }
+
+  .accent-plum { color: var(--plum); }
+  .accent-strike {
+    color: #969085;
+    text-decoration: line-through;
+    text-decoration-thickness: 5px;
+    text-decoration-color: rgba(243,112,67,0.75);
+  }
+
+  .sub-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--plum-tint);
+    color: var(--plum-dark);
+    border: 1px solid rgba(110,88,160,0.22);
+    box-shadow: var(--shadow-pill);
+  }
+  .sub-pill--warn {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
+    box-shadow: 0 2px 10px -4px rgba(122,78,0,0.16);
+  }
+  .eyebrow-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 18px; font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--plum);
+    background: var(--plum-tint);
+    border: 1px solid rgba(110,88,160,0.2);
+    padding: 7px 14px; border-radius: 8px;
+  }
+
+  /* =========================================================
+     S11: CENTRAL CUP + PRICE GAP CARD
+     ========================================================= */
+  .s11-card {
+    width: 100%; height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 32px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .s11-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: space-evenly;
+    padding: 36px 40px;
+  }
+  body[data-ratio="9:16"] .s11-inner { padding: 32px 34px; gap: 20px; }
+  body[data-ratio="16:9"] .s11-inner { padding: 48px 56px; gap: 36px; }
+
+  .cup-wrap {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    will-change: transform, opacity;
+  }
+  .price-stack {
+    flex: 1 1 auto;
+    display: flex; flex-direction: column; gap: 26px;
+    min-width: 0;
+  }
+  .price-row {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .price-meta {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px;
+  }
+  .price-name {
+    font-size: 23px; font-weight: 600; color: var(--muted);
+  }
+  .price-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 31px; font-weight: 700; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .price-track {
+    width: 100%; height: 42px;
+    background: #F1EFEA;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .price-bar {
+    height: 100%; border-radius: 12px;
+    transform-origin: left center;
+  }
+  .ebit-badge-float {
+    margin-top: 8px;
+    background: var(--plum);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px 26px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 10px 26px -8px rgba(110,88,160,0.55);
+    will-change: transform, opacity;
+  }
+  .ebit-badge-float .lbl {
+    font-size: 21px; font-weight: 600; opacity: 0.9;
+  }
+  .ebit-badge-float .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 40px; font-weight: 700; letter-spacing: -0.02em;
+  }
+
+  /* =========================================================
+     S12: RECEIPT PROOF + TAX COUNTER
+     ========================================================= */
+  .s12-layout {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px;
+  }
+  body[data-ratio="16:9"] .s12-layout { gap: 24px; }
+  .receipt-card {
+    width: 100%;
+    background: #FFFDF7;
+    border: 1px solid #DFDACB;
+    border-radius: 26px;
+    box-shadow: var(--shadow-card);
+    padding: 26px 34px;
+    position: relative;
+    will-change: transform, opacity;
+  }
+  body[data-ratio="16:9"] .receipt-card { padding: 38px 46px; border-radius: 30px; }
+  .receipt-head {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px dashed #DCD6C8;
+    padding-bottom: 18px; margin-bottom: 20px;
+  }
+  .receipt-title { font-size: 26px; font-weight: 800; color: var(--ink); }
+  .receipt-sub { font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--muted); margin-top: 4px; }
+  .receipt-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--plum-dark); background: var(--plum-tint);
+    padding: 8px 14px; border-radius: 8px;
+    border: 1px solid rgba(110,88,160,0.22);
+  }
+  .receipt-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px;
+  }
+  .r-field-lbl {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); display: block; margin-bottom: 6px;
+  }
+  .r-field-val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 32px; font-weight: 700; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .r-field-val.is-hl {
+    display: inline-block;
+    color: var(--plum-dark);
+    background: var(--plum-tint);
+    padding: 4px 14px; border-radius: 10px;
+    border: 1px solid rgba(110,88,160,0.28);
+  }
+  .tax-strip {
+    background: #F4F1EA;
+    border: 1px solid #DFDACB;
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tax-code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 26px; font-weight: 700; letter-spacing: 0.03em; color: var(--ink);
+  }
+  .tax-code .hl-seq { color: var(--plum); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .counter-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 26px;
+    box-shadow: var(--shadow-card);
+    padding: 22px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+    will-change: transform, opacity;
+  }
+  body[data-ratio="16:9"] .counter-card { padding: 26px 36px; }
+  .cnt-col { display: flex; flex-direction: column; gap: 4px; }
+  .cnt-yr { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  .cnt-num { font-family: "JetBrains Mono", monospace; font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+  .cnt-num.old { color: #8A8479; }
+  .cnt-num.new { color: var(--plum); }
+  .cnt-unit { font-size: 18px; color: var(--muted); font-weight: 600; }
+  .cnt-arrow { flex: 0 0 auto; color: var(--plum); }
+
+  /* =========================================================
+     S13: 100Đ STORE P&L DONUT + LEGEND
+     ========================================================= */
+  .s13-card {
+    width: 100%; height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 32px;
+    box-shadow: var(--shadow-card);
+    padding: 34px 40px;
+    display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  }
+  body[data-ratio="16:9"] .s13-card { padding: 44px 52px; gap: 40px; }
+  .donut-wrap {
+    flex: 0 0 auto;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; pointer-events: none;
+  }
+  .donut-center .big {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 54px; font-weight: 800; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums; color: var(--plum);
+  }
+  .donut-center .cap {
+    font-size: 20px; font-weight: 700; color: var(--muted); margin-top: 4px;
+  }
+  .pnl-legend {
+    flex: 1 1 auto;
+    display: flex; flex-direction: column; gap: 18px; min-width: 0;
+  }
+  .pnl-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: #F8F7F4;
+    border: 1px solid transparent;
+    will-change: transform, opacity;
+  }
+  .pnl-row.is-ebit {
+    background: var(--plum-tint);
+    border-color: rgba(110,88,160,0.35);
+    box-shadow: var(--shadow-pill);
+  }
+  .pnl-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .swatch { width: 16px; height: 16px; border-radius: 5px; flex: 0 0 auto; }
+  .pnl-name { font-size: 20px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  body[data-ratio="16:9"] .pnl-name { font-size: 21px; }
+  .pnl-row.is-ebit .pnl-name { color: var(--plum-dark); }
+  .pnl-pct {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 23px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink);
+    flex: 0 0 auto;
+  }
+  body[data-ratio="16:9"] .pnl-pct { font-size: 24px; }
+  .pnl-row.is-ebit .pnl-pct { color: var(--plum); }
+
+  /* Preview controls hidden when ?export=1 */
+  #preview-bar {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(17,17,17,0.88); backdrop-filter: blur(12px);
+    color: #fff; border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 999px; padding: 8px 18px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: "JetBrains Mono", monospace; font-size: 13px;
+    z-index: 999;
+  }
+  #preview-bar button {
+    background: var(--plum); color: #fff; border: 0; border-radius: 999px;
+    padding: 5px 14px; cursor: pointer; font-weight: 700;
+  }
+  #preview-bar input[type=range] { width: 220px; accent-color: #8B73B8; }
+  body.export-mode #preview-bar { display: none; }
+</style>
+</head>
+<body data-ratio="9:16">
+<div id="stage-wrap">
+  <div id="canvas">
+    <div class="frame-chrome">
+
+      <!-- Persistent Editorial Header -->
+      <div class="top-meta">
+        <div class="brand-chip">
+          <img src="../assets/cutouts/everyhalf_mark_purple.png" alt="Every Half" />
+          <span class="mono-label" id="header-fig">FIG. 01 · EVERY HALF</span>
+        </div>
+        <div class="step-dots" aria-hidden="true">
+          <span class="step-dot is-active" id="dot-0"></span>
+          <span class="step-dot" id="dot-1"></span>
+          <span class="step-dot" id="dot-2"></span>
+        </div>
+      </div>
+
+      <!-- ============================ SCENE S11 ============================ -->
+      <section class="scene" id="scene-s11" data-shot-id="s11">
+        <div class="visual-slot">
+          <div class="s11-card">
+            <div class="s11-inner">
+              <!-- Single Central Bespoke Cup Vector Illustration -->
+              <div class="cup-wrap" id="s11-cup">
+                <svg id="cup-svg" width="270" height="390" viewBox="0 0 270 390" fill="none" aria-label="Ly cà phê Every Half">
+                  <!-- Soft ambient saucer shadow -->
+                  <ellipse cx="135" cy="364" rx="84" ry="12" fill="rgba(17,17,17,0.09)" />
+                  <!-- Rising steam waves -->
+                  <path id="steam-1" d="M104 72 C92 50, 114 36, 102 14" stroke="#6E58A0" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+                  <path id="steam-2" d="M136 66 C148 44, 126 28, 138 6" stroke="#6E58A0" stroke-width="5" stroke-linecap="round" opacity="0.4" />
+                  <path id="steam-3" d="M168 72 C156 52, 178 36, 166 18" stroke="#6E58A0" stroke-width="5" stroke-linecap="round" opacity="0.32" />
+                  <!-- Cream paper cup body -->
+                  <path d="M56 128 L214 128 L194 348 C193 356 186 362 178 362 L92 362 C84 362 77 356 76 348 Z" fill="#F8F5EE" stroke="#1E1C18" stroke-width="5" stroke-linejoin="round" />
+                  <!-- Subtle right shading -->
+                  <path d="M164 130 L211 130 L191 348 C190 355 184 360 176 360 L150 360 Z" fill="rgba(17,17,17,0.045)" />
+                  <!-- Cup sleeve band -->
+                  <path d="M63 200 L207 200 L200 286 L70 286 Z" fill="#EFEBE0" stroke="#1E1C18" stroke-width="3.5" />
+                  <!-- Authentic Every Half Plum Sticker Circle -->
+                  <circle cx="135" cy="243" r="44" fill="#6E58A0" stroke="#1E1C18" stroke-width="3.5" />
+                  <!-- Authentic white EV/HA logo inside sticker -->
+                  <image href="../assets/cutouts/everyhalf_mark_white.png" x="103" y="211" width="64" height="64" preserveAspectRatio="xMidYMid meet" />
+                  <!-- Matte black lid -->
+                  <rect x="44" y="108" width="182" height="24" rx="8" fill="#1B1A17" stroke="#111111" stroke-width="4" />
+                  <path d="M64 108 L76 84 C78 80 82 78 86 78 L184 78 C188 78 192 80 194 84 L206 108 Z" fill="#2A2824" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+                  <rect x="116" y="72" width="38" height="8" rx="4" fill="#111111" />
+                </svg>
+              </div>
+
+              <!-- Crisp Price Gap Comparison -->
+              <div class="price-stack">
+                <div class="price-row" id="s11-row-other">
+                  <div class="price-meta">
+                    <span class="price-name">Specialty độc lập</span>
+                    <span class="price-val" style="color:#858075;">90k–180k ₫</span>
+                  </div>
+                  <div class="price-track">
+                    <div class="price-bar" id="s11-bar-other" style="width:100%; background:#C9C4B9;"></div>
+                  </div>
+                </div>
+
+                <div class="price-row" id="s11-row-eh">
+                  <div class="price-meta">
+                    <span class="price-name" style="color:var(--ink); font-weight:800;">Every Half</span>
+                    <span class="price-val" style="color:var(--plum);">50k–85k ₫</span>
+                  </div>
+                  <div class="price-track">
+                    <div class="price-bar" id="s11-bar-eh" style="width:48%; background:var(--plum);"></div>
+                  </div>
+                </div>
+
+                <div class="ebit-badge-float" id="s11-ebit">
+                  <span class="lbl">Store EBIT ước tính</span>
+                  <span class="num">~14,75%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="copy-slot">
+          <span class="eyebrow-tag">Hồi 1 · Nghịch lý giá</span>
+          <h1 class="headline" id="s11-hl">
+            Giá <span class="accent-plum">50–85k</span>.<br />
+            Vẫn lãi <span class="accent-plum">14,75%</span>.
+          </h1>
+          <div class="sub-pill" id="s11-pill">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
+            <span>DSG 07/2026: dải 14%–16%</span>
+          </div>
+          <p class="foot-note">Nguồn: everyhalf.vn · DSG Consumer Partners (Tầng 1)</p>
+        </div>
+      </section>
+
+      <!-- ============================ SCENE S12 ============================ -->
+      <section class="scene" id="scene-s12" data-shot-id="s12">
+        <div class="visual-slot">
+          <div class="s12-layout">
+            <!-- Tactile Thermal Receipt Card -->
+            <div class="receipt-card" id="s12-receipt">
+              <div class="receipt-head">
+                <div>
+                  <div class="receipt-title">Every Half · EHB Sala</div>
+                  <div class="receipt-sub">12/09/2026 · 18:25 · iPOS.vn</div>
+                </div>
+                <span class="receipt-badge">HÓA ĐƠN</span>
+              </div>
+              <div class="receipt-grid">
+                <div>
+                  <span class="r-field-lbl">Số HĐ POS (Ngày + STT)</span>
+                  <span class="r-field-val is-hl">120244</span>
+                </div>
+                <div>
+                  <span class="r-field-lbl">Giờ đóng cửa</span>
+                  <span class="r-field-val">21:30</span>
+                </div>
+              </div>
+              <div class="tax-strip">
+                <div>
+                  <span class="r-field-lbl" style="margin-bottom:3px;">Mã cơ quan thuế (23 ký tự)</span>
+                  <span class="tax-code">M1-26-LY0RV-<span class="hl-seq" id="s12-seq">00000108665</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Animated Order Velocity Counter -->
+            <div class="counter-card" id="s12-counter">
+              <div class="cnt-col">
+                <span class="cnt-yr">11/02/2025</span>
+                <span class="cnt-num old">1.054</span>
+                <span class="cnt-unit">đơn / ngày</span>
+              </div>
+              <svg class="cnt-arrow" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+              <div class="cnt-col" style="align-items:flex-end;">
+                <span class="cnt-yr" style="color:var(--plum);">30/01/2026</span>
+                <span class="cnt-num new" id="s12-cnt-live">3.622</span>
+                <span class="cnt-unit">đơn / ngày*</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="copy-slot">
+          <span class="eyebrow-tag">Chứng cứ công khai</span>
+          <h1 class="headline" id="s12-hl">
+            1.054 → <span class="accent-plum">3.622</span><br />
+            đơn mỗi ngày*
+          </h1>
+          <div class="sub-pill sub-pill--warn" id="s12-warn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+            <span>*Lệch kỳ Tết · Chưa kết luận YoY</span>
+          </div>
+          <p class="foot-note">Nguồn: Bill Sala Maps &amp; HĐĐT Scribd 10049 / 2399 (Tầng 1)</p>
+        </div>
+      </section>
+
+      <!-- ============================ SCENE S13 ============================ -->
+      <section class="scene" id="scene-s13" data-shot-id="s13">
+        <div class="visual-slot">
+          <div class="s13-card">
+            <div class="donut-wrap">
+              <svg id="donut-svg" width="380" height="380" viewBox="0 0 380 380" aria-label="Phân rã 100 đồng doanh thu cửa hàng Every Half">
+                <circle cx="190" cy="190" r="134" fill="none" stroke="#EFECE5" stroke-width="46" />
+                <g id="donut-slices" transform="rotate(-90 190 190)">
+                  <circle id="arc-cogs"  cx="190" cy="190" r="134" fill="none" stroke="#F37043" stroke-width="46" stroke-linecap="butt" />
+                  <circle id="arc-labor" cx="190" cy="190" r="134" fill="none" stroke="#4A6FA5" stroke-width="46" stroke-linecap="butt" />
+                  <circle id="arc-opex"  cx="190" cy="190" r="134" fill="none" stroke="#D9A441" stroke-width="46" stroke-linecap="butt" />
+                  <circle id="arc-da"    cx="190" cy="190" r="134" fill="none" stroke="#8E897F" stroke-width="46" stroke-linecap="butt" />
+                  <circle id="arc-ebit"  cx="190" cy="190" r="134" fill="none" stroke="#6E58A0" stroke-width="50" stroke-linecap="butt" />
+                </g>
+              </svg>
+              <div class="donut-center">
+                <span class="big" id="donut-val">100 ₫</span>
+                <span class="cap" id="donut-cap">Doanh thu</span>
+              </div>
+            </div>
+
+            <div class="pnl-legend">
+              <div class="pnl-row" id="pnl-cogs">
+                <div class="pnl-left"><span class="swatch" style="background:var(--cogs);"></span><span class="pnl-name">Giá vốn (COGS)</span></div>
+                <span class="pnl-pct">30,5%</span>
+              </div>
+              <div class="pnl-row" id="pnl-labor">
+                <div class="pnl-left"><span class="swatch" style="background:var(--labor);"></span><span class="pnl-name">Nhân sự quán</span></div>
+                <span class="pnl-pct">18,5%</span>
+              </div>
+              <div class="pnl-row" id="pnl-opex">
+                <div class="pnl-left"><span class="swatch" style="background:var(--opex);"></span><span class="pnl-name">Mặt bằng &amp; OpEx</span></div>
+                <span class="pnl-pct">30,0%</span>
+              </div>
+              <div class="pnl-row" id="pnl-da">
+                <div class="pnl-left"><span class="swatch" style="background:var(--da);"></span><span class="pnl-name">Khấu hao</span></div>
+                <span class="pnl-pct">5,75%</span>
+              </div>
+              <div class="pnl-row is-ebit" id="pnl-ebit">
+                <div class="pnl-left"><span class="swatch" style="background:var(--plum);"></span><span class="pnl-name">Store EBIT</span></div>
+                <span class="pnl-pct">14,75%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="copy-slot">
+          <span class="eyebrow-tag">Cấu trúc 100 ₫ tại quán</span>
+          <h1 class="headline" id="s13-hl">
+            100 ₫ doanh thu<br />
+            giữ <span class="accent-plum">14,75 ₫</span> lãi
+          </h1>
+          <div class="sub-pill" id="s13-pill">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+            <span>Chưa trừ G&amp;A văn phòng · 47 quán</span>
+          </div>
+          <p class="foot-note">Mô hình bottom-up 47 quán · Sai số ±10–15% (Tầng 2/3)</p>
+        </div>
+      </section>
+
+      <!-- Bottom Progress Rail (inside safe area for 9:16!) -->
+      <div class="safe-progress-rail"><div class="safe-progress-fill" id="prog-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Preview playbar (hidden in ?export=1) -->
+<div id="preview-bar">
+  <button id="btn-play">Play</button>
+  <button id="btn-ratio" style="background:#3A3731;">9:16</button>
+  <input id="scrubber" type="range" min="0" max="30" step="0.05" value="0" />
+  <span id="time-lbl">0.0s</span>
+</div>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const autoRatio = (window.innerWidth > window.innerHeight) ? "16:9" : "9:16";
+  const initRatio = params.get("ratio") === "16:9" ? "16:9" : (params.get("ratio") === "9:16" ? "9:16" : autoRatio);
+  document.body.dataset.ratio = initRatio;
+  if (params.get("export") === "1") document.body.classList.add("export-mode");
+
+  // Default fallback timing (overridden by window.__setTiming from audio/full_timing.json)
+  let TIMING = {
+    totalDuration: 30.0,
+    shots: [
+      { id: "s11", start: 0.0,  end: 9.0,  split: 4.5 },
+      { id: "s12", start: 9.0,  end: 20.5, split: 16.0 },
+      { id: "s13", start: 20.5, end: 30.0, split: 26.8 },
+    ]
+  };
+
+  function fitViewport() {
+    if (document.body.classList.contains("export-mode")) {
+      document.getElementById("canvas").style.transform = "none";
+      return;
+    }
+    const r = document.body.dataset.ratio;
+    const cw = r === "16:9" ? 1920 : 1080;
+    const ch = r === "16:9" ? 1080 : 1920;
+    const s = Math.min((window.innerWidth - 28) / cw, (window.innerHeight - 86) / ch);
+    document.getElementById("canvas").style.transform = `scale(${s})`;
+  }
+  window.addEventListener("resize", fitViewport);
+  fitViewport();
+
+  // Easing primitives (deterministic, pure math)
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const prog = (t, s, d) => clamp((t - s) / Math.max(0.001, d));
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+  const easeOutBack = x => {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  function setFadeSlide(el, p, dy = 24) {
+    if (!el) return;
+    const e = easeOutCubic(p);
+    el.style.opacity = e.toFixed(4);
+    el.style.transform = `translate3d(0, ${((1 - e) * dy).toFixed(2)}px, 0)`;
+  }
+
+  // Donut setup (r = 134 -> circumference = 841.9468)
+  const R = 134, C = 2 * Math.PI * R;
+  const donutDef = [
+    { id: "arc-cogs",  row: "pnl-cogs",  pct: 30.50 },
+    { id: "arc-labor", row: "pnl-labor", pct: 18.50 },
+    { id: "arc-opex",  row: "pnl-opex",  pct: 30.00 },
+    { id: "arc-da",    row: "pnl-da",    pct: 5.75  },
+    { id: "arc-ebit",  row: "pnl-ebit",  pct: 14.75 },
+  ];
+
+  // Format Vietnamese integer thousands dot
+  const fmtVN = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  // Adapt SVG sizes subtly for 16:9 larger stage
+  function adaptRatioSizes() {
+    const is16 = document.body.dataset.ratio === "16:9";
+    const cup = document.getElementById("cup-svg");
+    if (cup) { cup.setAttribute("width", is16 ? "290" : "245"); cup.setAttribute("height", is16 ? "418" : "352"); }
+    const dSvg = document.getElementById("donut-svg");
+    if (dSvg) { dSvg.setAttribute("width", is16 ? "410" : "348"); dSvg.setAttribute("height", is16 ? "410" : "348"); }
+    const dVal = document.querySelector(".donut-center .big");
+    if (dVal) dVal.style.fontSize = is16 ? "44px" : "38px";
+    const dCap = document.querySelector(".donut-center .cap");
+    if (dCap) dCap.style.fontSize = is16 ? "19px" : "17px";
+    const btnR = document.getElementById("btn-ratio");
+    if (btnR) btnR.textContent = document.body.dataset.ratio;
+  }
+  adaptRatioSizes();
+
+  function parseTimingObj(cfg) {
+    if (!cfg) return TIMING;
+    const total = cfg.totalDuration || cfg.total_duration || cfg.duration;
+    if (Array.isArray(cfg.shots)) {
+      return {
+        totalDuration: total || cfg.shots[cfg.shots.length - 1].end,
+        shots: cfg.shots.map(s => ({
+          id: s.id || s.shotId,
+          start: s.start,
+          end: s.end,
+          split: s.split != null ? s.split : (s.start + (s.end - s.start) * 0.55)
+        }))
+      };
+    }
+    if (cfg.shots && typeof cfg.shots === "object") {
+      const ids = ["s11", "s12", "s13"].filter(k => cfg.shots[k]);
+      const arr = ids.map(k => {
+        const s = cfg.shots[k];
+        return {
+          id: k,
+          start: s.start,
+          end: s.end,
+          split: s.split != null ? s.split : (s.start + (s.end - s.start) * 0.55)
+        };
+      });
+      if (arr.length) {
+        return {
+          totalDuration: total || arr[arr.length - 1].end,
+          shots: arr
+        };
+      }
+    }
+    return TIMING;
+  }
+
+  window.__setTiming = function(cfg) {
+    TIMING = parseTimingObj(cfg);
+    const sc = document.getElementById("scrubber");
+    if (sc) sc.max = TIMING.totalDuration.toFixed(2);
+    window.__seekToTime(0);
+  };
+
+  window.__seekToTime = function(tRaw) {
+    const total = TIMING.totalDuration;
+    const t = clamp(tRaw, 0, total);
+    document.getElementById("prog-fill").style.width = `${(t / Math.max(0.001, total)) * 100}%`;
+
+    const shots = TIMING.shots;
+    let activeIdx = 0;
+    for (let i = 0; i < shots.length; i++) {
+      if (t >= shots[i].start) activeIdx = i;
+    }
+
+    // Header label & dots
+    const figLabels = [
+      "FIG. 01 · EVERY HALF",
+      "FIG. 02 · HÓA ĐƠN & MÃ THUẾ",
+      "FIG. 03 · 100 ₫ DOANH THU"
+    ];
+    document.getElementById("header-fig").textContent = figLabels[activeIdx] || "EVERY HALF";
+    for (let i = 0; i < 3; i++) {
+      document.getElementById(`dot-${i}`).classList.toggle("is-active", i === activeIdx);
+    }
+
+    // Scene cross-visibility (clean 0.25s ease transition without blank flashes!)
+    shots.forEach((s, idx) => {
+      const el = document.getElementById(`scene-${s.id}`);
+      if (!el) return;
+      let op = 0;
+      if (idx === 0 && t < s.end - 0.15) op = 1;
+      else if (t >= s.start - 0.01 && t < s.end + 0.15) {
+        const fi = idx === 0 ? 1 : easeOutCubic(prog(t, s.start, 0.28));
+        const fo = idx === shots.length - 1 ? 1 : 1 - easeOutCubic(prog(t, s.end - 0.22, 0.22));
+        op = fi * fo;
+      }
+      el.style.opacity = op.toFixed(4);
+      el.style.transform = `translate3d(0, 0, 0)`;
+    });
+
+    // ---- S11 animation ----
+    {
+      const s = shots[0];
+      const lt = t - s.start;
+      const cupEl = document.getElementById("s11-cup");
+      const pCup = easeOutCubic(prog(lt, 0.0, 0.55));
+      cupEl.style.opacity = (0.15 + 0.85 * pCup).toFixed(3);
+      cupEl.style.transform = `translate3d(0, ${(1 - pCup) * 28}px, 0) scale(${0.93 + 0.07 * pCup})`;
+
+      // Gentle steam float deterministic on lt
+      ["steam-1", "steam-2", "steam-3"].forEach((id, k) => {
+        const st = document.getElementById(id);
+        const yOff = Math.sin(lt * 2.1 + k * 1.4) * 5;
+        st.style.transform = `translate3d(0, ${yOff.toFixed(2)}px, 0)`;
+      });
+
+      const barO = easeOutCubic(prog(lt, 0.25, 0.55));
+      const barE = easeOutCubic(prog(lt, 0.75, 0.55));
+      document.getElementById("s11-bar-other").style.transform = `scaleX(${Math.max(0.02, barO)})`;
+      document.getElementById("s11-bar-eh").style.transform = `scaleX(${Math.max(0.02, barE)})`;
+
+      setFadeSlide(document.getElementById("s11-hl"), prog(lt, 0.0, 0.45), 22);
+      const splitRel = Math.max(2.0, s.split - s.start);
+      const pEbit = easeOutBack(prog(lt, Math.max(1.2, splitRel - 0.8), 0.48));
+      const ebitEl = document.getElementById("s11-ebit");
+      ebitEl.style.opacity = clamp(prog(lt, Math.max(1.2, splitRel - 0.8), 0.3)).toFixed(3);
+      ebitEl.style.transform = `scale(${0.86 + 0.14 * pEbit}) translate3d(0, ${(1 - clamp(pEbit)) * 18}px, 0)`;
+      setFadeSlide(document.getElementById("s11-pill"), prog(lt, Math.max(1.4, splitRel - 0.5), 0.42), 16);
+    }
+
+    // ---- S12 animation ----
+    {
+      const s = shots[1];
+      const lt = t - s.start;
+      setFadeSlide(document.getElementById("s12-receipt"), prog(lt, 0.0, 0.45), 24);
+      setFadeSlide(document.getElementById("s12-counter"), prog(lt, 0.45, 0.45), 22);
+      setFadeSlide(document.getElementById("s12-hl"), prog(lt, 0.0, 0.4), 18);
+
+      // Animate counter 1.054 -> 3.622 between lt=1.0 and lt=3.2
+      const cp = easeInOutCubic(prog(lt, 1.0, 2.2));
+      const val = 1054 + (3622 - 1054) * cp;
+      document.getElementById("s12-cnt-live").textContent = fmtVN(val);
+
+      // Highlight caveat pill right when Đức Trí says "nhưng lệch kỳ Tết" (~68% of s12)
+      const dur12 = Math.max(8.0, s.end - s.start);
+      setFadeSlide(document.getElementById("s12-warn"), prog(lt, dur12 * 0.68, 0.45), 14);
+    }
+
+    // ---- S13 animation ----
+    {
+      const s = shots[2];
+      const lt = t - s.start;
+      const dur = Math.max(4.0, s.end - s.start);
+      setFadeSlide(document.getElementById("s13-hl"), prog(lt, 0.0, 0.4), 18);
+
+      // Progressive donut slices synced evenly through narration
+      let offset = 0;
+      const stepWin = (dur * 0.72) / donutDef.length;
+      donutDef.forEach((d, idx) => {
+        const startAt = 0.25 + idx * stepWin;
+        const p = easeOutCubic(prog(lt, startAt, Math.max(0.55, stepWin * 0.95)));
+        const segLen = (d.pct / 100) * C * p;
+        const arc = document.getElementById(d.id);
+        arc.setAttribute("stroke-dasharray", `${segLen.toFixed(2)} ${C.toFixed(2)}`);
+        arc.setAttribute("stroke-dashoffset", `${(-offset).toFixed(2)}`);
+        offset += (d.pct / 100) * C;
+
+        const rowEl = document.getElementById(d.row);
+        rowEl.style.opacity = (0.18 + 0.82 * p).toFixed(3);
+        rowEl.style.transform = `translate3d(${((1 - p) * 18).toFixed(2)}px, 0, 0)`;
+      });
+
+      const showEbit = prog(lt, 0.25 + 4 * stepWin, 0.35);
+      const dVal = document.getElementById("donut-val");
+      const dCap = document.getElementById("donut-cap");
+      if (showEbit < 0.5) {
+        dVal.textContent = "100 ₫";
+        dCap.textContent = "Doanh thu";
+      } else {
+        dVal.textContent = "14,75 ₫";
+        dCap.textContent = "Store EBIT";
+      }
+      setFadeSlide(document.getElementById("s13-pill"), prog(lt, 0.25 + 4 * stepWin, 0.42), 14);
+    }
+
+    const lbl = document.getElementById("time-lbl");
+    const sc = document.getElementById("scrubber");
+    if (lbl) lbl.textContent = `${t.toFixed(1)}s`;
+    if (sc && document.activeElement !== sc) sc.value = t.toFixed(2);
+  };
+
+  // Interactive preview controls (never used during export)
+  let playing = false, raf = 0, lastTs = 0, curT = 0;
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    curT += (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (curT >= TIMING.totalDuration) { curT = TIMING.totalDuration; playing = false; document.getElementById("btn-play").textContent = "Play"; }
+    window.__seekToTime(curT);
+    raf = requestAnimationFrame(tick);
+  }
+  document.getElementById("btn-play").onclick = () => {
+    playing = !playing;
+    document.getElementById("btn-play").textContent = playing ? "Pause" : "Play";
+    if (playing) { if (curT >= TIMING.totalDuration) curT = 0; lastTs = 0; raf = requestAnimationFrame(tick); }
+    else cancelAnimationFrame(raf);
+  };
+  document.getElementById("btn-ratio").onclick = () => {
+    document.body.dataset.ratio = document.body.dataset.ratio === "9:16" ? "16:9" : "9:16";
+    adaptRatioSizes();
+    fitViewport();
+    window.__seekToTime(curT);
+  };
+  document.getElementById("scrubber").oninput = e => {
+    curT = parseFloat(e.target.value);
+    window.__seekToTime(curT);
+  };
+
+  // Ensure initial frame renders deterministically (frame 0 visible, zero flash!)
+  window.__seekToTime(0);
+})();
+</script>
+</body>
+</html>

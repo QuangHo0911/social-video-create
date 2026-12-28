@@ -1,0 +1,2194 @@
+[
+  {
+    "id": "business-storytelling-narrative-arcs",
+    "path": "business-storytelling-narrative-arcs.md",
+    "sha256": "bb48a971181c770986aac1371cd2098721e13316684506082b9157e422b21615",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "Khi chuy\u1ec3n m\u1ed9t b\u00e0i vi\u1ebft ph\u00e2n t\u00edch business d\u00e0i ho\u1eb7c ng\u1eafn th\u00e0nh k\u1ecbch b\u1ea3n video gi\u1eef nguy\u00ean \u0111\u1ed9 d\u00e0i n\u1ed9i dung."
+    ],
+    "description": "C\u00e1ch gh\u00e9p Data Storytelling (HBS) v\u00e0 khung ABT (MIT) \u0111\u1ec3 bi\u1ebfn b\u00e0i ph\u00e2n t\u00edch doanh nghi\u1ec7p th\u00e0nh c\u00f4ng th\u00e0nh k\u1ecbch b\u1ea3n c\u00f3 xung \u0111\u1ed9t, b\u1eb1ng ch\u1ee9ng v\u00e0 \u0111i\u1ec3m ch\u1ed1t d\u1ec5 nh\u1edb.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "hbs-data-storytelling-triad"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "mit-abt-narrative-structure"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wistia-nose-drop-benchmark"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "conversational-style-engagement"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "depends-on",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 4,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "channel-style-selection-matrix",
+    "path": "channel-style-selection-matrix.md",
+    "sha256": "ed052e7bcd4fce74340fad4363ef20fca2c5ef53977d039c6d46309402feaf83",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "guide",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "M\u1ed7i khi b\u1eaft \u0111\u1ea7u m\u1ed9t t\u1eadp case study m\u1edbi v\u00e0 c\u1ea7n ch\u1ed1t nhanh template visual tr\u01b0\u1edbc khi storyboard."
+    ],
+    "description": "B\u1ea3ng \u0111i\u1ec3m 5 ti\u00eau ch\u00ed gi\u00fap ch\u1ea5m nhanh m\u1ed9t b\u00e0i vi\u1ebft case study c\u1ee5 th\u1ec3 \u0111\u1ec3 ch\u1ecdn style ch\u00ednh (primary) v\u00e0 l\u1edbp b\u1ed5 tr\u1ee3 (secondary), k\u00e8m c\u00e1c l\u1ed7i ch\u1ebft ng\u01b0\u1eddi c\u1ea7n tr\u00e1nh.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "vertical-916-safe-zone-meta"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "nng-max-three-contrast-levels"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "von-restorff-focal-isolation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "hicks-law-frame-complexity"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "contradiction-verbal-redundancy-boundary"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-extraneous-seductive-details"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-small-video-details-distract"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-doc-mixed-media"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      },
+      {
+        "link_type": "about",
+        "target_id": "hybrid-character-animation"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "video-style-selection-framework"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "dual-ratio-render-specs"
+      }
+    ],
+    "links_in": [],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 0
+  },
+  {
+    "id": "animation-advantage-procedural-knowledge",
+    "path": "claims/animation-advantage-procedural-knowledge.md",
+    "sha256": "98cc3e2d54cb591b94336e5dade80a61f6b3e83e72fbd6c3b699af6b0423e16e",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc9539664"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      },
+      {
+        "link_type": "contradicts",
+        "source_id": "contradiction-static-vs-animation"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "animation-retention-gain-claim",
+    "path": "claims/animation-retention-gain-claim.md",
+    "sha256": "c68e813b82f67a395a19d4d0b20c651199b47e976408c713d8c3f2187f1c40ec",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "educationalvoice-co-uk-animated-video-vs-talking-head-video"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "contradicts",
+        "source_id": "contradiction-animation-vs-talkinghead"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "contradiction-animation-vs-talkinghead",
+    "path": "claims/contradiction-animation-vs-talkinghead.md",
+    "sha256": "e1b339a148301a12323c349620f04eeeac6a1ccc6311a08f70ae816731930280",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "educationalvoice-co-uk-animated-video-vs-talking-head-video"
+      },
+      {
+        "link_type": "contradicts",
+        "target_id": "animation-retention-gain-claim"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "contradiction-six-minute-rule-limit",
+    "path": "claims/contradiction-six-minute-rule-limit.md",
+    "sha256": "bdc6f07c854441bdcc7c04775cff98235b8a40c5eef2cc3e1ab148ab6b76034f",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-koji-so-edu-docs-video-length-engagement-guo-kim-rubin"
+      },
+      {
+        "link_type": "contradicts",
+        "target_id": "guo-six-minute-engagement-benchmark"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "contradiction-static-vs-animation",
+    "path": "claims/contradiction-static-vs-animation.md",
+    "sha256": "91d9da42017b3bb9a74aad688d6c71ed6c679a4d705401c4d23996c8a1cecfa4",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc9539664"
+      },
+      {
+        "link_type": "contradicts",
+        "target_id": "animation-advantage-procedural-knowledge"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "contradiction-verbal-redundancy-boundary",
+    "path": "claims/contradiction-verbal-redundancy-boundary.md",
+    "sha256": "91f7e64d19f2629a0e66ec52f935204d643b1581a1e73c79091bbf6cdcb817bb",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc10192876"
+      },
+      {
+        "link_type": "contradicts",
+        "target_id": "redundancy-text-compensates-narration"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "conversational-style-engagement",
+    "path": "claims/conversational-style-engagement.md",
+    "sha256": "61fc42aa8b0de0b93fd2276e60407acecd875ba151a1d4037cc1bef99c5678a6",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "business-storytelling-narrative-arcs"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "ctml-signaling-and-segmenting",
+    "path": "claims/ctml-signaling-and-segmenting.md",
+    "sha256": "9aadeca334338457a77b2bff9b678ec3582132f263c4d0da6edaa2f33a75db3a",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "dual-ratio-render-specs",
+    "path": "claims/dual-ratio-render-specs.md",
+    "sha256": "4b60121b21161259cf3ee1cdf81131c02ef9e0cde24e47a70b2a2d1a72c52636",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "shotstack-io-learn-video-sizes-aspect-ratios-by-platform"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 4
+  },
+  {
+    "id": "extraneous-cognitive-load-definition",
+    "path": "claims/extraneous-cognitive-load-definition.md",
+    "sha256": "fc463b99825db0d6850c5c339316ebb29a858759badf326649d99c0880a08bbc",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-cognitive-load"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-extraneous-seductive-details",
+    "path": "claims/failure-extraneous-seductive-details.md",
+    "sha256": "f4c06a2392cfcee0b4dd1880c2fd7dc6d7db7d5f0a606f7b995be96c37f020af",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "failure-l2-cognitive-overload",
+    "path": "claims/failure-l2-cognitive-overload.md",
+    "sha256": "7e51fb4c07fab7de00dcf9932f73fdad8db79bf15f7813f8d6f7fa680214b555",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc12775221"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "failure-small-video-details-distract",
+    "path": "claims/failure-small-video-details-distract.md",
+    "sha256": "813894bb1f3ce695208e161fdc23f5d8b6977cb2d9a6b4b29cf1299d4421fded",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-video-image-details"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "google-abcd-audio-text-no-competition",
+    "path": "claims/google-abcd-audio-text-no-competition.md",
+    "sha256": "72f396e934263a28cdd6b43023cb1209f4397a9219e0f2779a17e79f6fe8bcba",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "google-abcd-tight-framing-no-clutter",
+    "path": "claims/google-abcd-tight-framing-no-clutter.md",
+    "sha256": "36a075925b9f55224ba329f80067a4392cf115d8fea9f1875d9c888383018b09",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "support-google-com-google-ads-answer-14783551"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "guo-informal-talkinghead-and-drawing",
+    "path": "claims/guo-informal-talkinghead-and-drawing.md",
+    "sha256": "3fbd8e16e3aedd271f15bc12c0d929c34270dde8c850b78a8ea6084c4a5df694",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-koji-so-edu-docs-video-length-engagement-guo-kim-rubin"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "guo-six-minute-engagement-benchmark",
+    "path": "claims/guo-six-minute-engagement-benchmark.md",
+    "sha256": "723e19a5e8d8bc196f2f21140d52f6d96c4ff34fe19386abffa4eeb7ae882920",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-koji-so-edu-docs-video-length-engagement-guo-kim-rubin"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "contradicts",
+        "source_id": "contradiction-six-minute-rule-limit"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "hbs-data-storytelling-triad",
+    "path": "claims/hbs-data-storytelling-triad.md",
+    "sha256": "7ed8cad030e5928ffe56a92dd6a878ed6b0279fe6699be4f79ffba8b274e128e",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "online-hbs-edu-blog-post-data-storytelling"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "business-storytelling-narrative-arcs"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "hicks-law-frame-complexity",
+    "path": "claims/hicks-law-frame-complexity.md",
+    "sha256": "fd02555d8d498881be2445b7f7b482524a4a3f0856c3631d9267945c660b5741",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-hicks-law"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "matching-modality-to-content",
+    "path": "claims/matching-modality-to-content.md",
+    "sha256": "e6a4530619bbe768fd3759a26c7ce6782033c453ec81ea5a3b9f84db284e2c0a",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "mit-abt-narrative-structure",
+    "path": "claims/mit-abt-narrative-structure.md",
+    "sha256": "b2a08abe35614243ef8f5b30623930d8cf731303c2d3fbf0271c315f7896861e",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "mitcommlab-mit-edu-cee-commkit-scientific-storytelling"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "business-storytelling-narrative-arcs"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "nng-max-three-contrast-levels",
+    "path": "claims/nng-max-three-contrast-levels.md",
+    "sha256": "d3c69912485a530210644ff95c0909c9082ff1a2fb4d5329441b9cc1f324d36f",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-nngroup-com-articles-visual-hierarchy-ux-definition"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "redundancy-text-compensates-narration",
+    "path": "claims/redundancy-text-compensates-narration.md",
+    "sha256": "ba30a2aad6006bae9c58a27081807bfb9f06bdea2650e0a4502ef8b852a12249",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc10192876"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "contradicts",
+        "source_id": "contradiction-verbal-redundancy-boundary"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "relevant-images-boost-av-recall",
+    "path": "claims/relevant-images-boost-av-recall.md",
+    "sha256": "59ac4c991cea19029c668ba816f6a2d2098a5ba55757ca850560986acffb09cb",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc12775221"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "talkinghead-trust-vs-animation-maintainability",
+    "path": "claims/talkinghead-trust-vs-animation-maintainability.md",
+    "sha256": "33acb4d55a35a7925ebc655cb11c0436456560320fc9c9d38201af144e43547f",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "educationalvoice-co-uk-animated-video-vs-talking-head-video"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "vertical-916-safe-zone-meta",
+    "path": "claims/vertical-916-safe-zone-meta.md",
+    "sha256": "12a688ad5802344e2cb885b42477b0522755202af244bcbb885877116a185314",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "shotstack-io-learn-video-sizes-aspect-ratios-by-platform"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "video-three-element-framework",
+    "path": "claims/video-three-element-framework.md",
+    "sha256": "1a72cf2609ea5e3f7bb6470bed24e75887f8c42832b34ca3532a61accb10c2fd",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "vidyard-bifurcated-length-trend",
+    "path": "claims/vidyard-bifurcated-length-trend.md",
+    "sha256": "254f1421ab17334dce41335384d9e7549f8def4d98c92c5409ca126bca018494",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "www-vidyard-com-business-video-benchmarks"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "von-restorff-focal-isolation",
+    "path": "claims/von-restorff-focal-isolation.md",
+    "sha256": "b514243ad920b295ef11b45d9b25771d617d634e31ce38e35c34bababddf8f34",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "lawsofux-com-von-restorff-effect"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cognitive-multimedia-learning-principles"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wistia-long-video-nose-loss",
+    "path": "claims/wistia-long-video-nose-loss.md",
+    "sha256": "a8cd45fe9ca96bb7841b1d39859254365e667466d2a9cdcc23c36d4693f8db14",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wistia-nose-drop-benchmark",
+    "path": "claims/wistia-nose-drop-benchmark.md",
+    "sha256": "9fe72fa5f65a5ce77223720131aeaa8e122d401cc599d3172821cc4ee9bef109",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-understanding-audience-retention"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "business-storytelling-narrative-arcs"
+      },
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wistia-under-minute-engagement",
+    "path": "claims/wistia-under-minute-engagement.md",
+    "sha256": "f9e76c6b6bb36bfd5950550fa7c7664855898474ae76358ef18fbe1918a2ed04",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "claim",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [
+      {
+        "link_type": "supported-by",
+        "target_id": "wistia-com-blog-optimal-video-length"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "cites",
+        "source_id": "cross-ratio-retention-and-packaging"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "cognitive-multimedia-learning-principles",
+    "path": "cognitive-multimedia-learning-principles.md",
+    "sha256": "c51a4fb6f18379abd08a12f12c38f850b39f6d6337fca167a73ff649e0cd2a87",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "concept",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "Khi quy\u1ebft \u0111\u1ecbnh l\u01b0\u1ee3ng ch\u1eef tr\u00ean m\u00e0n h\u00ecnh, d\u00f9ng 1 hay nhi\u1ec1u h\u00ecnh minh h\u1ecda, v\u00e0 tr\u00e1nh qu\u00e1 t\u1ea3i cho ng\u01b0\u1eddi xem."
+    ],
+    "description": "N\u1ec1n t\u1ea3ng nh\u1eadn th\u1ee9c gi\u1ea3i th\u00edch c\u00e1ch h\u00ecnh minh h\u1ecda, ch\u1eef to, \u00e2m thanh v\u00e0 m\u1eadt \u0111\u1ed9 ph\u1ea7n t\u1eed quy\u1ebft \u0111\u1ecbnh kh\u1ea3 n\u0103ng hi\u1ec3u video ph\u00e2n t\u00edch business.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "video-three-element-framework"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "ctml-signaling-and-segmenting"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "matching-modality-to-content"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "conversational-style-engagement"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "redundancy-text-compensates-narration"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "contradiction-verbal-redundancy-boundary"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "relevant-images-boost-av-recall"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "extraneous-cognitive-load-definition"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "hicks-law-frame-complexity"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "von-restorff-focal-isolation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "nng-max-three-contrast-levels"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-extraneous-seductive-details"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-l2-cognitive-overload"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "cross-ratio-retention-and-packaging",
+    "path": "cross-ratio-retention-and-packaging.md",
+    "sha256": "acd5b7e70111d070c72040af0173686cc8b39b62420417a27b12624a55601de4",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "concept",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "Khi thi\u1ebft k\u1ebf b\u1ed1 c\u1ee5c g\u1ed1c d\u00f9ng chung cho TikTok/Reels/Shorts (9:16) v\u00e0 YouTube/Facebook ngang (16:9) c\u00f9ng k\u1ecbch b\u1ea3n."
+    ],
+    "description": "B\u1eb1ng ch\u1ee9ng gi\u1eef ch\u00e2n (Wistia, Vidyard, Guo/edX), Google ABCD v\u00e0 chu\u1ea9n safe zone khi xu\u1ea5t c\u00f9ng m\u1ed9t n\u1ed9i dung v\u00e0 th\u1eddi l\u01b0\u1ee3ng cho c\u1ea3 9:16 mobile v\u00e0 16:9 desktop.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "dual-ratio-render-specs"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vertical-916-safe-zone-meta"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-abcd-tight-framing-no-clutter"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-abcd-audio-text-no-competition"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "guo-six-minute-engagement-benchmark"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "contradiction-six-minute-rule-limit"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wistia-under-minute-engagement"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wistia-nose-drop-benchmark"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "wistia-long-video-nose-loss"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "vidyard-bifurcated-length-trend"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-doc-mixed-media"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "compares",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "depends-on",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "diagram-whiteboard-data",
+    "path": "entities/diagram-whiteboard-data.md",
+    "sha256": "4c8e92e0b4905e789feb7e22959822da4e8f7720e0e9d50da5b5532be842b9fe",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "video-style",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "animation-advantage-procedural-knowledge"
+      },
+      {
+        "link_type": "about",
+        "source_id": "animation-retention-gain-claim"
+      },
+      {
+        "link_type": "about",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "about",
+        "source_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "about",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "about",
+        "source_id": "dual-ratio-render-specs"
+      },
+      {
+        "link_type": "about",
+        "source_id": "guo-informal-talkinghead-and-drawing"
+      },
+      {
+        "link_type": "about",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "about",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 9
+  },
+  {
+    "id": "hybrid-character-animation",
+    "path": "entities/hybrid-character-animation.md",
+    "sha256": "3acac7068aab95d1b2f0583163a4802d9f52723b5907f317c08a41935f1e173c",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "video-style",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "about",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "about",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 3
+  },
+  {
+    "id": "minimalist-single-illustration",
+    "path": "entities/minimalist-single-illustration.md",
+    "sha256": "230ae258a884a507e2b347d04583dfaa1bcc68a2a61760e503eef4b0398b4038",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "video-style",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "about",
+        "source_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "about",
+        "source_id": "contradiction-static-vs-animation"
+      },
+      {
+        "link_type": "about",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "about",
+        "source_id": "dual-ratio-render-specs"
+      },
+      {
+        "link_type": "about",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "about",
+        "source_id": "video-style-selection-framework"
+      },
+      {
+        "link_type": "about",
+        "source_id": "von-restorff-focal-isolation"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 8
+  },
+  {
+    "id": "motion-doc-mixed-media",
+    "path": "entities/motion-doc-mixed-media.md",
+    "sha256": "6a298140e4273561519650a35325006f11f13e15a6547c048f8a6c266a10308d",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "video-style",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "about",
+        "source_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "about",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "about",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 4
+  },
+  {
+    "id": "talking-head-broll",
+    "path": "entities/talking-head-broll.md",
+    "sha256": "04d8ea457a3a962c5b433e0d890f8abfc4024a0bbc45e16671b136237e449695",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "video-style",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "active",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "about",
+        "source_id": "channel-style-selection-matrix"
+      },
+      {
+        "link_type": "about",
+        "source_id": "contradiction-animation-vs-talkinghead"
+      },
+      {
+        "link_type": "about",
+        "source_id": "failure-small-video-details-distract"
+      },
+      {
+        "link_type": "about",
+        "source_id": "style-archetypes-comparison"
+      },
+      {
+        "link_type": "about",
+        "source_id": "talkinghead-trust-vs-animation-maintainability"
+      },
+      {
+        "link_type": "about",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 0,
+    "evidence_age_days": null,
+    "links_in_count": 6
+  },
+  {
+    "id": "educationalvoice-co-uk-animated-video-vs-talking-head-video",
+    "path": "sources/educationalvoice-co-uk-animated-video-vs-talking-head-video.md",
+    "sha256": "3478c9233d858c90ca5a314d796bbe93286fbcc36897b5967abaaf013048efbc",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "animation-retention-gain-claim"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "contradiction-animation-vs-talkinghead"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "talkinghead-trust-vs-animation-maintainability"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "lawsofux-com-cognitive-load",
+    "path": "sources/lawsofux-com-cognitive-load.md",
+    "sha256": "bdec310c8468b0e3653c0f444a876b28e43accbab4866c2f952ae8de5caa9c7e",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "extraneous-cognitive-load-definition"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "lawsofux-com-hicks-law",
+    "path": "sources/lawsofux-com-hicks-law.md",
+    "sha256": "ab253ef731fd4afeae278e505e8b69c7b11dbdce19e4bc56f6d7dd840aa8c6ee",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "hicks-law-frame-complexity"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "lawsofux-com-von-restorff-effect",
+    "path": "sources/lawsofux-com-von-restorff-effect.md",
+    "sha256": "def6430d7e9392a6f33e709d6f2a63aa821059a0ed0585f1f1dc38e53d1195db",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "von-restorff-focal-isolation"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "mitcommlab-mit-edu-cee-commkit-scientific-storytelling",
+    "path": "sources/mitcommlab-mit-edu-cee-commkit-scientific-storytelling.md",
+    "sha256": "efa4637accd8fe55288050771ddb6e8e2a009dc32acf92fb7d8fa47424219b87",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "mit-abt-narrative-structure"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "online-hbs-edu-blog-post-data-storytelling",
+    "path": "sources/online-hbs-edu-blog-post-data-storytelling.md",
+    "sha256": "5c22f845618f657dc88f5ab21bca12e73ff61d1fcbd597c1a1bf3cb5b10af245",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "hbs-data-storytelling-triad"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc10192876",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc10192876.md",
+    "sha256": "1f5fc34015acd27d53f3959727eb13ce00cb7570acf51c095cab1cc08c1d3e36",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "contradiction-verbal-redundancy-boundary"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "redundancy-text-compensates-narration"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc12775221",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc12775221.md",
+    "sha256": "8309cbda6d671b22abc2e5961a4bef7f46c14cb4d4c2d7c5c4d0a32aed280d7c",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-l2-cognitive-overload"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "relevant-images-boost-av-recall"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc5132380",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc5132380.md",
+    "sha256": "ec81c4760dd9adf4a7996e99cf43dbb29eea1c8f7f1e3bd74018fcac0642f475",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "conversational-style-engagement"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "ctml-signaling-and-segmenting"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-extraneous-seductive-details"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "matching-modality-to-content"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "video-three-element-framework"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 5
+  },
+  {
+    "id": "pmc-ncbi-nlm-nih-gov-articles-pmc9539664",
+    "path": "sources/pmc-ncbi-nlm-nih-gov-articles-pmc9539664.md",
+    "sha256": "d243eeef3871537d50faa92074f9c8410f7a01470dab6ea78f4247f3d3d6ca73",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "animation-advantage-procedural-knowledge"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "contradiction-static-vs-animation"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "shotstack-io-learn-video-sizes-aspect-ratios-by-platform",
+    "path": "sources/shotstack-io-learn-video-sizes-aspect-ratios-by-platform.md",
+    "sha256": "52eb012cf299fb9a61b0203dad47071ea8d49af11cbb2d57836eff4f62b468a7",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "dual-ratio-render-specs"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "vertical-916-safe-zone-meta"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "support-google-com-google-ads-answer-14783551",
+    "path": "sources/support-google-com-google-ads-answer-14783551.md",
+    "sha256": "eb06bb8116f2afb589ebb7f654b6c1156212aa6bd4102019da73e451f7dc7f90",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "google-abcd-audio-text-no-competition"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "google-abcd-tight-framing-no-clutter"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "wistia-com-blog-optimal-video-length",
+    "path": "sources/wistia-com-blog-optimal-video-length.md",
+    "sha256": "3232f04650528fc127e176c724f9906e3493bd217a0372e8fcb9c4e0b6bf59c4",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wistia-under-minute-engagement"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "wistia-com-blog-understanding-audience-retention",
+    "path": "sources/wistia-com-blog-understanding-audience-retention.md",
+    "sha256": "b8a81c51b09065e2bd8d0b8e6bed6af68f3ca30d90577ecff8b67114e0f03746",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "wistia-long-video-nose-loss"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "wistia-nose-drop-benchmark"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 2
+  },
+  {
+    "id": "www-koji-so-edu-docs-video-length-engagement-guo-kim-rubin",
+    "path": "sources/www-koji-so-edu-docs-video-length-engagement-guo-kim-rubin.md",
+    "sha256": "d4aed2498cd1d5c360115ddada8e89a489375495a8272294270835cc6951a8c2",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "contradiction-six-minute-rule-limit"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "guo-informal-talkinghead-and-drawing"
+      },
+      {
+        "link_type": "supported-by",
+        "source_id": "guo-six-minute-engagement-benchmark"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 3
+  },
+  {
+    "id": "www-nngroup-com-articles-video-image-details",
+    "path": "sources/www-nngroup-com-articles-video-image-details.md",
+    "sha256": "e6582113ba92abf1124c7a2f0ca8cebe46aa070301c13c8432f9f8eefe1854d9",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "failure-small-video-details-distract"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-nngroup-com-articles-visual-hierarchy-ux-definition",
+    "path": "sources/www-nngroup-com-articles-visual-hierarchy-ux-definition.md",
+    "sha256": "e6c25747949d73c77ba7bbc168924b6b90426dac75ac031c652380c725bb82eb",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "nng-max-three-contrast-levels"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "www-vidyard-com-business-video-benchmarks",
+    "path": "sources/www-vidyard-com-business-video-benchmarks.md",
+    "sha256": "592a54c26339541c089c4f80c7a9c82b9d5acc56f8d69bae3485df0bda7f1119",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "source",
+    "superseded_by": null,
+    "domain": null,
+    "trust_tier": null,
+    "when": null,
+    "description": null,
+    "status": "experimental",
+    "links_out": [],
+    "links_in": [
+      {
+        "link_type": "supported-by",
+        "source_id": "vidyard-bifurcated-length-trend"
+      }
+    ],
+    "source_count": 1,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "style-archetypes-comparison",
+    "path": "style-archetypes-comparison.md",
+    "sha256": "92a9cb42fcf67cb1d82cf26349b7ab3b0c8cef71ddc24d51619c12f5b840bcce",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "comparison",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "Khi c\u00e2n nh\u1eafc gi\u1eefa \u0111\u1ed3 h\u1ecda/animation vs ng\u01b0\u1eddi n\u00f3i th\u1eadt, h\u00ecnh t\u0129nh vs chuy\u1ec3n \u0111\u1ed9ng, v\u00e0 chi ph\u00ed s\u1ea3n xu\u1ea5t theo n\u0103ng l\u1ef1c solo hay team."
+    ],
+    "description": "\u0110\u1ed1i chi\u1ebfu b\u1eb1ng ch\u1ee9ng th\u1ef1c nghi\u1ec7m v\u00e0 m\u00e2u thu\u1eabn nghi\u00ean c\u1ee9u gi\u1eefa Minimalist Illustration, Diagram/Whiteboard, Motion-Doc, Talking-Head v\u00e0 Studio Character Animation.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "contradiction-static-vs-animation"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "animation-advantage-procedural-knowledge"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "animation-retention-gain-claim"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "contradiction-animation-vs-talkinghead"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "guo-informal-talkinghead-and-drawing"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "talkinghead-trust-vs-animation-maintainability"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "failure-small-video-details-distract"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-doc-mixed-media"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      },
+      {
+        "link_type": "about",
+        "target_id": "hybrid-character-animation"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "compares",
+        "target_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "dual-ratio-render-specs"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "depends-on",
+        "source_id": "video-style-selection-framework"
+      }
+    ],
+    "source_count": 5,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  },
+  {
+    "id": "video-style-selection-framework",
+    "path": "video-style-selection-framework.md",
+    "sha256": "44b3cf2063743c2a002c4320e2eb46b643f0ca3a891f75d9f5016245f9f2ec4a",
+    "ontology_sha256": "488d35f256e095860dac8ea372fccce15243e201bd1c40f30beffa3e04694052",
+    "object_type": "decision-record",
+    "superseded_by": null,
+    "domain": "business-video-style",
+    "trust_tier": "draft",
+    "when": [
+      "Tr\u01b0\u1edbc khi s\u1ea3n xu\u1ea5t h\u00e0ng lo\u1ea1t series video ph\u00e2n t\u00edch t\u1ea1i sao c\u00e1c doanh nghi\u1ec7p th\u00e0nh c\u00f4ng."
+    ],
+    "description": "Quy\u1ebft \u0111\u1ecbnh ki\u1ebfn tr\u00fac ch\u1ecdn style t\u1ed1i \u01b0u theo 4 tr\u1ee5c: \u0111\u1ed9 tr\u1eebu t\u01b0\u1ee3ng c\u1ee7a c\u01a1 ch\u1ebf kinh doanh, kh\u1ea3 n\u0103ng re-flow 9:16\u219416:9 c\u00f9ng n\u1ed9i dung, m\u1ee5c ti\u00eau tin c\u1eady/t\u00f2 m\u00f2 v\u00e0 ngu\u1ed3n l\u1ef1c s\u1ea3n xu\u1ea5t.",
+    "status": "experimental",
+    "links_out": [
+      {
+        "link_type": "cites",
+        "target_id": "matching-modality-to-content"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "animation-advantage-procedural-knowledge"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "talkinghead-trust-vs-animation-maintainability"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "dual-ratio-render-specs"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "google-abcd-tight-framing-no-clutter"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "video-three-element-framework"
+      },
+      {
+        "link_type": "cites",
+        "target_id": "hbs-data-storytelling-triad"
+      },
+      {
+        "link_type": "about",
+        "target_id": "minimalist-single-illustration"
+      },
+      {
+        "link_type": "about",
+        "target_id": "diagram-whiteboard-data"
+      },
+      {
+        "link_type": "about",
+        "target_id": "motion-doc-mixed-media"
+      },
+      {
+        "link_type": "about",
+        "target_id": "talking-head-broll"
+      },
+      {
+        "link_type": "about",
+        "target_id": "hybrid-character-animation"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "cognitive-multimedia-learning-principles"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "cross-ratio-retention-and-packaging"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "business-storytelling-narrative-arcs"
+      },
+      {
+        "link_type": "depends-on",
+        "target_id": "style-archetypes-comparison"
+      }
+    ],
+    "links_in": [
+      {
+        "link_type": "depends-on",
+        "source_id": "channel-style-selection-matrix"
+      }
+    ],
+    "source_count": 6,
+    "evidence_age_days": 0,
+    "links_in_count": 1
+  }
+]

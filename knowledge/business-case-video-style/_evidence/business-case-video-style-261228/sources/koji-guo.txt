@@ -1,0 +1,133 @@
+Source-URL: https://www.koji.so/edu/docs/video-length-engagement-guo-kim-rubin-six-minute-rule-course-evaluation
+Fetched: 2026-12-28T09:07:34+00:00
+
+New
+Koji now works inside Claude, ChatGPT, Cursor & Notion with our MCP serverNow in Claude, ChatGPT, Cursor & more with our MCP server
+Blog
+Docs
+Request a pilotSee the demo
+Request a pilotMenu
+Close
+BlogDocs
+Request a pilotSee the demo
+Back to docs
+best-practices10 min read
+Video length and engagement: what Guo, Kim and Rubin (2014) found and what it does not show
+The six-minute rule comes from 6.9 million edX video sessions. What the study found, what it measured, and how to evaluate course videos with students.
+Koji Education Team
+Product
+The short answer: In 6.9 million video sessions on edX, Guo, Kim and Rubin (2014) found that shorter videos held students' attention far better than long ones, with engagement topping out at around six minutes whatever the video's length. Informal talking-head videos and hand-drawn tablet explanations were more engaging than polished recorded lectures. But the study measured watching, not learning, and later work warns against treating "six minutes" as a rule. Programme teams evaluating online teaching should ask students about the videos as well as count views.
+Recorded video is now a standard part of university teaching: lecture capture, flipped-classroom preparation, short explainers for blended and online modules. When a programme reviews an online or blended course, the videos are often the largest piece of teaching material, and also the hardest to evaluate. Student evaluation forms rarely ask about them in any detail, and the analytics most platforms provide stop at views and minutes watched.
+The most cited study on what makes educational video engaging is a 2014 conference paper by Philip Guo, Juho Kim and Rob Rubin. Its "six-minute" finding has travelled far beyond the paper into institutional guidelines and staff training. This article sets out what the study actually did and found, what other researchers have added, and how to evaluate course videos without overreading the evidence.
+What the research says
+The anchor study: Guo, Kim and Rubin (2014)
+Philip J. Guo, Juho Kim and Rob Rubin presented "How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos" at the first ACM Conference on Learning at Scale (L@S 2014, pages 41 to 50). The paper was peer-reviewed for the conference.
+Data. The authors analysed 6.9 million video watching sessions across four courses on the edX platform, which summaries describe as covering 862 videos and almost 128,000 students, from courses offered in autumn 2012. They described it as the largest study of video engagement to date.
+How engagement was measured. Engagement had two measures: how long students watched each video, and whether they attempted the assessment problems that followed it. The authors combined this log data with interviews with six edX video production staff.
+Main findings. The paper summarises seven findings in a table. Those confirmed in the abstract and in the authors' own summaries are these:
+Shorter videos are much more engaging. Engagement time rose with video length only up to a point. The authors' edX summary puts it plainly: students watched most of the way through videos of six minutes or less, and the average engagement time of any video topped out at about six minutes, regardless of its length.
+Informal talking-head videos are more engaging. Videos in which the instructor speaks to camera in an informal setting held attention better.
+Khan-style tablet drawings are more engaging. Videos in which the instructor draws and writes by hand on a tablet while explaining engaged students more.
+Polished classroom lectures do not translate well. High-quality pre-recorded classroom lectures did not make for engaging online videos.
+Lecture and tutorial videos are watched differently. Students engaged differently with videos that introduce concepts and with step-by-step tutorials, which matters for how each type should be designed.
+Recommendations. The authors' central advice to course teams was to invest heavily in pre-production lesson planning, so that material is segmented into chunks shorter than six minutes.
+Brame (2016): from engagement to learning
+Cynthia J. Brame's essay "Effective Educational Videos: Principles and Guidelines for Maximizing Student Learning from Video Content" (CBE—Life Sciences Education, 2016, volume 15, issue 4, article es6) puts Guo and colleagues' findings in a wider frame. Brame argues that video works best when instructors manage cognitive load, maximise engagement and promote active learning, and notes that students often skip large parts of educational videos, so the medium does not work on its own. For cognitive load she draws on established multimedia principles: signalling key points with on-screen cues, segmenting content into short pieces, cutting extraneous material such as background music and busy visuals, and matching words and images to the right channel. For active learning, she recommends pairing videos with guiding questions or embedding them in homework so that watching becomes something students do, not just something they sit through.
+Lagerstrom, Johanes and Ponsukcharoen (2015): the myth of the six-minute rule
+Larry Lagerstrom, Petr Johanes and Umnouy Ponsukcharoen of Stanford University tested the six-minute claim in "The Myth of the Six-Minute Rule: Student Engagement with Online Videos" (ASEE Annual Conference and Exposition, 2015). Analysing video-watching logs from a professional development centre, they concluded that the rule is useful as a reminder to think about how students will engage with online video, but does not capture the full truth of how students interact with it. They also point out that the original edX study did not examine the effect of videos on learning.
+Why it matters in practice
+Watching is not learning. The most important thing about Guo and colleagues' study for quality teams is what it did not measure. Watch time and problem attempts are reasonable signs of attention. They are not measures of what students understood or remembered. A short video can hold attention and teach little; a longer one can lose some viewers and still be the best explanation of a hard idea. Treat the six-minute figure as a design heuristic, not a standard to audit against.
+MOOC learners are not your students. The edX learners in 2012 were mostly volunteers studying free courses alongside other commitments. Students on a credit-bearing module, with an exam ahead, may watch differently. For flipped classes, where a video is preparation for a session, students may watch with more purpose than a MOOC learner browsing a course.
+Ask students about the videos. Platform analytics can tell you where students stop watching. They cannot tell you why. A student who stops at minute four may have understood already, been confused, or been interrupted. Course evaluations are the obvious place to ask, and most ask nothing specific about video. Questions such as "Which video helped you most, and why?" or "Was there a point in a video where you stopped following?" give programme teams evidence the logs cannot.
+Evaluate design choices, not only length. The study's findings on talking heads, tablet drawing and recorded lectures are about production style. When a programme invests in re-recording a module, the evaluation should ask whether the new format helped students understand, not only whether they watched more of it. Our article on the instructor's face in video lectures reviews the evidence on one of these choices.
+Combine logs with student voice. The strongest evaluation of a video-heavy course uses both: watch data to spot where attention drops, and student feedback to explain it. Our article on learning analytics and course evaluation covers how to combine the two.
+Limitations and honest caveats
+One platform, four courses, one term. The data came from four edX courses in 2012. Video habits, devices and platforms have changed a great deal since then, and four courses cannot represent the range of subjects and teaching styles in a university.
+Correlation, not experiment. The authors compared videos that already existed. Short videos may differ from long ones in other ways, such as topic or production effort, that also affect engagement. The study shows associations between production features and watching, not that changing a feature would cause the same change.
+Engagement measures are proxies. The authors themselves note the difficulty of measuring true engagement without observing students directly. A video left playing in a background tab counts as watched.
+The six-minute figure has been overstated. The headline number is often repeated as a maximum length for any educational video. The paper's own claim is about where engagement levelled off in its data, and Lagerstrom and colleagues found the picture more varied in their setting.
+Some details come from summaries. We could not read the full text of every paper; parts of the description here rely on published abstracts and on the authors' and others' summaries. Readers setting a video policy should check the originals.
+How Koji incorporates this
+Koji runs course evaluations as short AI-moderated interviews, by text or voice. It does not track video watching or replace your platform's analytics. It is designed to collect the part of the evidence logs cannot give: students' own account of which videos helped, where they lost the thread and why.
+Questions about specific videos. You can attach an image to any interview question, such as a still from a course video or a screenshot of the video list, so students know exactly which one you are asking about. The interviewer knows what the image shows, so its follow-up questions are about that video.
+Follow-ups on the reason. Each open question can carry up to three follow-up probes. When a student says "the long lecture recordings were hard to get through", the interviewer can ask which ones and what would have helped, which is the information you need before re-recording.
+Ratings with reasons. A scale question such as "How useful were the weekly videos for preparing for the seminar?" can be followed by a probe that refers to the student's own rating, so a low score comes with an explanation.
+Themes tied to quotes. The report groups open answers into themes, each with the verbatim quotes and the number of students behind it, so a claim such as "students found the tablet-drawn explanations clearest" can be checked against what they said.
+Use your platform's watch data to see where attention drops, and use the interviews to find out why. The same interview engine is used for product and customer research on koji.so.
+Practical steps for programme teams
+Treat six minutes as a planning heuristic, not an audit standard.
+Plan video content in short segments before recording.
+Ask students which videos helped and where they stopped following.
+Pair videos with questions or tasks, as Brame recommends.
+Combine watch data with student feedback when reviewing a module.
+Evaluate re-recorded material on understanding, not views.
+Related Resources
+The instructor's face in video lectures
+The 10-minute attention span myth
+Cognitive load theory: what course evaluations should measure
+Seductive details and interesting lectures
+Learning analytics and course evaluation
+Flipped classrooms: satisfaction versus learning
+References
+Brame, C. J. (2016). Effective educational videos: Principles and guidelines for maximizing student learning from video content. CBE—Life Sciences Education, 15(4), es6. https://doi.org/10.1187/cbe.16-03-0125
+Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. In Proceedings of the First ACM Conference on Learning @ Scale (pp. 41–50). https://doi.org/10.1145/2556325.2566239
+Lagerstrom, L., Johanes, P., & Ponsukcharoen, U. (2015). The myth of the six-minute rule: Student engagement with online videos. Proceedings of the 2015 ASEE Annual Conference and Exposition, Seattle, WA. https://doi.org/10.18260/p.24895
+Related articles
+research-methods
+What Cognitive Load Theory Says Your Course Evaluation Should — and Shouldn't — Ask
+Cognitive load theory (Sweller, van Merriënboer & Paas, 2019) distinguishes the unavoidable difficulty of content from difficulty caused by poor design. That distinction changes what a course evaluation should measure: not overall 'difficulty', but the design choices that impose or remove extraneous load.
+research-methods
+Do the Clicks Confirm the Comments? Triangulating Course Evaluations with LMS Learning-Analytics Data
+Learning-analytics trace data from your VLE looks like an objective check on what students say in course evaluations. The research says it is a weaker and more course-specific signal than most institutions assume — here is how to triangulate it honestly.
+research-methods
+Flipped Classrooms: Learning Gains Without Satisfaction Gains
+Meta-analyses show flipped classrooms raise learning modestly but barely move student satisfaction. What that means for evaluating a flipped module.
+research-methods
+The seductive details effect: when interesting lectures teach less
+What Rey (2012) and later studies found about interesting but irrelevant material in teaching, and what it means for course evaluation items about engaging lectures.
+AVG / GDPR
+EU data residency
+EU AI Act aligned
+No AI training on student data
+DPIA-ready
+WCAG 2.1 AA
+KOJI FOR EDUCATION
+The system of record for course quality. Built compliance-first for higher education. EU data residency. AVG/GDPR by design.
+Compliance & Trust
+Trust centre
+GDPR / AVG
+Data Processing Agreement
+AI governance
+Security
+Accessibility
+Sub-processors
+Product
+Why Koji
+Use cases
+Compare
+Interactive demo
+FAQ
+Get started
+Request a pilot
+Contact us
+koji.so
+Compliance & Trust
+Trust centre
+GDPR / AVG
+Data Processing Agreement
+AI governance
+Security
+Accessibility
+Sub-processors
+Product
+Why Koji
+Use cases
+Compare
+Interactive demo
+FAQ
+Get started
+Request a pilot
+Contact us
+koji.so
+Privacy PolicyTerms of ServiceSecurityCookie preferences
+2026 Koji

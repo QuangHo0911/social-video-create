@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "contractName": "static-storyboard-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio-act1-16x9",
+    "width": 1920,
+    "height": 1080,
+    "productDesignerActivated": true,
+    "brandOverrideMode": "every-half-brand-dna"
+  },
+  "acts": [
+    {
+      "actId": "act1",
+      "htmlPath": "../renders/act1-video.html",
+      "boardPngPath": "act1-16x9-board.png",
+      "reviewMdPath": "act1-review.md"
+    }
+  ],
+  "shots": [
+    { "shotId": "s11", "actId": "act1", "pngPath": "act1-16x9-shot-s11.png" },
+    { "shotId": "s12", "actId": "act1", "pngPath": "act1-16x9-shot-s12.png" },
+    { "shotId": "s13", "actId": "act1", "pngPath": "act1-16x9-shot-s13.png" }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "contractName": "visual-assets-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio",
+    "scope": "act1",
+    "scriptManifestPath": "docs/story-script.json"
+  },
+  "designTokens": {
+    "themeMode": "light",
+    "brandOverrideMode": "respect_live_ref",
+    "paletteHex": [
+      "#F6F6F3",
+      "#FFFFFF",
+      "#111111",
+      "#5C574F",
+      "#6E58A0",
+      "#F37043",
+      "#4A6FA5",
+      "#D9A441",
+      "#7B9F65"
+    ],
+    "fontSans": "Be Vietnam Pro",
+    "fontMono": "JetBrains Mono",
+    "sourceRef": "/Users/apple/fnb-business-analyze/case-study/every-half/brand-visual-dna.md"
+  },
+  "motionGrammar": {
+    "visualSystem": "Vector-First Dual-Ratio Core (diagram-whiteboard-data + minimalist-single-illustration)",
+    "easingEnter": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "easingExit": "cubic-bezier(0.55, 0, 1, 0.45)",
+    "microDurationMs": 320,
+    "dualAspectTargets": ["9:16", "16:9"],
+    "safeZone916": {
+      "topPx": 269,
+      "bottomPx": 672,
+      "leftPx": 72,
+      "rightPx": 140
+    }
+  },
+  "assets": [
+    {
+      "assetId": "brand_mark_purple",
+      "type": "cutout_png",
+      "path": "cutouts/everyhalf_mark_purple.png",
+      "usedInShots": ["s11", "s12", "s13"],
+      "notes": "Authentic EV/HA plum brand mark (RGBA transparent), rendered at 44-68px for crisp edges."
+    },
+    {
+      "assetId": "brand_mark_white",
+      "type": "cutout_png",
+      "path": "cutouts/everyhalf_mark_white.png",
+      "usedInShots": ["s11"],
+      "notes": "Authentic EV/HA white brand mark reserved for plum accents/endcards."
+    },
+    {
+      "assetId": "hero_watercolor_ref",
+      "type": "photo",
+      "path": "photos/hero-every-half.jpg",
+      "usedInShots": ["s11"],
+      "notes": "Reference watercolor from case-study/every-half/assets/ confirming cup sticker, warm stone background, and Modbar aesthetic."
+    }
+  ],
+  "uiLandmarks": [
+    {
+      "id": "safe_core_9x16",
+      "ratio": "9:16",
+      "xPct": 6.7,
+      "yPct": 14.0,
+      "wPct": 80.3,
+      "hPct": 51.0,
+      "notes": "1080x1920 safe core: x=72..940, y=269..1248, clear of Meta/TikTok/Shorts overlays."
+    },
+    {
+      "id": "split_layout_16x9",
+      "ratio": "16:9",
+      "xPct": 5.7,
+      "yPct": 8.1,
+      "wPct": 88.6,
+      "hPct": 83.8,
+      "notes": "1920x1080 split: left editorial copy (44%), right central SVG illustration stage (52%)."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "contractName": "motion-render-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-dual-ratio-act1-16x9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "productDesignerActivated": true
+  },
+  "sources": {
+    "htmlPath": "act1-video.html",
+    "audioWavPath": "../audio/full-audio.wav",
+    "timingJsonPath": "../audio/full_timing.json"
+  },
+  "outputs": [
+    {
+      "variantId": "act1-16x9-x1.2",
+      "speed": 1.2,
+      "mp4Path": "every-half-act1-16x9-x1.2.mp4",
+      "contactSheetPath": "every-half-act1-16x9-x1.2-contact-sheet.png",
+      "durationSec": 41.348,
+      "sizeMB": 2.87,
+      "integratedLufs": -16.3,
+      "ffmpegDecodeErrors": 0
+    }
+  ],
+  "qaEvidence": {
+    "spotCheckPaths": [
+      "spotchecks/every-half-act1-16x9-x1.2-spot1.png",
+      "spotchecks/every-half-act1-16x9-x1.2-spot2.png",
+      "spotchecks/every-half-act1-16x9-x1.2-spot3.png"
+    ],
+    "pixelQaPassed": true,
+    "notes": "Editorial 2-column layout; pnl-row gap widened and s13 footnote shortened to 1 line; zero overlap or clipping across all 16 contact-sheet frames and 3 spot-checks."
+  }
+}

@@ -1,0 +1,241 @@
+Source-URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9539664/
+Fetched: 2026-12-28T09:06:53+00:00
+
+Skip to main content
+An official website of the United States government
+Here's how you know
+Here's how you know
+Official websites use .gov
+A
+.gov website belongs to an official
+government organization in the United States.
+Secure .gov websites use HTTPS
+A lock (
+) or https:// means you've safely
+connected to the .gov website. Share sensitive
+information only on official, secure websites.
+Search
+Log in
+Dashboard
+Publications
+Account settings
+Log out
+Search…
+Search NCBI
+Primary site navigation
+Search
+Logged in as:
+Dashboard
+Publications
+Account settings
+Log in
+Search PMC Full-Text Archive
+Search in PMC
+Journal List
+User Guide
+PERMALINK
+Copy
+As a library, NLM provides access to scientific literature. Inclusion in an NLM database does not imply endorsement of, or agreement with,
+the contents by NLM or the National Institutes of Health.
+Learn more:
+PMC Disclaimer
+|
+PMC Copyright Notice
+Front Psychol
+. 2022 Sep 23;13:810557. doi: 10.3389/fpsyg.2022.810557
+Search in PMC
+Search in PubMed
+View in NLM Catalog
+Add to search
+Comparison of graph and animation: An unbalanced battle over two decades
+Qianhong Zhuang
+Qianhong Zhuang
+1School of Foreign Studies, South China Normal University, Guangzhou, Guangdong, China
+Find articles by Qianhong Zhuang
+1, Xiaobin Liu
+Xiaobin Liu
+1School of Foreign Studies, South China Normal University, Guangzhou, Guangdong, China
+Find articles by Xiaobin Liu
+1,*
+Author information
+Article notes
+Copyright and License information
+1School of Foreign Studies, South China Normal University, Guangzhou, Guangdong, China
+Edited by: Barry Robert Pittendrigh, Purdue University, United States
+Reviewed by: Julia Bello-Bravo, State of Michigan, United States
+✉
+*Correspondence: Xiaobin Liu, liuxiaobin@m.scnu.edu.cn
+This article was submitted to Educational Psychology, a section of the journal Frontiers in Psychology
+Received 2021 Nov 7; Accepted 2022 Aug 30; Collection date 2022.
+Copyright © 2022 Zhuang and Liu.
+This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.
+PMC Copyright notice
+PMCID: PMC9539664 PMID: 36211884
+Abstract
+Numerous studies have produced contradictory findings about whether static or animated format is the better instructional tool. With a comparison between graphs and animations that has a genuine impact on learning and teaching, this review provides a comprehensive examination of (a) the theoretical foundations of visualized learning, (b) influencing factors, and (c) prospective future studies.
+Keywords: animation, picture, visualization, instructional, factor, cognitive
+Introduction
+Scholars and practitioners alike frequently use the term “picture,” sometimes known as “graph,” “image,” and “diagram.” Animation is “an application that generates a series of frames so that each frame appears as an alteration of the previous one, and where the sequence of frames is determined, either by the designer or the user” (Bétrancourt and Tversky, 2000). A graph is occasionally referred to as a static graph, and an animation as a dynamic system when contrasting the two types.
+The attempt to include graphs or animations into learning and teaching has been the subject of a protracted dispute. Previous investigations (such as Koroghlanian and Klein, 2004; Castro-Alonso et al., 2014; Ganier and de Vries, 2016; Andrä et al., 2020) came to conflicting conclusions. A few systematic reviews of these studies have been conducted, despite the fact that there are many studies that address various elements of their efficacy (see the review by Tversky et al., 2002, and the meta-analysis by Höffler and Leutner, 2007). Researchers have recently focused on identifying the mechanism underlying the disparate learning outcomes of these two visualization forms. The current mini-review aims to complement the previous studies and provide an in-depth analysis of (a) the theoretical underpinnings of visualized learning, (b) influencing factors, and (c) potential future directions.
+Cognitive theory of multimedia learning
+The Cognitive Theory of Multimedia Learning is the fundamental theory that underpins visualized learning. Within the framework, Dual-channel Principle (Paivio, 1986) has stated that the human learning system separates auditory and visual input into distinct channels. Working memory’s processing and storage constraints have long been known to prevent it from handling numerous new elements at once or for a considerable amount of time (e.g., Miller, 1956; Peterson and Peterson, 1959; Cowan, 2001). Distributing the processing load to dual sensory channels will boost working memory capacity in comparison to just visual processing (Paivio, 1986; Moreno and Mayer, 1999). Therefore, it is very likely that using audio to explain graphics will result in greater transfer learning.
+To address a rookie learner’s lack of knowledge in a particular subject where learners can digest information through dual channels, a graph or animation is frequently equipped with spoken expression or textual narration in practical teaching and learning. People learn more effectively from words and visuals than from just words, for instance. Contrary to reconstructing the complete process from a collection of still photos, one would think that animation helps conceptualize the process and so minimizes cognitive demands.
+However, practitioners should be aware of two rules when employing animation in addition to text or voice.
+First, it is conceivable that it is important to consider whether the visualization represents the material to be taught, that is, whether it serves as a presentation tool or is purely ornamental. The cognitive load theory states that learning through animations can lessen cognitive demands because the entire process is immediately perceptible. However, decorative visualization that offers extra information unrelated to learning objectives will put learners under needless cognitive load and strain their working memory (Kalyuga and Sweller, 2014) and this effect varies based on the students’ aptitude or prior knowledge. For example, the animation of “turning two commas into two handles and removing the non-restrictive attributive clause between the two commas” can, for instance, help students better understand the role of the non-restrictive attributive clause as supplementary explanation when teaching “non-restrictive relative clause.” On the other hand, some ornamental animations, like a moving flower on the instructor’s slides, will add extra cognitive stress. As a result, the audio content should be carefully picked to closely match any modifications or visual components (Moreno and Mayer, 2000). Otherwise, the visual and aural components overload the working memory.
+Secondly, having animation requires a higher level of working memory due to the ephemeral nature of animation. Prior to further processing, the rich and fleeting information taken from the animation must be digested and kept by the working memory, or there is a risk of missing crucial information and task failure (Ainsworth and VanLabeke, 2004). For instance, newcomers to the field may find it challenging to comprehend the animation’s quick changes (Kalyuga et al., 2003). Some instructors will play films or animations during the warm-up period of a brand-new class. It is difficult without prior knowledge if students want to learn something through animation. Thus, if the educator’s goal is to let the learner pay attention to the details in the animation, it’s suggested that play the animation several times or slow down the animation speed, let students pay attention to certain issues intentionally before watching animation, use prominent colors or arrows in the animation to emphasize key points, and use pictures together to give students time to observe and think carefully.
+Embodied cognition theory
+Embodied Cognition Hypothesis is a different theory that has a strong connection to visual learning. The core tenet of embodied cognition is that we perceive things in the environment not as abstract symbols but rather as physical realities (Barsalou, 1999). The creation of a kinematic analogue mental model is a result of cognitive operations that make use of sensorimotor resources (Wilson, 2002; Borghi and Pecher, 2011; Johnson-Glenberg et al., 2016). For instance, because evolution has enabled modern humans to master these essential movements, they are adept at learning high embodiment tasks, particularly those involving body and hand movements (Castro-Alonso et al., 2016). Notably, the purpose of the visual presentation is to act as a stimulus and aid in creating an internal representation of the external environment that the students are mentally emulating.
+In this sense, domain or topic can affect visualized learning outcomes. Physics (H’mida et al., 2020) and biology (Koć-Januchta et al., 2020) are domains that researchers have discussed the most widely by attaching importance to the animation advantage in understanding complex systems. Since it displays changes over time, the animation is assumed to be conducive to understanding and remembering dynamic systems (e.g., STEM), such as biological processes, natural phenomena, or mechanical equipment (Berney and Bétrancourt, 2016). In line with this, it should come as no surprise that spatial visualization skills—the capacity of students to picture modifications in an object’s structure as it rotates in two or three dimensions—affect each student’s learning outcomes. Depending on students’ spatial abilities, employing animation has different advantages (Yang et al., 2003). Less talented pupils frequently struggle to comprehend how visual–spatial representations work (Hegarty, 2014). Compared with mathematics, physics, and mechanics, the beneficial effects of animation are not found systematically in meteorology, biology, and history (Schneider, 2007).
+Additionally, animations are recommended since they are more efficient than photos when it comes to executing manual tasks and teaching and acquiring procedural knowledge (Höffler and Leutner, 2007; Ayres et al., 2009). Similar to this, it was demonstrated that animations have a greater influence on procedural knowledge than conceptual or declarative knowledge (Höffler and Leutner, 2007).
+It is strongly advised that learners mimic the movements while watching the animation when teaching a procedural concept that they can replicate. Due to the activation of specialized visual and motor areas, Mayer (2005)‘s neuroimaging findings showed that learning is more effective when gestures are made. Similarly, Demir-Lira et al. (2020) discovered that hand gestures used in conjunction with speech outperformed visual cues displayed on a screen.
+It makes the case that metacognitive and emotional elements may combine to have an impact when imparting non-procedural knowledge. While emotional elements mediate learning by boosting the learner’s cognitive engagement, which results in gains, metacognitive factors mediate learning through controlling cognitive and affective processes (McGuinness, 1990; Morris, 1990; Moreno et al., 2001; Park et al., 2011; Kim et al., 2020). It is advised to involve learners’ emotion and cognition when using images to communicate non-procedural knowledge. Instead of utilizing animations and images to depict the “shy look,” as an example, when learning the word “shy,” we advise using them to demonstrate the process of “the little girl is very shy when she sees her mother’s colleague on the road and wants to say hello.”
+What’s more, practitioners are encouraged to incorporate visually appealing elements like colors, shapes, texture, shades, lights and other visual characteristics to pique learners’ interest and motivation (e.g., Sanchez and Wiley, 2006; Mayer and Estrella, 2014). However, the Cognitive Theory must guide all endeavors. For less gifted students, seductive elements can occasionally result in cognitive overload (Moreno and Park, 2010; Magner et al., 2013).
+Discussion
+It is important to inform upcoming researchers and practitioners about the existing taxonomy and instances of these confounding variables. Line drawings and video-based animation were contrasted in Christian Andrä et al.’ (2020) study, which produced an imbalanced level of realism. The study by Akinlofa et al. (2014) was biased in favor of animation because only animation offers buttons to adjust pace. Only the animated version of the photo-realistic words was used in Luzón and Letón (2015). Hand-drawn items were visible in the whiteboard animation, but the hands were absent from the still image (Türkay, 2016).
+Dynamic enrichment presents information that is not available in the static versions, which is the current and serious issue in the field. Some conclusions become doubtful due to the lack of comparability. Over the past 20 years, those conclusions have misidentified the static or animated format as the more advised instructional method in this subject. In conclusion, animation did not significantly outperform static graphs when some moderators were in place. Avoid contrasting apples and oranges; retain the information balance that the two visualization formats give, according to Castro-Alonso et al. (2016). Previous studies’ inconsistent findings warrant more meticulously planned research that takes into account all the moderating variables at play.
+The main distinction between an animation and an image is whether or not they change. Changes in space and time can be plainly conveyed using animation. Animation, according to Ploetzner and Lowe (2012), should be composed of modelled entities and should visualize changes over time. However, for a very long time, the idea was confusedly applied with slide shows, films, and simulations with graph interfaces. In this situation, it is crucial to reevaluate a clearer definition of animation. We advise separating animation from other dynamic representations by pointing out two characteristics: (a) it exhibits perceptible change; and (b) it uses modelled entities to display information rather than still images or moving pictures.
+Researchers are urged to place a high value on applying this delicate animation theory to teach dynamic processes like learning movements. Implicitly, there is still a ton of research room in the areas of verb learning, evolution, and the creation of animated stories.
+Author contributions
+QZ and XL have approved it for submission to Frontiers in Psychology. All authors contributed to the article and approved the submitted version.
+Conflict of interest
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+Publisher’s note
+All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.
+References
+Ainsworth S., VanLabeke N. (2004). Multiple forms of dynamic representation. Learn. Instr.
+14, 241–255. doi: 10.1016/j.learninstruc.2004.06.002 [DOI] [Google Scholar]
+Akinlofa O. R., Holt P. O. B., Elyan E. (2014). The cognitive benefits of dynamic representations in the acquisition of spatial navigation skills. Comput. Hum. Behav.
+30, 238–248. doi: 10.1016/j.chb.2013.09.009 [DOI] [Google Scholar]
+Andrä C., Mathias B., Schwager A., Macedonia M., von Kriegstein K. (2020). Learning foreign language vocabulary with gestures and pictures enhances vocabulary memory for several months post-learning in eight-year-old school children. Educ. Psychol. Rev.
+32, 815–850. doi: 10.1007/s10648-020-09527-z [DOI] [Google Scholar]
+Ayres P., Marcus N., Chan C., Qian N. (2009). Learning hand manipulative tasks: when instructional animations are superior to equivalent static representations. Comput. Hum. Behav.
+25, 348–353. doi: 10.1016/j.chb.2008.12.013 [DOI] [Google Scholar]
+Barsalou L. W. (1999). Perceptual symbol systems. Behav. Brain Sci.
+22, 577–660. doi: 10.1017/S0140525X99002149 [DOI] [PubMed] [Google Scholar]
+Berney S., Bétrancourt M. (2016). Does animation enhance learning? A meta-analysis. Comput. Educ.
+101, 150–167. doi: 10.1016/j.compedu.2016.06.005 [DOI] [Google Scholar]
+Bétrancourt M., Tversky B. (2000). Effect of computer animation on users' performance: a review. Le Travail Humain: Biling. Multi-Disciplinary J. Hum. Factors
+63, 311–329. [Google Scholar]
+Borghi A. M., Pecher D. (2011). Introduction to the special topic embodied and grounded cognition. Front. Psychol.
+2:187. doi: 10.3389/fpsyg.2011.00187, PMID: [DOI] [PMC free article] [PubMed] [Google Scholar]
+Castro-Alonso J. C., Ayres P., Paas F. (2014). Learning from observing hands in static and animated versions of non-manipulative tasks. Learn. Instr.
+34, 11–21. doi: 10.1016/j.learninstruc.2014.07.005 [DOI] [Google Scholar]
+Castro-Alonso J., Ayres P., Paas F. (2016). Comparing apples and oranges? A critical look at research on learning from statics versus animations. Comput. Educ.
+102, 234–243. doi: 10.1016/j.compedu.2016.09.004 [DOI] [Google Scholar]
+Cowan N. (2001). The magical number 4 in short-term memory: a reconsideration of mental storage capacity. Behav. Brain Sci.
+24, 87–114. doi: 10.1017/S0140525X01003922, PMID: [DOI] [PubMed] [Google Scholar]
+Demir-Lira Ö. E., Junko K., Cansu O., Sümeyye K., Idil F., Tilbe G., et al. (2020). L2 vocabulary teaching by social robots: The role of gestures and on-screen cues as Scaffolds. Front. Educ. 18. doi: 10.3389/feduc.2020.599636, PMID: 33291727 [DOI] [Google Scholar]
+Ganier F., de Vries P. (2016). Are instructions in video format always better than photographs when learning manual techniques? The case of learning how to do sutures. Learn. Instr.
+44, 87–96. doi: 10.1016/j.learninstruc.2016.03.004 [DOI] [Google Scholar]
+H’mida C., Degrenne O., Souissi N., Rekik G., Trabelsi K., Jarraya M., et al. (2020). Learning a motor skill from video and static pictures in physical education students-effects on technical performances, motivation and cognitive load. Int. J. Environ. Res. Public Health. Dec 4
+17:9067. doi: 10.3390/ijerph17239067, PMID: [DOI] [PMC free article] [PubMed] [Google Scholar]
+Hegarty M. (2014). Spatial thinking in undergraduate science education. Spat. Cogn. Comput.
+14, 142–167. doi: 10.1080/13875868.2014.889696 [DOI] [Google Scholar]
+Höffler T. N., Leutner D. (2007). Instructional animation versus static pictures: a meta-analysis. Learn. Instr.
+17, 722–738. doi: 10.1016/j.learninstruc.2007.09.013 [DOI] [Google Scholar]
+Johnson-Glenberg M. C., Megowan-Romanowicz C., Birchfield D. A., Savio-Ramos C. (2016). Effects of embodied learning and digital platform on the retention of physics content: centripetal force. Front. Psychol.
+7:1819. doi: 10.3389/fpsyg.2016.01819, PMID: [DOI] [PMC free article] [PubMed] [Google Scholar]
+Kalyuga S., Ayres P., Chandler P., Sweller J. (2003). The expertise reversal effect. Educ. Psychol.
+38, 23–31. doi: 10.1207/S15326985EP38014 [DOI] [Google Scholar]
+Kalyuga S., Sweller J. (2014). “The redundancy principle in multimedia learning,” in The Cambridge Handbook of Multimedia Learning Cambridge Handbooks in Psychology. ed. Mayer R. (Cambridge: Cambridge University Press; ), 247–262. [Google Scholar]
+Kim Y., Park K., Kim Y., Yang W., Han D., Kim W.-S. (2020). The impact of visual art and high affective arousal on heuristic decision-making in consumers. Front. Psychol.
+11:565829. doi: 10.3389/fpsyg.2020.565829, PMID: [DOI] [PMC free article] [PubMed] [Google Scholar]
+Koć-Januchta M. M., Höffler T. N., Prechtl H., Leutner D. (2020). Is too much help an obstacle? Effects of interactivity and cognitive style on learning with dynamic versus non-dynamic visualizations with narrative explanations. Educ. Tech. Res. Dev.
+68, 2971–2990. doi: 10.1007/s11423-020-09822-0 [DOI] [Google Scholar]
+Koroghlanian C., Klein J. D. (2004). The effect of audio and animation in multimedia instruction. J. Educ. Multimedia Hypermedia
+13, 23–46. [Google Scholar]
+Luzón J. M., Letón E. (2015). Use of animated text to improve the learning of basic mathematics. Comput. Educ.
+88, 119–128. doi: 10.1016/j.compedu.2015.04.016 [DOI] [Google Scholar]
+Magner U. I. E., Schwonke R., Aleven V., Popescu O., Renkl A. (2013). Triggering situational interest by decorative illustrations both fosters and hinders learning in computer-based learning environments. Learn. Instr.
+29, 141–152. doi: 10.1016/j.learninstruc.2012.07.002 [DOI] [Google Scholar]
+Mayer R. E. (2005). “Cognitive theory of multimedia learning,” in The Cambridge Handbook of Multimedia Learning (Cambridge: Cambridge University Press; ), 31–48. [Google Scholar]
+Mayer R. E., Estrella G. (2014). Benefits of emotional design in multimedia instruction. Learn. Instr.
+33, 12–18. doi: 10.1016/j.learninstruc.2014.02.004 [DOI] [Google Scholar]
+McGuinness C. (1990). “Talking about thinking: the role of metacognition in teaching thinking,” in Lines of Thinking. eds. Gilhooly K., Deane M., Erdos G. (San Diego, CA: Academic Press; ), 310–312. [Google Scholar]
+Miller G. A. (1956). The magical number seven, plus or minus two: some limits on our capacity for processing information. Psychol. Rev.
+63, 81–97. doi: 10.1037/h0043158, PMID: [DOI] [PubMed] [Google Scholar]
+Moreno R., Mayer R. E. (1999). Cognitive principles of multimedia learning: the role of modality and contiguity. J. Educ. Psychol.
+91, 358–368. doi: 10.1037/0022-0663.91.2.358 [DOI] [Google Scholar]
+Moreno R., Mayer R. E. (2000). A coherence effect in multimedia learning: the case for minimizing irrelevant sounds in the design of multimedia instructional messages. J. Educ. Psychol.
+92, 117–125. doi: 10.1037/0022-0663.92.1.117 [DOI] [Google Scholar]
+Moreno R., Mayer R. E., Spires H., Lester J. (2001). The case for social agency in computer-based teaching: do students learn more deeply when they interact with animated pedagogical agents?
+Cogn. Instr.
+19, 177–213. doi: 10.1207/S1532690XCI1902_02 [DOI] [Google Scholar]
+Moreno R., Park B. (2010). “Cognitive load theory: historical development and relation to other theories,” in Cognitive Load Theory. eds. Plass J., Moreno R., Brünken R. (New York, NY: Cambridge University Press; ), 9–28. [Google Scholar]
+Morris C. C. (1990). Retrieval processes underlying confidence in comprehension judgments. J. Exp. Psychol. Learn. Mem. Cogn.
+16, 223–232. doi: 10.1037/0278-7393.16.2.223 [DOI] [Google Scholar]
+Paivio A. (1986). Mental Representations: A Dual Coding Approach. Oxford, England: Oxford University Press. [Google Scholar]
+Park B., Moreno R., Seufert T., Brünken R. (2011). Does cognitive load moderate the seductive details effect: a multimedia study. Comput. Hum. Behav.
+27, 5–10. doi: 10.1016/j.chb.2010.05.006 [DOI] [Google Scholar]
+Peterson L. R., Peterson M. J. (1959). Short-term retention of individual verbal items. J. Exp. Psychol.
+58, 193–198. doi: 10.1037/h0049234 [DOI] [PubMed] [Google Scholar]
+Ploetzner R., Lowe R. (2012). A systematic characterization of expository animations. Comput. Hum. Behav.
+28, 781–794. doi: 10.1016/j.chb.2011.12.001 [DOI] [Google Scholar]
+Sanchez C. A., Wiley J. (2006). An examination of the seductive details effect in terms of working memory capacity. Mem. Cogn.
+34, 344–355. doi: 10.3758/bf03193412, PMID: [DOI] [PubMed] [Google Scholar]
+Schneider E. (2007). Ameliorer la Comprehension des Processus Dynamiques avec des Animations Interactives (Doctoral dissertation). Dijon, France: Universitede Bourgogne. [Google Scholar]
+Türkay S. (2016). The effects of whiteboard animations on retention and subjective experiences when learning advanced physics topics. Comput. Educ.
+98, 102–114. doi: 10.1016/j.compedu.2016.03.004 [DOI] [Google Scholar]
+Tversky B., Bauer-Morrison J., Betrancourt M. (2002). Animation: can it facilitate?
+Int J. Hum-Comput. Stud.
+57, 247–262. doi: 10.1006/ijhc.2002.1017 [DOI] [Google Scholar]
+Wilson M. (2002). Six views of embodied cognition. Psychon. Bull. Rev.
+9, 625–636. doi: 10.3758/BF03196322, PMID: [DOI] [PubMed] [Google Scholar]
+Yang E.-M., Andre T., Greenbowe T. J., Tibell L. (2003). Spatial ability and the impact of visualization/animation on learning electrochemistry. Int. J. Sci. Educ.
+25, 329–349. doi: 10.1080/09500690210126784 [DOI] [Google Scholar]
+Articles from Frontiers in Psychology are provided here courtesy of Frontiers Media SA
+ACTIONS
+View on publisher site
+PDF (185.1 KB)
+Cite
+Collections
+Permalink
+PERMALINK
+Copy
+RESOURCES
+Similar articles
+Cited by other articles
+Links to NCBI Databases
+Cite
+Copy
+Download .nbib
+.nbib
+Format:
+AMA
+APA
+MLA
+NLM
+Add to Collections
+Create a new collection
+Add to an existing collection
+Name your collection
+*
+Choose a collection
+Unable to load your collection due to an error
+Please try again
+Add
+Cancel
+Follow NCBI
+NCBI on X (formerly known as Twitter)
+NCBI on Facebook
+NCBI on LinkedIn
+NCBI on GitHub
+NCBI RSS feed
+Connect with NLM
+NLM on X (formerly known as Twitter)
+NLM on Facebook
+NLM on YouTube
+National Library of Medicine
+8600 Rockville Pike
+Bethesda, MD 20894
+Web Policies
+FOIA
+HHS Vulnerability Disclosure
+Help
+Accessibility
+Careers
+NLM
+NIH
+HHS
+USA.gov
+Back to Top
