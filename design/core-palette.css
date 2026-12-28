@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Quang Design System — core-palette.css (v1.2.0)
+   Quang Design System — core-palette.css (v1.3.0)
    Cross-repo shared core tokens ONLY:
    - Canvas: #faf7f2 (warm paper)
    - Primary Accent: #000080 (Navy, AAA 14.98:1 on #faf7f2, 16.01:1 on #ffffff)
@@ -36,16 +36,16 @@
   --header-bg: rgba(250, 247, 242, 0.94);
   --ink-on-accent: #ffffff;
 
-  /* --- Shared Semantic Status Tokens (v1.2.0, WCAG AA/AAA) --- */
+  /* --- Shared Semantic Status Tokens (v1.3.0, Bright Amber & True Red, WCAG AA/AAA) --- */
   --c-status-info: var(--navy-900);       /* #10149f: 11.23:1 AAA on #e8efff, 12.11:1 AAA on #faf7f2 */
   --c-status-info-bg: var(--navy-50);
   --c-status-info-border: var(--navy-200);
-  --c-status-warn: #92400e;               /* 6.37:1 AA on #fef3c7, 6.63:1 AA on #faf7f2 */
-  --c-status-warn-bg: #fef3c7;
-  --c-status-warn-border: #fcd34d;
-  --c-status-danger: #881337;             /* 7.97:1 AAA on #ffe4e6, 8.95:1 AAA on #faf7f2 */
-  --c-status-danger-bg: #ffe4e6;
-  --c-status-danger-border: #fecdd3;
+  --c-status-warn: #a65500;               /* 4.81:1 AA on #fff2cf, 5.01:1 AA on #faf7f2, 5.36:1 AA on #ffffff */
+  --c-status-warn-bg: #fff2cf;
+  --c-status-warn-border: #f5b83d;
+  --c-status-danger: #c81e27;             /* 4.96:1 AA on #ffeaeb, 5.35:1 AA on #faf7f2, 5.72:1 AA on #ffffff */
+  --c-status-danger-bg: #ffeaeb;
+  --c-status-danger-border: #f48f94;
   --c-status-success: #15803d;            /* 4.79:1 AA on #f0fdf4, 4.69:1 AA on #faf7f2 */
   --c-status-success-bg: #f0fdf4;
   --c-status-success-border: #bbf7d0;

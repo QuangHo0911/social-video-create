@@ -5,25 +5,25 @@
       "kind": "set-role",
       "path": "color.c-status-info-border",
       "to": "border",
-      "ts": "2026-12-28T11:59:49.975Z"
+      "ts": "2026-12-28T13:24:07.386Z"
     },
     {
       "by": "ui ds set-role",
       "kind": "set-role",
       "path": "color.c-status-success-border",
       "to": "border",
-      "ts": "2026-12-28T11:59:49.977Z"
+      "ts": "2026-12-28T13:24:07.388Z"
     }
   ],
-  "compiledHash": "sha256-U6PbBXWJlNblmjvZub3sDcGts2dPlRBS5P8iwBoivB4",
-  "createdAt": "2026-12-28T11:59:49.973Z",
+  "compiledHash": "sha256-K8GSX_MqAr6oiOG3raU34_MVto1LaidzLojzyCpruG8",
+  "createdAt": "2026-12-28T13:24:07.381Z",
   "generation": 3,
-  "intent": "imported from /var/folders/42/gjqxgn8956d6b8nrkxx3qbzw0000gn/T/quang-ds-tyddmj1l/ingested/tokens.json",
+  "intent": "imported from /var/folders/42/gjqxgn8956d6b8nrkxx3qbzw0000gn/T/quang-ds-c1odubsx/ingested/tokens.json",
   "name": "quang-design-system",
   "persona": {
     "family": "imported",
     "slug": "imported"
   },
   "registryHash": "sha256-SSt6U5_2txSLRWCLIhVJ2XMsW2WODUBMKGFj44qhvZI",
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

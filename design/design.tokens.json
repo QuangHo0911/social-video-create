@@ -245,7 +245,7 @@
         "design-os.role": "destructive"
       },
       "$type": "color",
-      "$value": "#881337"
+      "$value": "#c81e27"
     },
     "c-status-danger-bg": {
       "$extensions": {
@@ -254,7 +254,7 @@
         "design-os.role-position": "bg"
       },
       "$type": "color",
-      "$value": "#ffe4e6"
+      "$value": "#ffeaeb"
     },
     "c-status-danger-border": {
       "$extensions": {
@@ -262,7 +262,7 @@
         "design-os.role": "border"
       },
       "$type": "color",
-      "$value": "#fecdd3"
+      "$value": "#f48f94"
     },
     "c-status-info": {
       "$extensions": {
@@ -319,14 +319,14 @@
         "design-os.custom-property": "--c-status-warn"
       },
       "$type": "color",
-      "$value": "#92400e"
+      "$value": "#a65500"
     },
     "c-status-warn-bg": {
       "$extensions": {
         "design-os.custom-property": "--c-status-warn-bg"
       },
       "$type": "color",
-      "$value": "#fef3c7"
+      "$value": "#fff2cf"
     },
     "c-status-warn-border": {
       "$extensions": {
@@ -334,7 +334,7 @@
         "design-os.role": "border"
       },
       "$type": "color",
-      "$value": "#fcd34d"
+      "$value": "#f5b83d"
     },
     "card": {
       "$extensions": {

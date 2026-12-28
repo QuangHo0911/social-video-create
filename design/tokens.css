@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Quang Design System — tokens.css (v1.2.0)
+   Quang Design System — tokens.css (v1.3.0)
    Single Source of Truth for web tokens (zero build step).
    Core canvas: #faf7f2 (warm paper) | Primary accent: #000080 (Navy, AAA 14.98:1 on #faf7f2) | Font: Inter (SIL OFL 1.1).
-   Semantic status tokens unified in v1.2.0 (info, warn, danger, success).
+   Semantic status tokens updated in v1.3.0 (Bright Amber & True Red for warn/danger).
    Synced to consumer repos via scripts/sync_to_repo.py.
    ========================================================================== */
 
@@ -68,16 +68,16 @@
   --c-data-pulse: #ec4899;
   --c-data-pulse-pill: #fce7f3;
 
-  /* Semantic Status Aliases (v1.2.0 shared across all repos) */
+  /* Semantic Status Aliases (v1.3.0 shared across all repos — Bright Amber & True Red) */
   --c-status-info: var(--navy-900); /* #10149f: 11.23:1 AAA on #e8efff, 12.11:1 AAA on #faf7f2 */
   --c-status-info-bg: var(--navy-50);
   --c-status-info-border: var(--navy-200);
-  --c-status-warn: #92400e; /* 6.37:1 AA on #fef3c7, 6.63:1 AA on #faf7f2 */
-  --c-status-warn-bg: #fef3c7;
-  --c-status-warn-border: #fcd34d;
-  --c-status-danger: #881337; /* rose-900: 7.97:1 AAA on #ffe4e6, 8.95:1 AAA on #faf7f2, 9.57:1 AAA on #ffffff */
-  --c-status-danger-bg: #ffe4e6;
-  --c-status-danger-border: #fecdd3;
+  --c-status-warn: #a65500; /* 4.81:1 AA on #fff2cf, 5.01:1 AA on #faf7f2, 5.36:1 AA on #ffffff */
+  --c-status-warn-bg: #fff2cf;
+  --c-status-warn-border: #f5b83d;
+  --c-status-danger: #c81e27; /* 4.96:1 AA on #ffeaeb, 5.35:1 AA on #faf7f2, 5.72:1 AA on #ffffff */
+  --c-status-danger-bg: #ffeaeb;
+  --c-status-danger-border: #f48f94;
   --c-status-success: #15803d; /* 4.79:1 AA on #f0fdf4, 4.69:1 AA on #faf7f2, 5.02:1 AA on #ffffff */
   --c-status-success-bg: #f0fdf4;
   --c-status-success-border: #bbf7d0;

@@ -31,10 +31,10 @@ Precedence: brief > soul (project > studio > factory) > memory prior > knowledge
 
 ## Always
 
-- Always source shared canvas (`#faf7f2`), primary Navy ramp (`#000080`, `navy-50..950`), semantic status tokens (`info` `#10149f`/`#e8efff`/`#b3c7ff`, `warn` `#92400e`/`#fef3c7`/`#fcd34d`, `danger` `#881337`/`#ffe4e6`/`#fecdd3`, `success` `#15803d`/`#f0fdf4`/`#bbf7d0`, all >= 4.5:1 AA), and shared `Inter` typography (`--font-sans`, Vietnamese + Latin subsets, SIL OFL 1.1) from `core-palette.css` / `tokens.css` (and DTCG `design/design.tokens.json`).
+- Always source shared canvas (`#faf7f2`), primary Navy ramp (`#000080`, `navy-50..950`), semantic status tokens (`info` `#10149f`/`#e8efff`/`#b3c7ff`, `warn` `#a65500`/`#fff2cf`/`#f5b83d`, `danger` `#c81e27`/`#ffeaeb`/`#f48f94`, `success` `#15803d`/`#f0fdf4`/`#bbf7d0`, all >= 4.5:1 AA), and shared `Inter` typography (`--font-sans`, Vietnamese + Latin subsets, SIL OFL 1.1) from `core-palette.css` / `tokens.css` (and DTCG `design/design.tokens.json`).
 - Always use `Inter` with heading tracking `-0.04em`, body/caption/numbers `0em`, and `font-variant-numeric: tabular-nums` on numeric figures; embed offline variable `.woff2` (`fonts/inter-offline.css`) for zero-CDN deliverables (`service-blueprint-brainstorm`).
 - Always keep UI light-first with crisp surface separation (`#faf7f2` canvas vs `#ffffff` card surfaces).
-- Always keep domain-specific layout and invariant layers isolated per consumer repo (`fnb-business-analyze` essays + P&L chart semantics; `service-blueprint-brainstorm` zero-CDN, zero-shadow, zero-purple; `social-video-create` DS v1.1.0 for new projects while leaving legacy rendered `projects/*` untouched).
+- Always keep domain-specific layout and invariant layers isolated per consumer repo (`fnb-business-analyze` essays + P&L chart semantics; `service-blueprint-brainstorm` zero-CDN, zero-shadow, zero-purple; `social-video-create` DS v1.3.0 for new projects while leaving legacy rendered `projects/*` untouched).
 
 ## Voice
 
