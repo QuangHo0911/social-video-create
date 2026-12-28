@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Option B-Lite — Multi-Keyframe Pose Animation Preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; background: #132A2B; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; background: #132A2B; }
+  .kf {
+    position: absolute; inset: 0; width: 720px; height: 1280px;
+    object-fit: cover; transform-origin: 50% 42%;
+    will-change: transform, opacity;
+  }
+  #dust { position: absolute; inset: 0; width: 720px; height: 1280px; pointer-events: none; }
+  #watermark {
+    position: absolute; right: 28px; bottom: 28px; width: 68px; opacity: 0.92;
+    filter: drop-shadow(0 2px 8px rgba(19,42,43,0.45));
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="k1" class="kf" src="../assets/photos/s12_founders_full_9x16.jpg" alt="" />
+  <img id="k2" class="kf" src="optB_kf2_t2_5.jpg" alt="" style="opacity:0;" />
+  <img id="k3" class="kf" src="optB_kf3_t5.jpg" alt="" style="opacity:0;" />
+  <canvas id="dust" width="720" height="1280"></canvas>
+  <img id="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+</div>
+<script>
+  const DURATION = 5.0;
+  const k1 = document.getElementById('k1');
+  const k2 = document.getElementById('k2');
+  const k3 = document.getElementById('k3');
+  const ctx = document.getElementById('dust').getContext('2d');
+
+  const motes = [];
+  for (let i = 0; i < 36; i++) {
+    const r1 = (Math.sin(i * 127.1 + 31.7) * 43758.5453) % 1;
+    const r2 = (Math.sin(i * 269.5 + 11.3) * 43758.5453) % 1;
+    const r3 = (Math.sin(i * 419.2 + 7.9) * 43758.5453) % 1;
+    motes.push({
+      x: Math.abs(r1) * 720, y: Math.abs(r2) * 1280,
+      r: 1.4 + Math.abs(r3) * 3.0, vx: 8 + Math.abs(r2) * 12,
+      vy: -(12 + Math.abs(r1) * 20), ph: Math.abs(r3) * Math.PI * 2
+    });
+  }
+  function ease(p) { return -(Math.cos(Math.PI * p) - 1) / 2; }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+  window.__seekToTime = function(tRaw) {
+    const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+    const e = ease(t / DURATION);
+    const scale = 1.0 + 0.065 * e;
+    const ty = -10 * e;
+    const tr = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    k1.style.transform = tr;
+    k2.style.transform = tr;
+    k3.style.transform = tr;
+
+    // Classic limited-cel pose beats with short 0.18s optical soften (in Paid I2V, Gemini Omni generates true in-between frames!)
+    const o2 = clamp01((t - 1.55) / 0.18);
+    const o3 = clamp01((t - 3.35) / 0.18);
+    k1.style.opacity = '1';
+    k2.style.opacity = o2.toFixed(3);
+    k3.style.opacity = o3.toFixed(3);
+
+    ctx.clearRect(0, 0, 720, 1280);
+    for (const m of motes) {
+      const mx = (m.x + m.vx * t + 720) % 720;
+      const my = (m.y + m.vy * t + 2560) % 1280;
+      const tw = 0.4 + 0.6 * Math.sin(t * 2.5 + m.ph);
+      const g = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 2.2);
+      g.addColorStop(0, `rgba(255,250,200,${(0.75 * tw).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(243,224,130,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(mx, my, m.r * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  window.__seekToTime(0);
+</script>
+</body>
+</html>

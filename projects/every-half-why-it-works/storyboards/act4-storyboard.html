@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Act 4 Storyboard — CX Không Phá Giá &amp; Kết Luận</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1c1917; display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; font-family: 'Be Vietnam Pro', -apple-system, sans-serif; }
+  .shot-frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F4EE; color: #2B1F19; }
+  .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(43,31,25,0) 56%, rgba(43,31,25,0.20) 100%); }
+  .top-card {
+    position: absolute; left: 60px; right: 60px; top: 96px;
+    background: rgba(250,248,242,0.93); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 22px; padding: 26px 32px;
+    box-shadow: 0 16px 36px rgba(43,31,25,0.11);
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7E62AD; margin-bottom: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7E62AD; }
+  .headline { font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #2B1F19; }
+  .headline .accent { color: #7E62AD; }
+  .sub { margin-top: 8px; font-size: 24px; font-weight: 500; line-height: 1.38; color: #54453D; }
+
+  .milk-card {
+    position: absolute; left: 60px; right: 60px; bottom: 118px;
+    background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15);
+    border-radius: 24px; padding: 24px 30px; box-shadow: 0 18px 40px rgba(22,39,37,0.16);
+  }
+  .bar-head { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: #2B1F19; margin-bottom: 6px; }
+  .bar-head .m { font-family: 'JetBrains Mono', monospace; color: #5B4C43; }
+  .track { width: 100%; height: 32px; background: rgba(43,31,25,0.08); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .fill { height: 100%; border-radius: 10px; display: flex; align-items: center; padding-left: 14px; font-size: 18px; font-weight: 700; color: #FAF8F2; }
+  .save-pill { display: inline-flex; background: #1E5F47; color: #FAF8F2; padding: 9px 18px; border-radius: 12px; font-size: 21px; font-weight: 700; }
+
+  .qr-card {
+    position: absolute; left: 60px; bottom: 120px; width: 450px;
+    background: rgba(250,248,242,0.96); border: 1.5px solid rgba(43,31,25,0.16);
+    border-radius: 20px; padding: 20px 24px; display: flex; align-items: center; gap: 18px;
+    box-shadow: 0 14px 32px rgba(22,39,37,0.16);
+  }
+  .qr-box { width: 68px; height: 68px; border-radius: 12px; background: #FAF8F2; border: 1.5px solid rgba(126,98,173,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .qr-t { font-size: 25px; font-weight: 800; color: #162725; }
+  .qr-s { font-size: 19px; font-weight: 500; color: #54453D; margin-top: 2px; }
+
+  /* Pixel-locked rotated Zalo Mini App UI inside blank phone screen on s43 */
+  .phone-ui {
+    position: absolute; left: 737px; top: 1105px; width: 258px; height: 540px;
+    transform: translate(-50%, -50%) rotate(15.89deg);
+    background: #FAF8F2; border-radius: 26px; padding: 24px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #2B1F19;
+  }
+  .p-head { display: flex; align-items: center; gap: 8px; }
+  .p-logo { width: 32px; }
+  .p-brand { font-size: 15px; font-weight: 800; color: #7E62AD; line-height: 1.15; }
+  .p-sub { font-size: 11px; font-weight: 600; color: #54453D; }
+  .p-card { background: #7E62AD; color: #FAF8F2; border-radius: 16px; padding: 14px 14px; }
+  .p-card .l { font-size: 11px; font-weight: 600; opacity: 0.9; }
+  .p-card .b { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .p-stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .p-st { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.22); border: 1.2px solid rgba(255,255,255,0.7); }
+  .p-st.on { background: #FAF8F2; }
+  .p-tiers { display: flex; flex-wrap: nowrap; gap: 3px; }
+  .p-tier { font-size: 7.5px; font-weight: 700; padding: 3px 5.5px; border-radius: 999px; background: rgba(126,98,173,0.12); color: #7E62AD; white-space: nowrap; }
+  .p-btn { background: #162725; color: #FAF8F2; border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; font-weight: 700; }
+
+  .timeline-pill {
+    position: absolute; left: 60px; bottom: 132px; width: 470px;
+    background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15);
+    border-radius: 18px; padding: 18px 22px; box-shadow: 0 14px 30px rgba(22,39,37,0.14);
+  }
+  .tl-k { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #7E62AD; }
+  .tl-v { font-size: 23px; font-weight: 700; color: #162725; margin-top: 4px; line-height: 1.32; }
+
+  .tier-row { position: absolute; left: 60px; right: 60px; bottom: 122px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .tier-b { background: rgba(250,248,242,0.95); border: 1.5px solid rgba(126,98,173,0.28); color: #7E62AD; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(22,39,37,0.14); }
+  .wm { position: absolute; right: 44px; bottom: 40px; width: 64px; opacity: 0.9; filter: drop-shadow(0 3px 10px rgba(22,39,37,0.45)); }
+</style>
+</head>
+<body>
+
+<section class="shot-frame" data-shot-id="s41">
+  <img class="bg-img" src="../assets/photos/s22b_oatmilk_gold_bloom_9x16.jpg" alt="Oatmilk golden bloom">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>03 · BỎ PHỤ PHÍ SỮA YẾN MẠCH (7/2025)</div>
+    <div class="headline">Chiều khách <span class="accent">0đ phụ phí</span></div>
+    <div class="sub">Kèm giảm 8–10% cà phê máy · tham chiếu giá sỉ 180 ml/ly</div>
+  </div>
+  <div class="milk-card">
+    <div class="bar-head"><span>Sữa tươi thanh trùng Meiji</span><span class="m">~9.700 ₫/ly</span></div>
+    <div class="track"><div class="fill" style="width:100%; background:#9B8C82;">100% chi phí sữa chuẩn</div></div>
+    <div class="bar-head"><span>Sữa yến mạch Oatside Barista</span><span class="m" style="color:#1E5F47;">~6.200 ₫/ly</span></div>
+    <div class="track"><div class="fill" style="width:64%; background:#1E5F47;">−36% giá sỉ</div></div>
+    <div class="save-pill">Giảm ước ~3.500 ₫/ly COGS</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s42">
+  <img class="bg-img" src="../assets/photos/s42_modbar_counter_9x16.jpg" alt="Open Modbar counter">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>QUẦY MỞ MODBAR · HỆ THỐNG iPOS</div>
+    <div class="headline">Tư vấn trực diện,<br><span class="accent">dễ ghép thêm bánh</span></div>
+    <div class="sub">Không còn tường máy pha lớn chắn tầm mắt tại quầy</div>
+  </div>
+  <div class="qr-card">
+    <div class="qr-box">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h.01"/><path d="M14 20h3"/></svg>
+    </div>
+    <div>
+      <div class="qr-t">QR xuất VAT 8%</div>
+      <div class="qr-s">Tự động trong 2 giờ · mượt đơn văn phòng</div>
+    </div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s43">
+  <img class="bg-img" src="../assets/photos/s43_stamp_to_phone_9x16.jpg" alt="Paper stamp card to smartphone">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>CHUYỂN ĐỔI SỐ · THÁNG 6/2026</div>
+    <div class="headline">Bỏ thẻ giấy → <span class="accent">Zalo Mini App</span></div>
+    <div class="sub">Xin lỗi kịp thời · không bắt khách tải thêm app nặng</div>
+  </div>
+  <div class="phone-ui">
+    <div class="p-head">
+      <img class="p-logo" src="../assets/cutouts/everyhalf_mark_purple.png" alt="EV HA">
+      <div>
+        <div class="p-brand">Every Half</div>
+        <div class="p-sub">Zalo Mini App</div>
+      </div>
+    </div>
+    <div class="p-card">
+      <div class="l">TÍCH TEM ĐỒ UỐNG</div>
+      <div class="b">Mua 10 tặng 1</div>
+      <div class="p-stamps">
+        <div class="p-st on"></div><div class="p-st on"></div><div class="p-st on"></div><div class="p-st on"></div><div class="p-st on"></div>
+        <div class="p-st on"></div><div class="p-st on"></div><div class="p-st"></div><div class="p-st"></div><div class="p-st"></div>
+      </div>
+    </div>
+    <div>
+      <div class="p-sub" style="margin-bottom:6px; font-weight:700;">1.000 ₫ = 1 điểm · 4 hạng</div>
+      <div class="p-tiers">
+        <span class="p-tier">NEW</span><span class="p-tier">FRIEND</span><span class="p-tier">CHAMPION</span><span class="p-tier">SOULMATE</span>
+      </div>
+    </div>
+    <div class="p-btn">Quy đổi thẻ giấy cũ</div>
+  </div>
+  <div class="timeline-pill">
+    <div class="tl-k">LỘ TRÌNH 06/2026 · CafeF</div>
+    <div class="tl-v">Gia hạn thẻ giấy tới 21/06<br>Chuyển số hóa từ 22/06/2026</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s44">
+  <img class="bg-img" src="../assets/photos/s32_handoff_window_9x16.jpg" alt="Warm cup handoff window">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>GIỮ CHÂN KHÔNG PHÁ GIÁ</div>
+    <div class="headline">Không chạy voucher <span class="accent">−50%</span></div>
+    <div class="sub">Loyalty kép + Drip Bag đa kênh (everyhalf.vn · Shopee · siêu thị)</div>
+  </div>
+  <div class="tier-row">
+    <span class="tier-b">10 TEM → 1 LY</span>
+    <span class="tier-b">NEW</span>
+    <span class="tier-b">FRIEND</span>
+    <span class="tier-b">CHAMPION</span>
+    <span class="tier-b">SOULMATE</span>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s45">
+  <img class="bg-img" src="../assets/photos/s42_hero_packshot_branded.png" alt="Every Half hero coffee bag">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card" style="padding:28px 34px;">
+    <div class="kicker"><span class="dot"></span>EVERY HALF · 47 QUÁN · 11 TRIỆU USD</div>
+    <div class="headline">Thắng bằng <span class="accent">kỷ luật vận hành</span></div>
+    <div class="sub">3 trụ cột khớp nhau · Mặt bằng · Tự rang · CX</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+</body>
+</html>

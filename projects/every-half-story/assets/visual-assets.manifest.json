@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "contractName": "visual-assets-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-story",
+    "scope": "full",
+    "scriptManifestPath": "../docs/story-script.json"
+  },
+  "designTokens": {
+    "brandOverrideMode": "respect_live_ref",
+    "fontSans": "Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, Menlo, monospace",
+    "paletteHex": {
+      "brandPurple": "#7E62AD",
+      "brandPurpleSoft": "#B9A7D6",
+      "deepForest": "#132A2B",
+      "coffeeShadow": "#162725",
+      "sageCabinet": "#628170",
+      "springLeaf": "#A8C161",
+      "cherryRed": "#86372D",
+      "honeyOak": "#C79D71",
+      "sunriseButter": "#F3F087",
+      "sunrisePeach": "#D9A97E",
+      "oatCream": "#F6F4EE",
+      "espressoInk": "#2B1F19"
+    }
+  },
+  "motionGrammar": {
+    "styleReference": "/Users/apple/Downloads/harry_&_david_-_90_years_of_sharing (1080p).mp4",
+    "mode": "B-Lite (multi-keyframe pose animation + 2.5D virtual-clock camera + wide panorama pan)",
+    "fps": 24,
+    "cameraCadence": "1s (24fps smooth tilt, pan, push-in, golden optical light-sweep, floating pollen)",
+    "characterCadence": "B-Lite pose swaps aligned to full_timing.json split pauses",
+    "typographyGrammar": "Minimal editorial micro-labels anchored in 9:16 safe zones + diegetic logo marks; no heavy bottom subtitle bar",
+    "musicArc": "Morning birdsong + nylon guitar arpeggio -> warm craft groove -> dusk stillness -> s32 hard silence drop -> resonant Dmaj9 hero resolve"
+  },
+  "uiLandmarks": [
+    { "assetId": "s12_founders_kf1_clean", "landmarks": { "leftChestLogoPct": { "x": 33.9, "y": 52.1 }, "rightChestLogoPct": { "x": 80.9, "y": 49.3 } } },
+    { "assetId": "s42_hero_packshot_branded", "landmarks": { "bagLabelCenterPct": { "x": 38.0, "y": 56.9 } } }
+  ],
+  "assets": [
+    { "assetId": "everyhalf_logo_ref", "type": "photo", "path": "ui_refs/everyhalf_logo_raw.png", "usedInShots": ["s11", "s12", "s42"] },
+    { "assetId": "everyhalf_mark_white", "type": "cutout_png", "path": "cutouts/everyhalf_mark_white.png", "usedInShots": ["s11", "s12", "s21", "s22", "s23a", "s23b", "s24", "s31", "s32", "s41", "s42"] },
+    { "assetId": "everyhalf_mark_purple", "type": "cutout_png", "path": "cutouts/everyhalf_mark_purple.png", "usedInShots": ["s12", "s42"] },
+    { "assetId": "founders_photo_ref", "type": "photo", "path": "photos/founders_ref.jpg", "usedInShots": ["s11", "s12"] },
+    { "assetId": "s11a_sunrise_wide", "type": "photo", "path": "photos/s11a_sunrise_wide_9x16.jpg", "usedInShots": ["s11"] },
+    { "assetId": "s11b_founders_walk", "type": "photo", "path": "photos/s11b_founders_walk_9x16.jpg", "usedInShots": ["s11"] },
+    { "assetId": "s12_bg_two_extremes", "type": "photo", "path": "photos/s12_bg_two_extremes_9x16.jpg", "usedInShots": ["s12"] },
+    { "assetId": "s12_founders_kf1_clean", "type": "photo", "path": "photos/s12_founders_kf1_clean.png", "usedInShots": ["s12"] },
+    { "assetId": "s12_founders_kf2_clean", "type": "photo", "path": "photos/s12_founders_kf2_clean.png", "usedInShots": ["s12"] },
+    { "assetId": "s12_founders_kf3_clean", "type": "photo", "path": "photos/s12_founders_kf3_clean.png", "usedInShots": ["s12"] },
+    { "assetId": "s12_founders_cutout", "type": "cutout_png", "path": "cutouts/s12_founders_cutout.png", "usedInShots": ["s12"] },
+    { "assetId": "s21a_hand_cherries", "type": "photo", "path": "photos/s21a_hand_cherries_9x16.jpg", "usedInShots": ["s21"] },
+    { "assetId": "s21b_sprout_soil", "type": "photo", "path": "photos/s21b_sprout_soil_9x16.jpg", "usedInShots": ["s21"] },
+    { "assetId": "s22a_oatmilk_pour", "type": "photo", "path": "photos/s22a_oatmilk_pour_9x16.jpg", "usedInShots": ["s22"] },
+    { "assetId": "s22b_oatmilk_gold_bloom", "type": "photo", "path": "photos/s22b_oatmilk_gold_bloom_9x16.jpg", "usedInShots": ["s22"] },
+    { "assetId": "s23a_closing_2130", "type": "photo", "path": "photos/s23a_closing_2130_9x16.jpg", "usedInShots": ["s23a"] },
+    { "assetId": "s23b_office_street_dusk", "type": "photo", "path": "photos/s23b_office_street_dusk_9x16.jpg", "usedInShots": ["s23b"] },
+    { "assetId": "s24_roaster_hands_empathy", "type": "photo", "path": "photos/s24_roaster_hands_empathy_9x16.jpg", "usedInShots": ["s24"] },
+    { "assetId": "s31_panoramic_4venues_wide", "type": "photo", "path": "photos/s31_panoramic_4venues_wide.jpg", "usedInShots": ["s31"] },
+    { "assetId": "s32_handoff_window", "type": "photo", "path": "photos/s32_handoff_window_9x16.jpg", "usedInShots": ["s32"] },
+    { "assetId": "s41_four_medallions", "type": "photo", "path": "photos/s41_four_medallions_9x16.jpg", "usedInShots": ["s41"] },
+    { "assetId": "s42_hero_packshot_branded", "type": "photo", "path": "photos/s42_hero_packshot_branded.png", "usedInShots": ["s42"] }
+  ]
+}

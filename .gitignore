@@ -21,10 +21,11 @@ node_modules/
 *.m4a
 
 # Legacy voice experiments & scratch artifacts
+_legacy_voice/
 voice-audition/
 voice-audition.html
 voiceover/
-assets/act1_audio/
-assets/act1_audio_neural/
-assets/full_audio_elevenlabs/
+**/assets/act1_audio/
+**/assets/act1_audio_neural/
+**/assets/full_audio_elevenlabs/
 build_full_audio_elevenlabs.py

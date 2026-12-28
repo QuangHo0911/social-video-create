@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "contractName": "motion-render-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-why-it-works",
+    "scope": "full",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "productDesignerActivated": true
+  },
+  "sources": {
+    "htmlPath": "full-video.html",
+    "audioPath": "../audio/full-audio.wav",
+    "timingJsonPath": "../audio/full_timing.json"
+  },
+  "outputs": [
+    {
+      "variantId": "full-1.2x",
+      "speed": 1.2,
+      "mp4Path": "every-half-why-it-works-x1.2.mp4",
+      "contactSheetPath": "every-half-why-it-works-x1.2-contact-sheet.png"
+    }
+  ],
+  "qaEvidence": {
+    "spotCheckPaths": [
+      "spotchecks/every-half-why-it-works-x1.2-spot1.png",
+      "spotchecks/every-half-why-it-works-x1.2-spot2.png",
+      "spotchecks/every-half-why-it-works-x1.2-spot3.png",
+      "spotchecks/every-half-why-it-works-x1.2-spot4.png",
+      "spotchecks/every-half-why-it-works-x1.2-spot5.png",
+      "spotchecks/every-half-why-it-works-x1.2-spot6.png"
+    ],
+    "pixelQaPassed": true,
+    "notes": "Inspected 16-frame decoded contact sheet and all 6 full-res 1080x1920 spot-checks (s11 receipts, s21 47-store grid, s32 Loring S15 COGS bars, s41 Oatside vs Meiji bloom, s43 zero-drift rotated Zalo Mini App UI with single-row 4 tiers, s45 hero packshot) via read_file. 0 overlaps, 0 flashes, 0 clipped diacritics, 0 ffmpeg decode errors, 130.00s (3120 frames, native 24fps), 113.42 MB, -16.1 LUFS."
+  }
+}

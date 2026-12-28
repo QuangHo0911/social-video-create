@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "contractName": "voice-audio-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-why-it-works",
+    "scope": "full",
+    "provider": "vieneu-tts",
+    "voice": "Đức Trí",
+    "modelsUsed": [
+      "cached",
+      "vieneu-v3-turbo"
+    ]
+  },
+  "artifacts": {
+    "masterWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/full-audio.wav",
+    "voCheckMp3Path": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/vo-check.mp3",
+    "timingJsonPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/full_timing.json"
+  },
+  "clips": [
+    {
+      "shotId": "s11",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s11_ductri_raw.wav",
+      "durationSec": 11.364,
+      "model": "cached"
+    },
+    {
+      "shotId": "s12",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s12_ductri_raw.wav",
+      "durationSec": 9.921,
+      "model": "cached"
+    },
+    {
+      "shotId": "s21",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s21_ductri_raw.wav",
+      "durationSec": 12.12,
+      "model": "cached"
+    },
+    {
+      "shotId": "s22",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s22_ductri_raw.wav",
+      "durationSec": 10.687,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s23",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s23_ductri_raw.wav",
+      "durationSec": 11.572,
+      "model": "cached"
+    },
+    {
+      "shotId": "s31",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s31_ductri_raw.wav",
+      "durationSec": 9.74,
+      "model": "cached"
+    },
+    {
+      "shotId": "s32",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s32_ductri_raw.wav",
+      "durationSec": 12.857,
+      "model": "cached"
+    },
+    {
+      "shotId": "s33",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s33_ductri_raw.wav",
+      "durationSec": 9.238,
+      "model": "cached"
+    },
+    {
+      "shotId": "s41",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s41_ductri_raw.wav",
+      "durationSec": 12.903,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s42",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s42_ductri_raw.wav",
+      "durationSec": 12.95,
+      "model": "cached"
+    },
+    {
+      "shotId": "s43",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s43_ductri_raw.wav",
+      "durationSec": 11.993,
+      "model": "cached"
+    },
+    {
+      "shotId": "s44",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s44_ductri_raw.wav",
+      "durationSec": 10.049,
+      "model": "cached"
+    },
+    {
+      "shotId": "s45",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works/audio/cache/s45_ductri_raw.wav",
+      "durationSec": 11.307,
+      "model": "cached"
+    }
+  ],
+  "loudness": {
+    "integratedLufs": -15.9,
+    "targetLufs": -16.0
+  },
+  "listeningAudit": {
+    "listeningAuditPassed": true,
+    "notes": "Audited full 13-shot vo-check.mp3 (Đức Trí, VieNeu-TTS v3 Turbo) via read_file; re-generated s11 ('Every Half bán cà phê đặc sản...'), s22 ('sóp hao' for shophouse), and s41 ('ốt sai' for Oatside), re-listened s22_check.mp3 and s41_check.mp3 — all 13 lines crisp, natural Southern Vietnamese, 'QR'/'VAT'/'Modbar'/'Em Village'/'USD' clean. Master 156.00s, -15.9 LUFS."
+  }
+}

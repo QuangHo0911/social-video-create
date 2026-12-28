@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "contractName": "video-pipeline-run-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-why-it-works",
+    "projectDir": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-why-it-works",
+    "aspectRatio": "9:16"
+  },
+  "pipelineConfig": {
+    "mode": "act1_proof_first",
+    "approvalMode": "human_gate",
+    "voiceEngine": "vieneu-tts",
+    "voiceName": "Đức Trí",
+    "defaultSpeed": 1.0,
+    "speedVariants": [1.2]
+  },
+  "reusedSkills": {
+    "shareYourThought": true,
+    "productDesigner": true
+  },
+  "stageManifests": {
+    "stage1ScriptJson": "docs/story-script.json",
+    "stage1ScriptMd": "docs/story-script.md",
+    "stage2AssetsManifest": "assets/visual-assets.manifest.json",
+    "stage3StoryboardManifest": "storyboards/storyboard.manifest.json",
+    "stage4AudioManifest": "audio/audio.manifest.json",
+    "stage5RenderManifest": "renders/render.manifest.json"
+  },
+  "humanGateApprovals": {
+    "hum01Script": { "approved": true, "note": "User approved 3-2-1 script (4 Acts, 13 shots) and edited s11 opening line to 'Every Half bán cà phê đặc sản...'." },
+    "hum02Assets": { "approved": true, "note": "User approved Act 1 visual style and requested expanding to Acts 2-4 (6 new bespoke keyframes + 6 reused Video #1 assets)." },
+    "hum03Storyboard": { "approved": true, "note": "Act 1 preview approved; Acts 2-4 boards rendered and visually inspected via read_file." },
+    "hum04Audio": { "approved": true, "note": "Default VieNeu-TTS Đức Trí voice; full 13-shot vo-check.mp3, re-gen s22/s41 checks, and final-x1.2-check.mp3 audited via read_file." },
+    "hum05Final": { "approved": false, "note": "Pending final user review of every-half-why-it-works-x1.2.mp4." }
+  },
+  "handoffReadiness": {
+    "readyToPublish": true,
+    "deliverables": [
+      "renders/every-half-why-it-works-x1.2.mp4",
+      "renders/every-half-why-it-works-x1.2-contact-sheet.png",
+      "renders/full-video.html",
+      "audio/full-audio.wav",
+      "audio/vo-check.mp3",
+      "audio/full_timing.json",
+      "storyboards/act1-board.png",
+      "storyboards/act2-board.png",
+      "storyboards/act3-board.png",
+      "storyboards/act4-board.png"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Act 3 Storyboard — Tự Rang &amp; Đi Thẳng Tới Farm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1c1917; display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; font-family: 'Be Vietnam Pro', -apple-system, sans-serif; }
+  .shot-frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F4EE; color: #2B1F19; }
+  .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(43,31,25,0) 56%, rgba(43,31,25,0.22) 100%); }
+  .top-card {
+    position: absolute; left: 60px; right: 60px; top: 96px;
+    background: rgba(250,248,242,0.93); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 22px; padding: 28px 34px;
+    box-shadow: 0 16px 36px rgba(43,31,25,0.12);
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7E62AD; margin-bottom: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7E62AD; }
+  .headline { font-size: 48px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #2B1F19; }
+  .headline .accent { color: #7E62AD; }
+  .headline .gold { color: #9A6B26; }
+  .sub { margin-top: 8px; font-size: 24px; font-weight: 500; line-height: 1.38; color: #54453D; }
+  .pills-row { position: absolute; left: 60px; right: 60px; bottom: 230px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .farm-pill { background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15); border-radius: 999px; padding: 14px 24px; font-size: 24px; font-weight: 700; color: #162725; box-shadow: 0 12px 24px rgba(22,39,37,0.14); }
+  .medal-pill {
+    position: absolute; left: 60px; bottom: 112px;
+    background: linear-gradient(135deg, #FBF2D5, #F1D991);
+    border: 1.5px solid rgba(154,107,38,0.45); border-radius: 18px; padding: 18px 28px;
+    display: inline-flex; align-items: center; gap: 16px;
+    box-shadow: 0 14px 30px rgba(43,31,25,0.18);
+  }
+  .medal-pill .t { font-size: 24px; font-weight: 800; color: #4A320C; }
+  .medal-pill .s { font-size: 19px; font-weight: 600; color: #6E4F1B; }
+  .cogs-card {
+    position: absolute; left: 60px; right: 60px; bottom: 118px;
+    background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15);
+    border-radius: 24px; padding: 26px 32px;
+    box-shadow: 0 18px 40px rgba(22,39,37,0.16);
+  }
+  .bar-head { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: #2B1F19; margin-bottom: 8px; }
+  .bar-head span.m { font-family: 'JetBrains Mono', monospace; color: #5B4C43; }
+  .track { width: 100%; height: 34px; background: rgba(43,31,25,0.08); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+  .fill { height: 100%; border-radius: 10px; display: flex; align-items: center; padding-left: 14px; font-size: 18px; font-weight: 700; color: #FAF8F2; }
+  .save-pill { display: inline-flex; align-items: center; gap: 8px; background: #1E5F47; color: #FAF8F2; padding: 10px 20px; border-radius: 12px; font-size: 23px; font-weight: 700; }
+  .wm { position: absolute; right: 44px; bottom: 40px; width: 64px; opacity: 0.9; filter: drop-shadow(0 3px 10px rgba(22,39,37,0.45)); }
+</style>
+</head>
+<body>
+
+<section class="shot-frame" data-shot-id="s31">
+  <img class="bg-img" src="../assets/photos/s21a_hand_cherries_9x16.jpg" alt="Hand holding ripe coffee cherries">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>02 · DIRECT TRADE VÙNG TRỒNG</div>
+    <div class="headline">8 ha → <span class="accent">18 ha</span><br>mục tiêu 50 ha</div>
+    <div class="sub">Liên kết trực tiếp nông hộ Việt · Fine Robusta &amp; Arabica</div>
+  </div>
+  <div class="pills-row">
+    <div class="farm-pill">Đắk Lắk · Cư M'gar</div>
+    <div class="farm-pill">Cầu Đất · Lâm Đồng</div>
+    <div class="farm-pill">Điện Biên</div>
+  </div>
+  <div class="medal-pill">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9A6B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+    <div>
+      <div class="t">HCV Global Coffee Awards 2025</div>
+      <div class="s">Fine Robusta Cư M'gar · Filter Coffee (Origin Edition)</div>
+    </div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s32">
+  <img class="bg-img" src="../assets/photos/s32_thaodien_loring_9x16.jpg" alt="Thảo Điền solar roastery Loring S15">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card">
+    <div class="kicker"><span class="dot"></span>XƯỞNG RANG THẢO ĐIỀN (&gt;600 m²)</div>
+    <div class="headline"><span class="gold">Loring S15</span> &amp; Giesen</div>
+    <div class="sub">Tích hợp đốt khói · đặt ngay trong khu dân cư · điện mặt trời</div>
+  </div>
+  <div class="cogs-card">
+    <div class="bar-head"><span>Mua hạt rang sẵn (độc lập)</span><span class="m">450–650k ₫/kg</span></div>
+    <div class="track"><div class="fill" style="width:100%; background:#9B8C82;">9.000–13.000 ₫/ly</div></div>
+    <div class="bar-head"><span>Tự rang nội địa (ước tính sau hao hụt 17%)</span><span class="m" style="color:#1E5F47;">150–185k ₫/kg</span></div>
+    <div class="track"><div class="fill" style="width:34%; background:#1E5F47;">3,3–4,3k ₫/ly</div></div>
+    <div class="save-pill">Tiết kiệm ước tính 5.000–8.000 ₫/ly</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s33">
+  <img class="bg-img" src="../assets/photos/s24_roaster_hands_empathy_9x16.jpg" alt="Roaster hands resting coffee tray">
+  <div class="vignette"></div><div class="grain"></div>
+  <div class="top-card" style="top:116px;">
+    <div class="kicker"><span class="dot"></span>KHOẢNG LẮNG · CÁI GIÁ ĐÁNH ĐỔI</div>
+    <div class="headline">Lợi thế nào cũng <span class="accent">có giá</span></div>
+    <div class="sub">Ước tính Tầng 2/3 · cần quy mô để bù định phí &amp; mùa vụ</div>
+  </div>
+  <div class="pills-row" style="bottom:130px; flex-direction:column; gap:14px;">
+    <div class="farm-pill" style="border-radius:18px; width:fit-content;">Hòa vốn xưởng: <strong>≥ 20–40 quán</strong> (1,5–2,5 tấn/th)</div>
+    <div class="farm-pill" style="border-radius:18px; width:fit-content;">Ứng vốn mùa vụ T11–T2: <strong>~8–10 tỷ ₫/vụ</strong></div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+</body>
+</html>

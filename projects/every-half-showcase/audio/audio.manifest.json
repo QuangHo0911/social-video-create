@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "contractName": "voice-audio-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-showcase",
+    "scope": "full",
+    "provider": "vieneu-tts",
+    "voice": "Đức Trí",
+    "modelsUsed": [
+      "vieneu-v3-turbo"
+    ]
+  },
+  "artifacts": {
+    "masterWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/full-audio.wav",
+    "voCheckMp3Path": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/vo-check.mp3",
+    "timingJsonPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/full_timing.json"
+  },
+  "clips": [
+    {
+      "shotId": "s11",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/cache/s11_ductri_raw.wav",
+      "durationSec": 8.339,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s12",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/cache/s12_ductri_raw.wav",
+      "durationSec": 9.615,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s21",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/cache/s21_ductri_raw.wav",
+      "durationSec": 10.75,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s31",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/cache/s31_ductri_raw.wav",
+      "durationSec": 9.385,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s41",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase/audio/cache/s41_ductri_raw.wav",
+      "durationSec": 10.936,
+      "model": "vieneu-v3-turbo"
+    }
+  ],
+  "loudness": {
+    "integratedLufs": -16.2,
+    "targetLufs": -16.0
+  },
+  "listeningAudit": {
+    "listeningAuditPassed": true,
+    "notes": "Audited v2 Option A vo-check.mp3 (all 5 shots, Đức Trí VieNeu-TTS v3 Turbo) via read_file: 'Every Half', 'đổi sữa yến mạch miễn phí', 'tám triệu đô', 'Starbucks', 'link dưới', 'nhé' all pronounced naturally with zero glitches. Master -16.2 LUFS, 53.55s at 1.0x (~44.6s at 1.20x LinkedIn variant)."
+  }
+}

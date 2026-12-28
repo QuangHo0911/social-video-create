@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "contractName": "voice-audio-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-story",
+    "scope": "full",
+    "provider": "vieneu-tts",
+    "voice": "Đức Trí",
+    "modelsUsed": [
+      "vieneu-v3-turbo"
+    ]
+  },
+  "artifacts": {
+    "masterWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/full-audio.wav",
+    "voCheckMp3Path": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/vo-check.mp3",
+    "timingJsonPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/full_timing.json"
+  },
+  "clips": [
+    {
+      "shotId": "s11",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s11_ductri_raw.wav",
+      "durationSec": 7.543,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s12",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s12_ductri_raw.wav",
+      "durationSec": 9.505,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s21",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s21_ductri_raw.wav",
+      "durationSec": 9.34,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s22",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s22_ductri_raw.wav",
+      "durationSec": 9.596,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s23a",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s23a_ductri_raw.wav",
+      "durationSec": 6.876,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s23b",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s23b_ductri_raw.wav",
+      "durationSec": 2.917,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s24",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s24_ductri_raw.wav",
+      "durationSec": 5.427,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s31",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s31_ductri_raw.wav",
+      "durationSec": 10.629,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s32",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s32_ductri_raw.wav",
+      "durationSec": 4.532,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s41",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s41_ductri_raw.wav",
+      "durationSec": 7.928,
+      "model": "vieneu-v3-turbo"
+    },
+    {
+      "shotId": "s42",
+      "rawWavPath": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story/audio/cache/s42_ductri_raw.wav",
+      "durationSec": 6.398,
+      "model": "vieneu-v3-turbo"
+    }
+  ],
+  "loudness": {
+    "integratedLufs": -16.0,
+    "targetLufs": -16.0
+  },
+  "listeningAudit": {
+    "listeningAuditPassed": true,
+    "notes": "Audited full 11-shot vo-check.mp3 (Đức Trí, VieNeu-TTS v3 Turbo) via read_file; re-generated s31 with 'Em Village' and verified crisp pronunciation; audited final-ductri-x1.25-check.mp3 from every-half-story.mp4. Warm pastoral score, birdsong, s32 Hard Silence Drop, and ceramic saucer click all verified."
+  }
+}

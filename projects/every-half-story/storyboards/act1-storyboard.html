@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Act 1 Static Storyboard — Every Half (9:16 · 1080×1920)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1B1D1B;
+    display: flex; flex-direction: column; gap: 48px; align-items: center; padding: 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  }
+  .shot-frame {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: #132A2B;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .bg-img {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    object-fit: cover; display: block;
+  }
+  .soft-scrim-top {
+    position: absolute; left: 0; right: 0; top: 0; height: 420px;
+    background: linear-gradient(180deg, rgba(19,42,43,0.42) 0%, rgba(19,42,43,0.14) 52%, rgba(19,42,43,0) 100%);
+    pointer-events: none;
+  }
+  .stat-card {
+    position: absolute; left: 68px; top: 152px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: rgba(246, 244, 238, 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(43, 31, 25, 0.14);
+    border-radius: 22px;
+    padding: 26px 34px;
+    box-shadow:
+      0 2px 4px rgba(19, 42, 43, 0.08),
+      0 12px 32px rgba(19, 42, 43, 0.16);
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #5B4089;
+  }
+  .big-stat {
+    font-size: 72px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04;
+    color: #162725;
+  }
+  .sub-stat {
+    font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: #3D4A43;
+  }
+  .watermark {
+    position: absolute; right: 48px; bottom: 54px; width: 92px; height: auto; opacity: 0.92;
+    filter: drop-shadow(0 4px 14px rgba(19,42,43,0.45));
+  }
+  /* s12 two extremes editorial labels positioned safely inside torn-paper / corners */
+  .ext-label {
+    position: absolute; padding: 16px 26px; border-radius: 14px;
+    font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .ext-warm {
+    left: 64px; top: 148px;
+    background: rgba(134, 55, 45, 0.88); color: #FAF6EE;
+    box-shadow: 0 10px 26px rgba(43,31,25,0.28);
+  }
+  .ext-cold {
+    right: 64px; bottom: 160px;
+    background: rgba(24, 38, 49, 0.88); color: #E8F0F4;
+    box-shadow: 0 10px 26px rgba(10,18,24,0.34);
+  }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px; mix-blend-mode: multiply;
+  }
+</style>
+</head>
+<body>
+  <!-- Shot s11: Opening Highland Sunrise Hook (0.00 - 9.09s) -->
+  <section class="shot-frame" data-shot-id="s11">
+    <img class="bg-img" src="../assets/photos/s11b_founders_walk_9x16.jpg" alt="Every Half Highland Sunrise" />
+    <div class="soft-scrim-top"></div>
+    <div class="stat-card">
+      <div class="eyebrow">Hơn 2 năm tăng trưởng</div>
+      <div class="big-stat">8 &#8594; 47 cửa hàng</div>
+      <div class="sub-stat">11 triệu USD · 2 quỹ ngoại</div>
+    </div>
+    <div class="grain"></div>
+    <img class="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+  </section>
+
+  <!-- Shot s12: Challenge — Two Extremes Split (9.09 - 15.18s) -->
+  <section class="shot-frame" data-shot-id="s12">
+    <img class="bg-img" src="../assets/photos/s12_bg_two_extremes_9x16.jpg" alt="Two Coffee Market Extremes" />
+    <div class="ext-label ext-warm">01 · Giá rẻ chạy quy mô</div>
+    <div class="ext-label ext-cold">02 · Specialty giá cao</div>
+    <div class="grain"></div>
+    <img class="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+  </section>
+
+  <!-- Shot s12-reveal (extra beat frame for visual review; not counted as missing in script) -->
+  <section class="shot-frame" data-shot-id="s12_reveal">
+    <img class="bg-img" src="../assets/photos/s12_founders_kf2_clean.png" alt="Every Half Founders Reveal" />
+    <div class="soft-scrim-top"></div>
+    <div class="stat-card" style="top:148px; background:rgba(246,244,238,0.88);">
+      <div class="eyebrow">Every Half</div>
+      <div class="sub-stat" style="font-size:38px;color:#162725;font-weight:700;">Chọn cách đứng vững rất khác</div>
+    </div>
+    <div class="grain"></div>
+    <img class="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+  </section>
+</body>
+</html>

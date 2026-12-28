@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Every Half — Act 1 Preview (9:16 · 1080×1920 · B-Lite)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #132A2B;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: #132A2B;
+  }
+  .scene {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    overflow: hidden; opacity: 0; pointer-events: none;
+  }
+  .full-img {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    object-fit: cover; transform-origin: 50% 44%;
+    will-change: transform, opacity;
+  }
+  .soft-scrim-top {
+    position: absolute; left: 0; right: 0; top: 0; height: 460px;
+    background: linear-gradient(180deg, rgba(19,42,43,0.40) 0%, rgba(19,42,43,0.12) 56%, rgba(19,42,43,0) 100%);
+    pointer-events: none;
+  }
+  /* Diagonal volumetric god-rays */
+  #rays {
+    position: absolute; inset: -240px; pointer-events: none;
+    background:
+      linear-gradient(128deg, rgba(243,240,135,0) 14%, rgba(243,240,135,0.20) 24%, rgba(243,240,135,0) 34%),
+      linear-gradient(124deg, rgba(255,232,175,0) 40%, rgba(255,232,175,0.18) 49%, rgba(255,232,175,0) 58%),
+      linear-gradient(132deg, rgba(212,232,214,0) 62%, rgba(212,232,214,0.14) 70%, rgba(212,232,214,0) 78%);
+    mix-blend-mode: screen;
+    transform-origin: 20% 10%;
+    will-change: transform, opacity;
+  }
+  /* Editorial card tokens (/product-designer multi-layer depth + hairline border) */
+  .stat-card {
+    position: absolute; left: 68px; top: 152px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: rgba(246, 244, 238, 0.91);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(43, 31, 25, 0.14);
+    border-radius: 22px;
+    padding: 26px 34px;
+    box-shadow:
+      0 2px 4px rgba(19, 42, 43, 0.08),
+      0 12px 32px rgba(19, 42, 43, 0.16);
+    transform-origin: left top;
+    will-change: transform, opacity;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #5B4089;
+  }
+  .big-stat {
+    font-size: 70px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    color: #162725;
+  }
+  .sub-stat {
+    font-size: 31px; font-weight: 600; letter-spacing: -0.01em; color: #3D4A43;
+    will-change: transform, opacity;
+  }
+  .ext-label {
+    position: absolute; padding: 17px 28px; border-radius: 15px;
+    font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    will-change: transform, opacity;
+  }
+  .ext-warm {
+    left: 64px; top: 148px;
+    background: rgba(134, 55, 45, 0.90); color: #FAF6EE;
+    box-shadow: 0 2px 6px rgba(43,31,25,0.16), 0 12px 28px rgba(43,31,25,0.28);
+  }
+  .ext-cold {
+    right: 64px; bottom: 164px;
+    background: rgba(24, 38, 49, 0.90); color: #E8F0F4;
+    box-shadow: 0 2px 6px rgba(10,18,24,0.18), 0 12px 28px rgba(10,18,24,0.34);
+  }
+  /* Painterly golden sunrise light-sweep transition (replaces crude SVG ovals) */
+  #leafWipe {
+    position: absolute; inset: -300px;
+    pointer-events: none; z-index: 20;
+    background:
+      linear-gradient(112deg,
+        rgba(246, 244, 238, 0) 18%,
+        rgba(243, 224, 155, 0.42) 38%,
+        rgba(255, 250, 228, 0.88) 52%,
+        rgba(217, 169, 126, 0.36) 68%,
+        rgba(246, 244, 238, 0) 86%);
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+  }
+  /* Floating golden pollen motes canvas */
+  #dust {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    pointer-events: none; z-index: 15;
+  }
+  /* Paper grain SVG noise overlay (zero moire) */
+  #grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.048; z-index: 22;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 200px 200px; mix-blend-mode: multiply;
+  }
+  #watermark {
+    position: absolute; right: 48px; bottom: 54px; width: 92px; height: auto; opacity: 0.92; z-index: 25;
+    filter: drop-shadow(0 4px 14px rgba(19,42,43,0.45));
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- SCENE 1: s11 — Highland Sunrise Establishing -> B-Lite Walking Pose -->
+  <div id="scene11" class="scene">
+    <img id="s11a" class="full-img" src="../assets/photos/s11a_sunrise_wide_9x16.jpg" alt="" />
+    <img id="s11b" class="full-img" src="../assets/photos/s11b_founders_walk_9x16.jpg" alt="" style="opacity:0;" />
+    <div class="soft-scrim-top"></div>
+    <div id="s11Card" class="stat-card">
+      <div class="eyebrow">Hơn 2 năm tăng trưởng</div>
+      <div class="big-stat">8 &#8594; 47 cửa hàng</div>
+      <div id="s11Sub" class="sub-stat">11 triệu USD · 2 quỹ ngoại</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2A: s12 — Two Extremes Split -->
+  <div id="scene12Ext" class="scene">
+    <img id="s12ExtImg" class="full-img" src="../assets/photos/s12_bg_two_extremes_9x16.jpg" alt="" />
+    <div id="lblWarm" class="ext-label ext-warm">01 · Giá rẻ chạy quy mô</div>
+    <div id="lblCold" class="ext-label ext-cold">02 · Specialty giá cao</div>
+  </div>
+
+  <!-- SCENE 2B: s12_reveal — Every Half Founders B-Lite 3-Pose Living Acting -->
+  <div id="scene12Rev" class="scene">
+    <img id="kf1" class="full-img" src="../assets/photos/s12_founders_kf1_clean.png" alt="" />
+    <img id="kf2" class="full-img" src="../assets/photos/s12_founders_kf2_clean.png" alt="" style="opacity:0;" />
+    <img id="kf3" class="full-img" src="../assets/photos/s12_founders_kf3_clean.png" alt="" style="opacity:0;" />
+    <div class="soft-scrim-top"></div>
+    <div id="revCard" class="stat-card" style="background:rgba(246,244,238,0.89);">
+      <div class="eyebrow">Every Half</div>
+      <div class="sub-stat" style="font-size:38px;color:#162725;font-weight:700;">Chọn cách đứng vững rất khác</div>
+    </div>
+  </div>
+
+  <div id="rays"></div>
+  <canvas id="dust" width="1080" height="1920"></canvas>
+
+  <div id="leafWipe"></div>
+
+  <div id="grain"></div>
+  <img id="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+</div>
+
+<script>
+  let TIMING = {
+    duration: 20.14,
+    s11: { start: 0.0, vo: 0.22, split: 4.01, end: 9.09 },
+    s12: { start: 9.09, vo: 9.23, split: 15.18, endcard: 19.29, end: 20.14 }
+  };
+
+  window.__setTiming = function(cfg) {
+    if (cfg && typeof cfg === 'object') {
+      TIMING = Object.assign({}, TIMING, cfg);
+    }
+  };
+
+  const scene11 = document.getElementById('scene11');
+  const s11a = document.getElementById('s11a');
+  const s11b = document.getElementById('s11b');
+  const s11Card = document.getElementById('s11Card');
+  const s11Sub = document.getElementById('s11Sub');
+
+  const scene12Ext = document.getElementById('scene12Ext');
+  const s12ExtImg = document.getElementById('s12ExtImg');
+  const lblWarm = document.getElementById('lblWarm');
+  const lblCold = document.getElementById('lblCold');
+
+  const scene12Rev = document.getElementById('scene12Rev');
+  const kf1 = document.getElementById('kf1');
+  const kf2 = document.getElementById('kf2');
+  const kf3 = document.getElementById('kf3');
+  const revCard = document.getElementById('revCard');
+
+  const rays = document.getElementById('rays');
+  const leafWipe = document.getElementById('leafWipe');
+  const dustCtx = document.getElementById('dust').getContext('2d');
+
+  // Deterministic floating golden pollen motes
+  const motes = [];
+  for (let i = 0; i < 48; i++) {
+    const r1 = Math.abs((Math.sin(i * 127.1 + 31.7) * 43758.5453) % 1);
+    const r2 = Math.abs((Math.sin(i * 269.5 + 11.3) * 43758.5453) % 1);
+    const r3 = Math.abs((Math.sin(i * 419.2 + 7.9) * 43758.5453) % 1);
+    motes.push({
+      x: r1 * 1080, y: r2 * 1920, r: 2.0 + r3 * 4.4,
+      vx: 10 + r2 * 18, vy: -(16 + r1 * 26), ph: r3 * Math.PI * 2
+    });
+  }
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function easeOutCubic(x) { const p = clamp01(x); return 1 - Math.pow(1 - p, 3); }
+  function easeInOutSine(x) { const p = clamp01(x); return -(Math.cos(Math.PI * p) - 1) / 2; }
+  function easeInOutCubic(x) {
+    const p = clamp01(x);
+    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  }
+
+  window.__seekToTime = function(tRaw) {
+    const dur = TIMING.duration || 20.14;
+    const t = Math.max(0, Math.min(dur, Number(tRaw) || 0));
+
+    const s11Start = TIMING.s11.start;
+    const s11Split = TIMING.s11.split;
+    const s11End = TIMING.s11.end;
+    const s12Start = TIMING.s12.start;
+    const s12Split = TIMING.s12.split;
+    const s12End = TIMING.s12.end;
+
+    // -----------------------------------------
+    // SCENE 1: s11 (Highland sunrise -> B-Lite walk pose)
+    // -----------------------------------------
+    const s11Vis = t < s12Start + 0.30 ? 1 : 0;
+    const s11Out = clamp01((t - (s11End - 0.16)) / 0.32);
+    scene11.style.opacity = (s11Vis * (1 - s11Out)).toFixed(3);
+
+    const p11 = easeInOutSine((t - s11Start) / Math.max(0.1, s11End - s11Start));
+    // Smooth 1s tilt down from glowing morning sun to founders walking path
+    const s11Scale = 1.03 + 0.12 * p11;
+    const s11Y = 34 - 58 * p11;
+    const s11Tr = `translate3d(0, ${s11Y.toFixed(2)}px, 0) scale(${s11Scale.toFixed(4)})`;
+    s11a.style.transform = s11Tr;
+    s11b.style.transform = s11Tr;
+    // B-Lite pose swap at exact mid-sentence pause s11.split (4.01s)
+    s11b.style.opacity = clamp01((t - (s11Split - 0.10)) / 0.24).toFixed(3);
+
+    // Editorial stat card reveal
+    const cIn = easeOutCubic((t - 0.28) / 0.55);
+    const cOut = clamp01((t - (s11End - 0.45)) / 0.35);
+    s11Card.style.opacity = (cIn * (1 - cOut)).toFixed(3);
+    s11Card.style.transform = `translate3d(0, ${(18 * (1 - cIn)).toFixed(2)}px, 0) scale(${(0.96 + 0.04 * cIn).toFixed(4)})`;
+
+    const subIn = easeOutCubic((t - (s11Split - 0.05)) / 0.48);
+    s11Sub.style.opacity = subIn.toFixed(3);
+    s11Sub.style.maxHeight = `${(48 * subIn).toFixed(1)}px`;
+    s11Sub.style.marginTop = `${(subIn > 0.02 ? 2 * subIn : -8).toFixed(1)}px`;
+    s11Sub.style.overflow = 'hidden';
+    s11Sub.style.transform = `translate3d(0, ${(10 * (1 - subIn)).toFixed(2)}px, 0)`;
+
+    // -----------------------------------------
+    // SCENE 2A: s12 Two Extremes Split (9.09 -> 15.18s)
+    // -----------------------------------------
+    const s12In = clamp01((t - (s12Start - 0.16)) / 0.32);
+    const s12Visible = (t >= s12Start - 0.20 && t < s12Split + 0.30) ? s12In : 0;
+    scene12Ext.style.opacity = s12Visible.toFixed(3);
+
+    const pExt = easeInOutSine((t - s12Start) / Math.max(0.1, s12Split - s12Start));
+    s12ExtImg.style.transform = `translate3d(0, ${(-14 * pExt).toFixed(2)}px, 0) scale(${(1.0 + 0.055 * pExt).toFixed(4)})`;
+
+    const wIn = easeOutCubic((t - (s12Start + 1.55)) / 0.45);
+    lblWarm.style.opacity = wIn.toFixed(3);
+    lblWarm.style.transform = `translate3d(${(-24 * (1 - wIn)).toFixed(2)}px, 0, 0)`;
+
+    const colIn = easeOutCubic((t - (s12Start + 3.45)) / 0.45);
+    lblCold.style.opacity = colIn.toFixed(3);
+    lblCold.style.transform = `translate3d(${(24 * (1 - colIn)).toFixed(2)}px, 0, 0)`;
+
+    // -----------------------------------------
+    // SCENE 2B: s12_reveal (15.18 -> 20.14s, B-Lite 3-Pose Living Founders!)
+    // -----------------------------------------
+    // Crossfade gracefully through the diagonal sunrise light-sweep at s12.split (15.18s)
+    const revOn = easeInOutSine((t - (s12Split - 0.22)) / 0.48);
+    scene12Rev.style.opacity = revOn.toFixed(3);
+
+    const pRev = easeInOutSine((t - s12Split) / Math.max(0.1, s12End - s12Split));
+    const rTr = `translate3d(0, ${(-12 * pRev).toFixed(2)}px, 0) scale(${(1.0 + 0.065 * pRev).toFixed(4)})`;
+    kf1.style.transform = rTr;
+    kf2.style.transform = rTr;
+    kf3.style.transform = rTr;
+
+    // 3 living pose beats synced to "Every Half [KF1] chọn cách đứng vững [KF2 turn & smile!] rất khác. [KF3 settle]"
+    const oKf2 = clamp01((t - (s12Split + 1.25)) / 0.18);
+    const oKf3 = clamp01((t - (s12Split + 3.05)) / 0.20);
+    kf1.style.opacity = '1';
+    kf2.style.opacity = oKf2.toFixed(3);
+    kf3.style.opacity = oKf3.toFixed(3);
+
+    const rcIn = easeOutCubic((t - (s12Split + 0.30)) / 0.48);
+    revCard.style.opacity = rcIn.toFixed(3);
+    revCard.style.transform = `translate3d(0, ${(16 * (1 - rcIn)).toFixed(2)}px, 0)`;
+
+    // -----------------------------------------
+    // Foreground Coffee-Leaf Wipe sweeping RIGHT at exact s12.split (15.18s)
+    // -----------------------------------------
+    // Smooth golden optical light-leak sweep right across s12.split (15.18s)
+    const wDur = 0.72;
+    const wt = t - (s12Split - 0.36);
+    if (wt >= 0 && wt <= wDur) {
+      const wp = easeInOutCubic(wt / wDur);
+      const wx = -1500 + wp * 3000;
+      const wAlpha = Math.sin(Math.PI * wp);
+      leafWipe.style.transform = `translate3d(${wx.toFixed(1)}px, 0, 0)`;
+      leafWipe.style.opacity = (0.95 * wAlpha).toFixed(3);
+    } else {
+      leafWipe.style.opacity = '0';
+    }
+
+    // -----------------------------------------
+    // Volumetric God-rays (stronger in warm highland & founder reveal, muted in split tension)
+    // -----------------------------------------
+    const rayWeight = (t >= s12Start && t < s12Split) ? 0.16 : 0.72;
+    rays.style.opacity = (rayWeight * (0.82 + 0.18 * Math.sin(t * 1.4))).toFixed(3);
+    rays.style.transform = `translate3d(${(24 * Math.sin(t * 0.4)).toFixed(1)}px, 0, 0) rotate(${(-2 + 3.5 * Math.sin(t * 0.25)).toFixed(2)}deg)`;
+
+    // -----------------------------------------
+    // Floating golden pollen motes (canvas @ 24fps)
+    // -----------------------------------------
+    dustCtx.clearRect(0, 0, 1080, 1920);
+    const dustAlpha = (t >= s12Start && t < s12Split) ? 0.30 : 0.85;
+    for (const m of motes) {
+      const mx = (m.x + m.vx * t + 1080) % 1080;
+      const my = (m.y + m.vy * t + 3840) % 1920;
+      const tw = (0.42 + 0.58 * Math.sin(t * 2.6 + m.ph)) * dustAlpha;
+      const g = dustCtx.createRadialGradient(mx, my, 0, mx, my, m.r * 2.4);
+      g.addColorStop(0, `rgba(255,250,205,${(0.88 * tw).toFixed(3)})`);
+      g.addColorStop(0.5, `rgba(243,224,130,${(0.32 * tw).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(243,224,130,0)');
+      dustCtx.fillStyle = g;
+      dustCtx.beginPath();
+      dustCtx.arc(mx, my, m.r * 2.4, 0, Math.PI * 2);
+      dustCtx.fill();
+    }
+  };
+
+  window.__seekToTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "contractName": "shot-script-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-showcase",
+    "title": "Every Half — Guided Camera Showcase v2 (Option A Storytelling)",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "targetFps": 30,
+    "languageMode": "vi_en_bilingual",
+    "targetVoice": "Đức Trí",
+    "targetLufs": -16.0,
+    "styleReference": "/Users/apple/fnb-business-analyze/case-study/every-half/index.html",
+    "artStyle": "Warm Stone Editorial (#F6F6F3) + Multi-Layer Tactile MacBook 16:10 Guided Camera Showcase + Plum #6E58A0 accent + Original Watercolor Art"
+  },
+  "sourceStory": {
+    "formula": "SCQA",
+    "delegatedToShareYourThought": true,
+    "tone": "Conversational, investigative, warm Southern Vietnamese business storytelling (Đức Trí, VieNeu-TTS v3 Turbo) — connected via causal bridges (Vì / Nhưng / Hóa ra / Vậy) and ending with an Open Loop to drive LinkedIn clicks.",
+    "summary": "V2 hướng A (Điều tra ngược): mở bằng nghịch lý cà phê đặc sản 50.000 ₫ vẫn giữ lãi cửa hàng 15%, lần dấu vết từ hóa đơn thật sang mã thuế tăng hơn 3 lần, lật cú twist sữa yến mạch miễn phí còn rẻ hơn sữa tươi 3.500 ₫/ly, leo thang sang bài toán hòa vốn văn phòng tổng (35 quán → 47 quán lãi dương), rồi khép bằng Open Loop kéo click (tại sao có lãi vẫn gọi thêm 8 triệu USD & đặt cạnh Starbucks hụt ở đâu?)."
+  },
+  "logicAudit": {
+    "challengeStatement": "Mạch đọc v1 liệt kê ý rời rạc và trả lời hết thông tin nên không tạo được mạch cảm xúc tò mò khiến độc giả LinkedIn muốn bấm vào bài phân tích tương tác.",
+    "actionStatement": "Viết lại theo cấu trúc điều tra nhân quả (Vì → Nhưng → Hóa ra → Vậy), sửa chuẩn câu lật Hồi 2 theo yêu cầu người dùng ('đổi sữa yến mạch miễn phí'), đồng bộ nhịp ngắt silence_drop ngay trước cú lật và kết bằng hai câu hỏi mở (Series A 8 triệu USD & khoảng cách với Starbucks) kèm CTA hành động cụ thể.",
+    "challengeActionAligned": true,
+    "fabricatedDataCount": 0,
+    "notes": "100% số liệu đối chiếu từ index.html & app.js: giá neo 50.000 ₫, Store EBIT ~15,25% (14%–16%), tăng đơn 3,44× (mã thuế 23 ký tự), Oatside 6.200 ₫ vs Meiji 9.700 ₫ (−3.500 ₫/ly, −36%), hòa vốn HQ ~35 quán, 47 quán lãi +1,15 tỷ/th, Series A 8 triệu USD, Starbucks FY2024 Benchmark."
+  },
+  "empathyBeats": [
+    {
+      "shotId": "s41",
+      "purpose": "Open Loop + minh bạch phạm vi dữ liệu: đặt đúng 2 câu hỏi sắc đáng cho founder/investor kèm ghi chú nhỏ 'Mô hình ước tính độc lập từ dữ liệu công khai · Không phải BCTC kiểm toán'."
+    }
+  ],
+  "acts": [
+    {
+      "actId": "act1",
+      "title": "Hook & Hồi 1 — Nghịch lý giá 50k & lần dấu vết hóa đơn thật",
+      "timeRangeSec": "0.0 - 12.8",
+      "colorMood": "Warm Stone #F6F6F3 + giấy vàng hóa đơn #FFFCEE + điểm nhấn tím mận #6E58A0"
+    },
+    {
+      "actId": "act2",
+      "title": "Hồi 2 — Cú lật kín: đổi sữa yến mạch miễn phí lại rẻ hơn",
+      "timeRangeSec": "12.8 - 20.8",
+      "colorMood": "Warm Stone #F6F6F3 + bảng màu dữ liệu Sunburst (#F5BA84 / #5BB6D2 / #8DC665)"
+    },
+    {
+      "actId": "act3",
+      "title": "Hồi 3 — Bài toán bộ máy tổng: vượt 35 quán mới hòa vốn",
+      "timeRangeSec": "20.8 - 28.8",
+      "colorMood": "Warm Stone #F6F6F3 + 5 cụm màu mặt bằng + slider quy mô"
+    },
+    {
+      "actId": "act4",
+      "title": "Outro — Open Loop $8M & Starbucks Benchmark CTA",
+      "timeRangeSec": "28.8 - 37.0",
+      "colorMood": "Warm Stone #F6F6F3 + toàn cảnh MacBook phẳng + CTA tương tác"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s11",
+      "actId": "act1",
+      "beatRole": "hook_paradox",
+      "estimatedSec": 6.2,
+      "displayText": "Cà phê đặc sản 50.000 ₫ · Lãi cửa hàng ~15%",
+      "ttsText": "Một ly cà phê đặc sản năm mươi nghìn, mà Every Half vẫn giữ lãi cửa hàng mười lăm phần trăm — nghe có vẻ ngược đời.",
+      "ttsStyle": "Calm, intriguing investigative tone (Đức Trí). Pronounce 'Every Half' cleanly in natural English; pause ~300ms at the em-dash before 'nghe có vẻ ngược đời'.",
+      "audioCue": "tension_pulse",
+      "visualIntent": "MacBook 16:10 opens at tactile 3/4 tilt on warm stone #F6F6F3 background with top-left soft light, settles flat. Hero headline + Modbar watercolor scroll down smoothly to reveal TL;DR KPI strip (47 quán, ~15,25%, +1,15 tỷ/th).",
+      "proofFacts": [
+        "Khung giá 50.000–85.000 ₫ (index.html Hero)",
+        "Store EBIT ước tính ~15,25% (khớp dải 14%–16% DSG công bố)"
+      ]
+    },
+    {
+      "shotId": "s12",
+      "actId": "act1",
+      "beatRole": "act1_receipts_clue",
+      "estimatedSec": 6.6,
+      "displayText": "Sala #120244 → M1-26-LY0RV-00000108665 (×3,44)",
+      "ttsText": "Vì họ không công bố sổ sách, mình lần thử từ hóa đơn thật: và mã thuế cho thấy lượng đơn đã tăng hơn ba lần chỉ sau một năm.",
+      "ttsStyle": "Conversational detective rhythm. Gentle landing on 'từ hóa đơn thật', slight lift on 'hơn ba lần chỉ sau một năm'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Zoom 1.88× into Act 1 yellow receipt card (#FFFCEE). Cursor with plum #6E58A0 focus ring highlights Sala #120244, clicks tab 'HĐ điện tử Ngọc Hà', highlights 23-char tax code M1-26-LY0RV-00000108665, dark toast pops ×3,44.",
+      "proofFacts": [
+        "Every Half là doanh nghiệp tư nhân chưa niêm yết (index.html Disclaimer & Method)",
+        "Bill Sala #120244 và HĐĐT Ngọc Hà M1-26-LY0RV-00000108665 cho nhịp đơn 1.054 → 3.622 đơn/ngày (3,44 lần)"
+      ]
+    },
+    {
+      "shotId": "s21",
+      "actId": "act2",
+      "beatRole": "act2_hidden_twist_oatmilk",
+      "estimatedSec": 8.0,
+      "displayText": "Oatside 6.200 ₫ vs Meiji 9.700 ₫ (−3.500 ₫/ly) · Office Lobby 20,5%",
+      "ttsText": "Nhưng bán đông thôi chưa đủ. Bí mật nằm ở những cú lật rất kín — đổi sữa yến mạch miễn phí, hóa ra còn rẻ hơn sữa tươi ba nghìn rưỡi mỗi ly.",
+      "ttsStyle": "Silence drop before the reveal; natural thoughtful pause after 'chưa đủ.' and at the em-dash. Land 'ba nghìn rưỡi mỗi ly' with restrained 'aha' warmth; leave tail for Mad-Libs click SFX.",
+      "audioCue": "silence_drop",
+      "visualIntent": "Zoom 1.86×–1.94× into Act 2: Sunburst 15,3% during setup -> cut to Oat Milk bars (Meiji 9.700 ₫ vs Oatside 6.200 ₫ −36%, tiết kiệm 3.500 ₫/ly) right at the em-dash split -> final 1.2s cursor switches Mad-Libs to Office Lobby showing 20,5% with click SFX.",
+      "proofFacts": [
+        "Meiji 180 ml: 9.700 ₫ vs Oatside Barista 180 ml: 6.200 ₫ (−36%, tiết kiệm 3.500 ₫/ly)",
+        "Office Lobby Store EBIT ước tính 20,5% (đóng cửa 18:00)"
+      ]
+    },
+    {
+      "shotId": "s31",
+      "actId": "act3",
+      "beatRole": "act3_hq_breakeven_slider",
+      "estimatedSec": 8.0,
+      "displayText": "14 quán −1,40 tỷ · 35 quán hòa vốn HQ · 47 quán +1,15 tỷ · 80 quán +3,26 tỷ",
+      "ttsText": "Còn điều khó hơn mới là nuôi bộ máy tổng: phải vượt ba mươi lăm quán mới hòa vốn, và ở bốn mươi bảy quán họ bắt đầu lãi dương mỗi tháng.",
+      "ttsStyle": "Confident rising momentum synchronized to the 47-store morph and Operating Leverage slider drag (14 -> 47 -> 80). Clear cadence at colon and comma.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Zoom 1.86× into Act 3: 47 squares morph smoothly in diagonal wave into 5 color clusters -> slider sweeps 14 (−1,40 tỷ/th) -> 35 (+0,07 tỷ/th) -> pauses cleanly at 47 (+1,15 tỷ/th) -> finishes at 80 (+3,26 tỷ/th).",
+      "proofFacts": [
+        "app.js slider formula: n=14 → −1,40 tỷ/th; n=35 → +0,07 tỷ/th; n=47 → +1,15 tỷ/th; n=80 → +3,26 tỷ/th"
+      ]
+    },
+    {
+      "shotId": "s41",
+      "actId": "act4",
+      "beatRole": "outro_open_loop_cta",
+      "estimatedSec": 8.2,
+      "displayText": "Tự kéo mô hình & so với Starbucks tại link dưới",
+      "ttsText": "Vậy đã có lãi rồi, sao họ vẫn gọi thêm tám triệu đô — và đặt cạnh Starbucks thì hụt ở đâu? Bấm link dưới để tự kéo số liệu kiểm chứng nhé.",
+      "ttsStyle": "Genuine curiosity on both open-loop questions ('tám triệu đô', 'Starbucks thì hụt ở đâu?'); warm friendly invitation on final CTA sentence. Check English pronunciation of 'Starbucks' and 'link' in vo-check.mp3.",
+      "audioCue": "clean_resolve",
+      "visualIntent": "Linger across the Starbucks FY2024 Benchmark table highlighting the G&A (10,2% vs 7,0%) and EBIT (5,2% vs 15,0%) gap as camera zooms out smoothly to full MacBook + CTA pill 'Tự kéo mô hình & so với Starbucks tại link dưới' + transparent model disclaimer footnote.",
+      "proofFacts": [
+        "Vòng Series A 8 triệu USD (tháng 7/2026, index.html)",
+        "Bảng so sánh Starbucks Form 10-K FY2024 (index.html Act 6)",
+        "Disclaimer: Mô hình ước tính độc lập từ dữ liệu công khai · Không phải BCTC kiểm toán"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Option A — Motion Picture-Book (2.5D Parallax)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 720px; height: 1280px; overflow: hidden;
+    background: #132A2B;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  }
+  #stage {
+    position: relative; width: 720px; height: 1280px; overflow: hidden;
+    background: #132A2B;
+  }
+  /* Layer 1: Highland gouache background (smooth 1s / 24fps parallax pan + push-in) */
+  #bg {
+    position: absolute;
+    left: -54px; top: -110px;
+    width: 828px; height: 1500px;
+    object-fit: cover;
+    transform-origin: 50% 45%;
+    will-change: transform;
+  }
+  /* Layer 2: Soft atmospheric god-rays */
+  #rays {
+    position: absolute; inset: -160px;
+    pointer-events: none;
+    background:
+      linear-gradient(128deg, rgba(243,240,135,0) 10%, rgba(243,240,135,0.22) 22%, rgba(243,240,135,0) 32%),
+      linear-gradient(124deg, rgba(255,232,175,0) 36%, rgba(255,232,175,0.20) 46%, rgba(255,232,175,0) 56%),
+      linear-gradient(132deg, rgba(212,232,214,0) 58%, rgba(212,232,214,0.16) 68%, rgba(212,232,214,0) 78%);
+    mix-blend-mode: screen;
+    transform-origin: 18% 12%;
+    will-change: transform, opacity;
+  }
+  /* Layer 3: Subtle halftone bokeh orbs (Harry & David visual DNA) */
+  .bokeh {
+    position: absolute; border-radius: 50%;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255,250,214,0.55) 1.6px, transparent 1.7px);
+    background-size: 7px 7px;
+    opacity: 0.34;
+    mix-blend-mode: screen;
+  }
+  /* Layer 4: Foreground founders cutout (3s / 8fps stepped breathing & micro-sway!) */
+  #foundersWrap {
+    position: absolute;
+    left: 16px; bottom: -22px;
+    width: 688px; height: 1024px;
+    transform-origin: 50% 96%;
+    will-change: transform;
+  }
+  #founders {
+    width: 100%; height: 100%;
+    object-fit: contain; object-position: bottom center;
+    filter: drop-shadow(0 18px 28px rgba(19, 42, 43, 0.35));
+  }
+  /* Subtle warm sunlight rim veil connecting cutout harmoniously to BG */
+  #warmVeil {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(243, 240, 135, 0.18), transparent 46%),
+      linear-gradient(180deg, rgba(126,98,173,0.10) 0%, rgba(0,0,0,0) 28%, rgba(19,42,43,0.28) 100%);
+    mix-blend-mode: soft-light;
+  }
+  /* Layer 5: Foreground dappled leaf silhouette sweeping subtly at left corner */
+  #fgLeaf {
+    position: absolute; left: -60px; bottom: -30px; width: 220px; height: 220px;
+    pointer-events: none; opacity: 0.85;
+    transform-origin: 0% 100%;
+  }
+  /* Layer 6: Canvas golden pollen motes (24fps) */
+  #dust {
+    position: absolute; inset: 0; width: 720px; height: 1280px;
+    pointer-events: none;
+  }
+  /* Fine paper grain texture overlay (no moire rings) */
+  #grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    mix-blend-mode: multiply;
+  }
+  /* Real transparent Every Half watermark mark (Harry & David bottom-right placement) */
+  #watermark {
+    position: absolute; right: 28px; bottom: 28px;
+    width: 68px; height: auto; opacity: 0.92;
+    filter: drop-shadow(0 2px 8px rgba(19,42,43,0.45));
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" src="../assets/photos/s12_bg_highland_9x16.jpg" alt="" />
+  <div id="rays"></div>
+  <div id="bokeh1" class="bokeh" style="width:140px;height:140px;left:54px;top:310px;"></div>
+  <div id="bokeh2" class="bokeh" style="width:96px;height:96px;right:78px;top:430px;"></div>
+  <div id="bokeh3" class="bokeh" style="width:68px;height:68px;left:430px;top:240px;"></div>
+  <div id="foundersWrap">
+    <img id="founders" src="../assets/cutouts/s12_founders_cutout.png" alt="" />
+  </div>
+  <div id="warmVeil"></div>
+  <svg id="fgLeaf" viewBox="0 0 220 220" fill="none">
+    <path d="M-20 230 C30 170 60 110 135 55 C95 110 75 150 55 215 Z" fill="#132A2B" />
+    <path d="M-10 190 C25 145 75 128 122 128 C78 158 38 180 -5 215 Z" fill="#1B3A36" />
+    <path d="M18 145 C42 98 64 62 96 22 C84 74 68 118 44 162 Z" fill="#254D4B" />
+  </svg>
+  <canvas id="dust" width="720" height="1280"></canvas>
+  <div id="grain"></div>
+  <img id="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+</div>
+<script>
+  const DURATION = 5.0;
+  const bg = document.getElementById('bg');
+  const rays = document.getElementById('rays');
+  const b1 = document.getElementById('bokeh1');
+  const b2 = document.getElementById('bokeh2');
+  const b3 = document.getElementById('bokeh3');
+  const fw = document.getElementById('foundersWrap');
+  const fgLeaf = document.getElementById('fgLeaf');
+  const canvas = document.getElementById('dust');
+  const ctx = canvas.getContext('2d');
+
+  // Deterministic dust motes seed
+  const motes = [];
+  for (let i = 0; i < 42; i++) {
+    const s = Math.sin(i * 127.1 + 31.7) * 43758.5453;
+    const r1 = s - Math.floor(s);
+    const s2 = Math.sin(i * 269.5 + 11.3) * 43758.5453;
+    const r2 = s2 - Math.floor(s2);
+    const s3 = Math.sin(i * 419.2 + 7.9) * 43758.5453;
+    const r3 = s3 - Math.floor(s3);
+    motes.push({
+      x: r1 * 720,
+      y: r2 * 1280,
+      r: 1.4 + r3 * 3.2,
+      vx: 8 + r2 * 14,
+      vy: -(12 + r1 * 22),
+      ph: r3 * Math.PI * 2
+    });
+  }
+
+  function easeInOutSine(p) { return -(Math.cos(Math.PI * p) - 1) / 2; }
+
+  window.__seekToTime = function(tRaw) {
+    const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
+    const p = t / DURATION;
+    const e = easeInOutSine(p);
+
+    // 1s (24fps) smooth camera pan + slow zoom on BG
+    const bgScale = 1.0 + 0.08 * e;
+    const bgY = -28 * e;
+    const bgX = 14 * e - 7;
+    bg.style.transform = `translate3d(${bgX.toFixed(2)}px, ${bgY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
+
+    // God-rays gentle sweep (24fps)
+    const rayShift = 22 * Math.sin(p * Math.PI);
+    rays.style.transform = `translate3d(${rayShift.toFixed(2)}px, 0, 0) rotate(${(-2 + 4 * e).toFixed(2)}deg)`;
+    rays.style.opacity = (0.78 + 0.22 * Math.sin(t * 1.6)).toFixed(3);
+
+    // Halftone bokeh parallax drift
+    b1.style.transform = `translate3d(${(20 * e).toFixed(1)}px, ${(-16 * e).toFixed(1)}px, 0)`;
+    b2.style.transform = `translate3d(${(-18 * e).toFixed(1)}px, ${(-12 * e).toFixed(1)}px, 0)`;
+    b3.style.transform = `translate3d(${(12 * e).toFixed(1)}px, ${(10 * e).toFixed(1)}px, 0)`;
+
+    // 3s (8fps) stepped cutout motion for Harry & David hybrid feel!
+    // NOTE: face/eyes/hands/lip-sync DO NOT actually animate — only layer translate/scale/rotate.
+    const tStep = Math.floor(t * 8) / 8;
+    const pStep = tStep / DURATION;
+    const eStep = easeInOutSine(pStep);
+    const breath = Math.sin(tStep * Math.PI * 1.1) * 0.008;
+    const fScale = 1.0 + 0.045 * eStep + breath;
+    const fY = 24 - 16 * eStep + Math.sin(tStep * 2.2) * 3.5;
+    const fX = -8 * eStep + 4;
+    const fRot = Math.sin(tStep * 1.4) * 0.65;
+    fw.style.transform = `translate3d(${fX.toFixed(2)}px, ${fY.toFixed(2)}px, 0) scale(${fScale.toFixed(4)}) rotate(${fRot.toFixed(2)}deg)`;
+
+    // Foreground leaf stronger parallax (depth cue!)
+    fgLeaf.style.transform = `translate3d(${(-36 * e).toFixed(1)}px, ${(18 * e).toFixed(1)}px, 0) rotate(${(6 * Math.sin(t * 1.1)).toFixed(2)}deg) scale(${(1.0 + 0.06 * e).toFixed(3)})`;
+
+    // Floating golden pollen motes (24fps)
+    ctx.clearRect(0, 0, 720, 1280);
+    for (const m of motes) {
+      const mx = (m.x + m.vx * t + 720) % 720;
+      const my = (m.y + m.vy * t + 1280 * 2) % 1280;
+      const tw = 0.45 + 0.55 * Math.sin(t * 2.8 + m.ph);
+      const grad = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 2.4);
+      grad.addColorStop(0, `rgba(255, 250, 200, ${(0.85 * tw).toFixed(3)})`);
+      grad.addColorStop(0.5, `rgba(243, 224, 130, ${(0.35 * tw).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(243, 224, 130, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(mx, my, m.r * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+
+  window.__seekToTime(0);
+</script>
+</body>
+</html>

@@ -95,9 +95,9 @@ if (errors.length === 0) {
       }
     }
 
-    // HG-03: Gemini Bodi lock + 1.0x default master
-    if (cfg.voiceEngine !== 'gemini-api-tts' || (cfg.voiceName !== 'Bodi' && !cfg.voiceOverrideApproved)) {
-      fail('HG-03', 'pipelineConfig must lock voiceEngine="gemini-api-tts" and voiceName="Bodi"');
+    // HG-03: VieNeu-TTS Đức Trí lock + 1.0x default master
+    if (cfg.voiceEngine !== 'vieneu-tts' || (cfg.voiceName !== 'Đức Trí' && !cfg.voiceOverrideApproved)) {
+      fail('HG-03', 'pipelineConfig must lock voiceEngine="vieneu-tts" and voiceName="Đức Trí" (unless voiceOverrideApproved=true)');
     }
     if (cfg.defaultSpeed !== 1.0) {
       fail('HG-03', `pipelineConfig.defaultSpeed must remain 1.0 (got ${cfg.defaultSpeed})`);
@@ -127,7 +127,7 @@ if (errors.length === 0) {
         '--manifest', resolveP(sm.stage3StoryboardManifest),
         '--check-files',
       ]);
-      runValidator('Stage 4 (video-bodi-voice-score)', 'video-bodi-voice-score/scripts/verify_bodi_audio.mjs', [
+      runValidator('Stage 4 (video-voice-score)', 'video-voice-score/scripts/verify_voice_audio.mjs', [
         '--manifest', resolveP(sm.stage4AudioManifest),
         '--check-files',
       ]);

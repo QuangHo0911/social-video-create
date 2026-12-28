@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "contractName": "motion-render-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-showcase",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "productDesignerActivated": true
+  },
+  "sources": {
+    "htmlPath": "full-video.html",
+    "audioWavPath": "../audio/full-audio.wav",
+    "timingJsonPath": "../audio/full_timing.json"
+  },
+  "outputs": [
+    {
+      "variantId": "master_v2_1.0x",
+      "speed": 1.0,
+      "mp4Path": "every-half-showcase-full.mp4",
+      "contactSheetPath": "every-half-showcase-full-contact-sheet.png",
+      "durationSec": 53.555,
+      "sizeMB": 12.81,
+      "integratedLufs": -16.2
+    },
+    {
+      "variantId": "linkedin_v2_1.2x",
+      "speed": 1.2,
+      "mp4Path": "every-half-showcase-full-x1.2.mp4",
+      "contactSheetPath": "every-half-showcase-full-x1.2-contact-sheet.png",
+      "durationSec": 44.639,
+      "sizeMB": 11.04,
+      "integratedLufs": -16.4
+    }
+  ],
+  "qaEvidence": {
+    "spotCheckPaths": [
+      "spotchecks/every-half-showcase-full-spot1.png",
+      "spotchecks/every-half-showcase-full-spot2.png",
+      "spotchecks/every-half-showcase-full-spot3.png",
+      "spotchecks/every-half-showcase-full-spot4.png",
+      "spotchecks/every-half-showcase-full-spot5.png",
+      "spotchecks/every-half-showcase-full-spot6.png"
+    ],
+    "pixelQaPassed": true,
+    "notes": "v2 Option A storytelling (with user's exact s21 edit): inspected both 16-frame contact sheets and full-res Retina spot-checks via read_file. Zero decode errors, zero bezel/prose edge slivers, crisp Oatside bar synced to voice, Mad-Libs Office Lobby 20,5%, 47-square morph into 5 clusters, slider 14->47->80, plum highlight on Starbucks G&A & EBIT rows during open-loop question, CTA pill 'Tự kéo mô hình & so với Starbucks tại link dưới' + disclaimer."
+  }
+}

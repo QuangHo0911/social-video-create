@@ -70,8 +70,8 @@ if (errors.length === 0) {
     if (!meta.slug || !ALLOWED_ASPECTS.has(meta.aspectRatio) || !ALLOWED_LANGS.has(meta.languageMode)) {
       fail('HG-01', 'meta missing valid slug, aspectRatio, or languageMode');
     }
-    if (meta.targetVoice !== 'Bodi' && !meta.voiceOverrideApproved) {
-      fail('HG-01', 'meta.targetVoice must be "Bodi" (unless voiceOverrideApproved=true)');
+    if (meta.targetVoice !== 'Đức Trí' && !meta.voiceOverrideApproved) {
+      fail('HG-01', 'meta.targetVoice must be "Đức Trí" (unless voiceOverrideApproved=true)');
     }
     if (PLACEHOLDER_RE.test(JSON.stringify(data)) || PLACEHOLDER_RE.test(md)) {
       fail('HG-01', 'Placeholder text (TBD/TODO/[figure]) detected in script or markdown');
@@ -98,7 +98,7 @@ if (errors.length === 0) {
       fail('HG-03', 'logicAudit.fabricatedDataCount must be 0');
     }
 
-    // HG-04: Dual displayText vs Bodi ttsText + ttsStyle + acronym check
+    // HG-04: Dual displayText vs VieNeu-TTS Đức Trí ttsText + ttsStyle + acronym check
     const isBilingual = meta.languageMode === 'vi_en_bilingual';
     for (const s of shots) {
       if (!s.displayText || !s.ttsText || !s.ttsStyle) {
@@ -109,7 +109,7 @@ if (errors.length === 0) {
       }
       if (isBilingual && s.ttsText && BARE_ACRONYM_RE.test(s.ttsText)) {
         const m = s.ttsText.match(BARE_ACRONYM_RE);
-        fail('HG-04', `Shot ${s.shotId} has un-dotted acronym "${m[0]}" in ttsText — use dotted form (e.g. A.I., Q.C., S.L.A.) for Gemini Bodi`);
+        fail('HG-04', `Shot ${s.shotId} has un-dotted acronym "${m[0]}" in ttsText — use dotted form (e.g. A.I., Q.C., S.L.A.) for VieNeu-TTS Đức Trí`);
       }
       if (isBilingual && s.ttsText && /\d+%/.test(s.ttsText)) {
         fail('HG-04', `Shot ${s.shotId} uses raw "%" in Vietnamese ttsText — spell out "phần trăm"`);

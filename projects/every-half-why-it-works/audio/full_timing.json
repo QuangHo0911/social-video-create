@@ -1,0 +1,195 @@
+{
+  "voice": "Đức Trí (VieNeu-TTS v3 Turbo)",
+  "scope": "full",
+  "duration": 156.0,
+  "shots": {
+    "s11": {
+      "start": 0.0,
+      "vo": 0.22,
+      "split": 6.09,
+      "audioCue": "warm_reveal",
+      "end": 11.964
+    },
+    "s12": {
+      "start": 11.964,
+      "vo": 12.104,
+      "split": 18.994,
+      "audioCue": "tension_pulse",
+      "end": 22.405
+    },
+    "s21": {
+      "start": 22.405,
+      "vo": 22.545,
+      "split": 27.835,
+      "audioCue": "steady_groove",
+      "end": 35.045
+    },
+    "s22": {
+      "start": 35.045,
+      "vo": 35.185,
+      "split": 42.785,
+      "audioCue": "warm_reveal",
+      "end": 46.252
+    },
+    "s23": {
+      "start": 46.252,
+      "vo": 46.392,
+      "split": 54.752,
+      "audioCue": "steady_groove",
+      "end": 58.344
+    },
+    "s31": {
+      "start": 58.344,
+      "vo": 58.484,
+      "split": 61.534,
+      "audioCue": "steady_groove",
+      "end": 68.604
+    },
+    "s32": {
+      "start": 68.604,
+      "vo": 68.744,
+      "split": 74.944,
+      "audioCue": "warm_reveal",
+      "end": 81.981
+    },
+    "s33": {
+      "start": 81.981,
+      "vo": 82.161,
+      "split": 86.181,
+      "audioCue": "empathy_stillness",
+      "end": 91.948
+    },
+    "s41": {
+      "start": 91.948,
+      "vo": 92.088,
+      "split": 98.928,
+      "audioCue": "warm_reveal",
+      "end": 105.371
+    },
+    "s42": {
+      "start": 105.371,
+      "vo": 105.511,
+      "split": 109.641,
+      "audioCue": "steady_groove",
+      "end": 118.841
+    },
+    "s43": {
+      "start": 118.841,
+      "vo": 118.981,
+      "split": 123.601,
+      "audioCue": "contrast_cut",
+      "end": 131.354
+    },
+    "s44": {
+      "start": 131.354,
+      "vo": 131.534,
+      "split": 138.304,
+      "audioCue": "silence_drop",
+      "silence": 131.774,
+      "click": 141.433,
+      "end": 142.203
+    },
+    "s45": {
+      "start": 142.203,
+      "vo": 142.343,
+      "split": 149.323,
+      "audioCue": "clean_resolve",
+      "endcard": 153.8,
+      "end": 156.0
+    }
+  },
+  "s11": {
+    "start": 0.0,
+    "vo": 0.22,
+    "split": 6.09,
+    "audioCue": "warm_reveal",
+    "end": 11.964
+  },
+  "s12": {
+    "start": 11.964,
+    "vo": 12.104,
+    "split": 18.994,
+    "audioCue": "tension_pulse",
+    "end": 22.405
+  },
+  "s21": {
+    "start": 22.405,
+    "vo": 22.545,
+    "split": 27.835,
+    "audioCue": "steady_groove",
+    "end": 35.045
+  },
+  "s22": {
+    "start": 35.045,
+    "vo": 35.185,
+    "split": 42.785,
+    "audioCue": "warm_reveal",
+    "end": 46.252
+  },
+  "s23": {
+    "start": 46.252,
+    "vo": 46.392,
+    "split": 54.752,
+    "audioCue": "steady_groove",
+    "end": 58.344
+  },
+  "s31": {
+    "start": 58.344,
+    "vo": 58.484,
+    "split": 61.534,
+    "audioCue": "steady_groove",
+    "end": 68.604
+  },
+  "s32": {
+    "start": 68.604,
+    "vo": 68.744,
+    "split": 74.944,
+    "audioCue": "warm_reveal",
+    "end": 81.981
+  },
+  "s33": {
+    "start": 81.981,
+    "vo": 82.161,
+    "split": 86.181,
+    "audioCue": "empathy_stillness",
+    "end": 91.948
+  },
+  "s41": {
+    "start": 91.948,
+    "vo": 92.088,
+    "split": 98.928,
+    "audioCue": "warm_reveal",
+    "end": 105.371
+  },
+  "s42": {
+    "start": 105.371,
+    "vo": 105.511,
+    "split": 109.641,
+    "audioCue": "steady_groove",
+    "end": 118.841
+  },
+  "s43": {
+    "start": 118.841,
+    "vo": 118.981,
+    "split": 123.601,
+    "audioCue": "contrast_cut",
+    "end": 131.354
+  },
+  "s44": {
+    "start": 131.354,
+    "vo": 131.534,
+    "split": 138.304,
+    "audioCue": "silence_drop",
+    "silence": 131.774,
+    "click": 141.433,
+    "end": 142.203
+  },
+  "s45": {
+    "start": 142.203,
+    "vo": 142.343,
+    "split": 149.323,
+    "audioCue": "clean_resolve",
+    "endcard": 153.8,
+    "end": 156.0
+  }
+}

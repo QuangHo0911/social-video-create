@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "contractName": "video-pipeline-run-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-story",
+    "projectDir": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-story",
+    "aspectRatio": "9:16"
+  },
+  "pipelineConfig": {
+    "mode": "act1_proof_first",
+    "approvalMode": "human_gate",
+    "voiceEngine": "vieneu-tts",
+    "voiceName": "Đức Trí",
+    "defaultSpeed": 1.0,
+    "speedVariants": [1.25]
+  },
+  "reusedSkills": {
+    "shareYourThought": true,
+    "productDesigner": true
+  },
+  "stageManifests": {
+    "stage1ScriptJson": "docs/story-script.json",
+    "stage1ScriptMd": "docs/story-script.md",
+    "stage2AssetsManifest": "assets/visual-assets.manifest.json",
+    "stage3StoryboardManifest": "storyboards/storyboard.manifest.json",
+    "stage4AudioManifest": "audio/audio.manifest.json",
+    "stage5RenderManifest": "renders/render.manifest.json"
+  },
+  "humanGateApprovals": {
+    "hum01Script": { "approved": true, "note": "User approved CAR script (4 Acts, 11 shots) with exact edits to s12, s23a/b, s41." },
+    "hum02Assets": { "approved": true, "note": "User supplied Every Half EV HA logo + founders photo ref and selected B-Lite mode." },
+    "hum03Storyboard": { "approved": true, "note": "User approved Act 1 proof and expanded to Act 2-4." },
+    "hum04Audio": { "approved": true, "note": "User approved VieNeu-TTS Đức Trí as the default voice and removed Bodi. Full 11-shot vo-check.mp3 and final-ductri-x1.25-check.mp3 audited via read_file." },
+    "hum05Final": { "approved": true, "note": "User approved Đức Trí 1.25x release MP4 (renamed to renders/every-half-story.mp4)." }
+  },
+  "handoffReadiness": {
+    "readyToPublish": true,
+    "deliverables": [
+      "renders/every-half-story.mp4",
+      "renders/full-contact-sheet.png",
+      "renders/full-video.html",
+      "audio/full-audio.wav",
+      "audio/vo-check.mp3",
+      "audio/full_timing.json",
+      "storyboards/act1-board.png",
+      "storyboards/act2-board.png",
+      "storyboards/act3-board.png",
+      "storyboards/act4-board.png"
+    ]
+  }
+}

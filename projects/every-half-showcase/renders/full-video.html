@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Half — Guided Camera Showcase (Deterministic 30fps Engine)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F6F6F3;
+      --ink: #1A1A1A;
+      --ink-muted: #5C5954;
+      --plum: #6E58A0;
+      --plum-soft: rgba(110, 88, 160, 0.16);
+      --border-greige: #D5D2CB;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--canvas);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.preview-mode {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141416;
+    }
+
+    .stage-root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(1250px 880px at 14% 8%, rgba(255, 255, 255, 0.94) 0%, rgba(246, 246, 243, 0.35) 52%, rgba(230, 226, 219, 0.56) 100%),
+        var(--canvas);
+      perspective: 2200px;
+    }
+
+    /* Subtle architectural dot grain on warm stone backdrop */
+    .stage-root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(26, 26, 26, 0.032) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Soft ambient light pool from top-left */
+    .light-pool {
+      position: absolute;
+      top: -220px;
+      left: -240px;
+      width: 1200px;
+      height: 900px;
+      background: radial-gradient(ellipse at center, rgba(255, 252, 244, 0.72) 0%, rgba(255, 252, 244, 0) 70%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Guided camera world wrapper centered at (960, 540) */
+    .camera-world {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .macbook-rig {
+      position: relative;
+      width: 1488px; /* 1440 screen + 24 bezel/lid each side */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: center center;
+      transform-style: preserve-3d;
+    }
+
+    /* Multi-layer tactile shadow grounded beneath MacBook */
+    .macbook-shadow {
+      position: absolute;
+      bottom: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1460px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(28, 24, 18, 0.24) 0%, rgba(28, 24, 18, 0.10) 42%, rgba(28, 24, 18, 0) 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .macbook-lid {
+      width: 1488px;
+      padding: 13px 13px 14px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ECEBE7 0%, #DBD9D3 100%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        0 0 0 1px rgba(26, 26, 26, 0.13),
+        0 2px 6px rgba(26, 26, 26, 0.06),
+        0 20px 44px -12px rgba(32, 28, 22, 0.17),
+        0 52px 104px -26px rgba(32, 28, 22, 0.22);
+    }
+
+    .macbook-bezel {
+      position: relative;
+      background: #141416;
+      border-radius: 15px;
+      padding: 10px 10px 12px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+
+    .macbook-camera {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2C2C33;
+      margin: 0 auto 7px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .browser-window {
+      width: 1440px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F9F9F9;
+      border: 1px solid rgba(0, 0, 0, 0.28);
+    }
+
+    .browser-chrome {
+      height: 38px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #F6F6F4 0%, #ECEBE6 100%);
+      border-bottom: 1px solid #D5D2CB;
+    }
+
+    .macos-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .macos-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2);
+    }
+    .macos-dot--r { background: #FF5F57; }
+    .macos-dot--y { background: #FEBC2E; }
+    .macos-dot--g { background: #28C840; }
+
+    .browser-omnibox {
+      flex: 1;
+      max-width: 580px;
+      margin: 0 auto;
+      height: 24px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(26, 26, 26, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #55524D;
+      letter-spacing: 0.01em;
+    }
+
+    .browser-chrome-spacer {
+      width: 52px;
+      display: flex;
+      justify-content: flex-end;
+      color: #78746C;
+    }
+
+    /* Native 1440×900 16:10 MacBook browser viewport */
+    .browser-viewport {
+      position: relative;
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+      background: #F9F9F9;
+    }
+
+    #site-frame {
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      display: block;
+      background: #F9F9F9;
+    }
+
+    /* Overlay coordinate layer locked 1:1 to 1440×900 iframe viewport */
+    .viewport-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    /* Plum highlight halo for key proof artifacts (#120244, MCCQT, 20.5%, EBIT) */
+    .hl-box {
+      position: absolute;
+      border-radius: 6px;
+      border: 2.5px solid var(--plum);
+      background: rgba(110, 88, 160, 0.11);
+      box-shadow: 0 0 0 4px rgba(110, 88, 160, 0.14), 0 6px 18px rgba(110, 88, 160, 0.22);
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    /* Deterministic click ripple ring */
+    .click-ripple {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid var(--plum);
+      background: rgba(110, 88, 160, 0.18);
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+    }
+
+    /* Crisp macOS vector pointer */
+    .virtual-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      z-index: 30;
+    }
+
+    .cursor-ring {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--plum);
+      background: rgba(110, 88, 160, 0.13);
+      transform: translate(-50%, -50%);
+      opacity: 0.92;
+    }
+
+    .cursor-arrow {
+      position: absolute;
+      left: -3px;
+      top: -2px;
+      width: 26px;
+      height: 26px;
+      filter: drop-shadow(0 2.5px 5px rgba(0, 0, 0, 0.28));
+      transform-origin: 3px 2px;
+    }
+
+    .macbook-base {
+      position: relative;
+      width: 1612px;
+      height: 20px;
+      margin-top: -2px;
+      border-radius: 2px 2px 15px 15px;
+      background: linear-gradient(180deg, #E3E2DD 0%, #C9C7C0 58%, #A8A59D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 4px 12px rgba(26, 26, 26, 0.16),
+        0 24px 52px -14px rgba(32, 28, 22, 0.24);
+    }
+
+    .macbook-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 184px;
+      height: 7px;
+      border-radius: 0 0 9px 9px;
+      background: #B4B1A9;
+    }
+
+    /* Screen-space minimalist chapter pill */
+    .chapter-pill {
+      position: absolute;
+      top: 28px;
+      left: 36px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 17px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(26, 26, 26, 0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 8px rgba(26, 26, 26, 0.04), 0 10px 24px -8px rgba(26, 26, 26, 0.10);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .chapter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--plum);
+      box-shadow: 0 0 0 3px rgba(110, 88, 160, 0.18);
+    }
+
+    /* Screen-space subtle metric callout pill (e.g., slider milestone badge) */
+    .metric-toast {
+      position: absolute;
+      top: 28px;
+      right: 36px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(26, 26, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.30);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .metric-toast__accent {
+      color: #D2C3F6;
+    }
+
+    /* Subtle Outro CTA + Disclaimer below full MacBook */
+    .outro-cta-stack {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      opacity: 0;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow:
+        0 2px 6px rgba(26, 26, 26, 0.12),
+        0 14px 32px -8px rgba(26, 26, 26, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .cta-pill svg {
+      color: #C7B6F0;
+    }
+
+    .disclaimer-note {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #5C5954;
+      letter-spacing: 0.01em;
+    }
+
+    /* Interactive scrub bar (hidden automatically when ?export=1) */
+    .preview-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(20, 20, 22, 0.88);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      backdrop-filter: blur(12px);
+    }
+    body.export-mode .preview-bar { display: none; }
+    .preview-bar input[type="range"] { width: 320px; accent-color: #8B73B8; }
+    .preview-bar button {
+      background: #6E58A0;
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-root" id="stage-root">
+    <div class="light-pool"></div>
+
+    <!-- Minimal frosted top-left chapter indicator -->
+    <div class="chapter-pill" id="chapter-pill">
+      <span class="chapter-dot"></span>
+      <span id="chapter-text">EVERY HALF · VISUAL ESSAY</span>
+    </div>
+
+    <!-- Minimal dark right-hand milestone callout -->
+    <div class="metric-toast" id="metric-toast">
+      <span id="metric-toast-label">Đơn toàn chuỗi</span>
+      <span class="metric-toast__accent" id="metric-toast-val">×3,44</span>
+    </div>
+
+    <!-- Guided camera world -->
+    <div class="camera-world">
+      <div class="macbook-rig" id="macbook-rig">
+        <div class="macbook-shadow" id="macbook-shadow"></div>
+        <div class="macbook-lid">
+          <div class="macbook-bezel">
+            <div class="macbook-camera"></div>
+            <div class="browser-window">
+              <div class="browser-chrome">
+                <div class="macos-dots">
+                  <span class="macos-dot macos-dot--r"></span>
+                  <span class="macos-dot macos-dot--y"></span>
+                  <span class="macos-dot macos-dot--g"></span>
+                </div>
+                <div class="browser-omnibox" id="omnibox-url">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="omnibox-text">everyhalf-case-study.local/index.html</span>
+                </div>
+                <div class="browser-chrome-spacer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                </div>
+              </div>
+
+              <div class="browser-viewport" id="browser-viewport">
+                <iframe id="site-frame" src="../assets/source_site/index.html" scrolling="no" title="Every Half Visual Essay"></iframe>
+                <div class="viewport-overlay" id="viewport-overlay">
+                  <div class="hl-box" id="hl-box"></div>
+                  <div class="click-ripple" id="click-ripple"></div>
+                  <div class="virtual-cursor" id="virtual-cursor">
+                    <div class="cursor-ring" id="cursor-ring"></div>
+                    <svg class="cursor-arrow" id="cursor-arrow" viewBox="0 0 24 24" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round">
+                      <path d="M5 3l14 9-6.6 1.5L9.2 20z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="macbook-base"><div class="macbook-notch"></div></div>
+      </div>
+    </div>
+
+    <!-- Outro CTA + Transparent Model Disclaimer -->
+    <div class="outro-cta-stack" id="outro-cta-stack">
+      <div class="cta-pill">
+        <span>Tự kéo mô hình &amp; so với Starbucks tại link dưới</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="disclaimer-note">Mô hình ước tính độc lập từ dữ liệu công khai · Không phải BCTC kiểm toán</div>
+    </div>
+  </div>
+
+  <div class="preview-bar">
+    <button id="play-btn" type="button">Play</button>
+    <input id="scrub" type="range" min="0" max="36" step="0.033" value="0" />
+    <span id="time-readout">0.00s / 35.98s</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('export') === '1') {
+        document.body.classList.add('export-mode');
+      }
+
+      // Deterministic math helpers
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, p) => a + (b - a) * p;
+      const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      const easeInOutCubic = (x) => {
+        const t = clamp01(x);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+      const easeOutQuint = (x) => 1 - Math.pow(1 - clamp01(x), 5);
+      const winProgress = (t, t0, t1) => (t1 <= t0 ? 1 : clamp01((t - t0) / (t1 - t0)));
+
+      // DOM refs
+      const rigEl = document.getElementById('macbook-rig');
+      const shadowEl = document.getElementById('macbook-shadow');
+      const iframeEl = document.getElementById('site-frame');
+      const omniText = document.getElementById('omnibox-text');
+      const chapterPill = document.getElementById('chapter-pill');
+      const chapterText = document.getElementById('chapter-text');
+      const metricToast = document.getElementById('metric-toast');
+      const metricLabel = document.getElementById('metric-toast-label');
+      const metricVal = document.getElementById('metric-toast-val');
+      const hlBox = document.getElementById('hl-box');
+      const clickRipple = document.getElementById('click-ripple');
+      const cursorEl = document.getElementById('virtual-cursor');
+      const cursorRing = document.getElementById('cursor-ring');
+      const cursorArrow = document.getElementById('cursor-arrow');
+      const outroStack = document.getElementById('outro-cta-stack');
+
+      // Default timing (overridden by window.__setTiming from full_timing.json)
+      let T = {
+        duration: 35.978,
+        s11: { start: 0.0, vo: 0.22, split: 3.55, end: 6.456 },
+        s12: { start: 6.456, vo: 6.596, split: 10.116, end: 12.963 },
+        s21: { start: 12.963, vo: 13.143, split: 16.963, silence: 13.383, click: 19.588, end: 20.358 },
+        s31: { start: 20.358, vo: 20.498, split: 24.078, end: 28.744 },
+        s41: { start: 28.744, vo: 28.884, split: 31.004, endcard: 34.178, end: 35.978 }
+      };
+
+      // Cached iframe state & precomputed store morph coordinates
+      let frameReady = false;
+      let iDoc = null;
+      let iWin = null;
+      let sectionScrollY = {};
+      let storeMorph = null; // { allRects: Map, varRects: Map, allH, varH, varLabelsHtml, allLabelsHtml, viewW }
+      let lastReceiptKey = null;
+      let lastMadlibKey = null;
+      let lastUnitMode = null;
+      let lastScaleVal = null;
+      let lastScrollY = -1;
+      let lastStepMode = null;
+
+      // Exact camera helper: centers viewport pixel (vx, vy) inside 1920x1080 at scale `s`
+      // Browser viewport top-left inside macbook-rig:
+      // macbook-rig is 1488 x (13 + 10 + 7 + 6 + 38 + 900 + 12 + 14 + 18) ≈ 1488 x 1018
+      // Viewport center offset from rig center:
+      // Let's measure dynamically once rendered so it is 100% pixel-exact!
+      let vpCenterInRig = { dx: 0, dy: 25 };
+
+      function measureRigOffsets() {
+        const vp = document.getElementById('browser-viewport');
+        const rr = rigEl.getBoundingClientRect();
+        const vr = vp.getBoundingClientRect();
+        // Reset transform temporarily? Better measure via offsetTop chain
+        let ox = 0, oy = 0, node = vp;
+        while (node && node !== rigEl) {
+          ox += node.offsetLeft || 0;
+          oy += node.offsetTop || 0;
+          node = node.offsetParent;
+        }
+        const rigW = rigEl.offsetWidth || 1488;
+        const rigH = rigEl.offsetHeight || 1018;
+        vpCenterInRig = {
+          dx: (ox + 720) - rigW / 2,
+          dy: (oy + 450) - rigH / 2
+        };
+      }
+
+      function applyCamera(vx, vy, scale, rotX = 0, rotY = 0, extraY = 0) {
+        // Shift viewport point (vx, vy) to center of screen (960, 540)
+        const rigLocalX = vpCenterInRig.dx + (vx - 720);
+        const rigLocalY = vpCenterInRig.dy + (vy - 450);
+        const tx = -rigLocalX * scale;
+        const ty = -rigLocalY * scale + extraY;
+        rigEl.style.transform =
+          `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) ` +
+          `rotateX(${rotX.toFixed(3)}deg) rotateY(${rotY.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
+        // Soft shadow adapts subtly to zoom & tilt
+        const shOp = clamp01(1.3 - scale * 0.52);
+        shadowEl.style.opacity = shOp.toFixed(3);
+      }
+
+      function getViewportRect(el) {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+      }
+
+      function setHighlight(rect, opacity, padX = 7, padY = 5) {
+        if (!rect || opacity <= 0.01) {
+          hlBox.style.opacity = '0';
+          return;
+        }
+        hlBox.style.left = (rect.x - padX).toFixed(1) + 'px';
+        hlBox.style.top = (rect.y - padY).toFixed(1) + 'px';
+        hlBox.style.width = (rect.w + padX * 2).toFixed(1) + 'px';
+        hlBox.style.height = (rect.h + padY * 2).toFixed(1) + 'px';
+        hlBox.style.opacity = opacity.toFixed(3);
+        const pop = lerp(0.95, 1.0, easeOutCubic(opacity));
+        hlBox.style.transform = `scale(${pop.toFixed(3)})`;
+      }
+
+      function setCursor(x, y, opacity, effectiveScale, press = 0, rippleP = -1) {
+        if (opacity <= 0.01) {
+          cursorEl.style.opacity = '0';
+          clickRipple.style.opacity = '0';
+          return;
+        }
+        const inv = Math.max(0.58, Math.min(1.0, 1 / Math.max(1.0, effectiveScale * 0.88)));
+        cursorEl.style.opacity = opacity.toFixed(3);
+        cursorEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${inv.toFixed(3)})`;
+        const arrowScale = lerp(1.0, 0.84, press);
+        cursorArrow.style.transform = `scale(${arrowScale.toFixed(3)})`;
+        cursorRing.style.transform = `translate(-50%, -50%) scale(${lerp(1.0, 1.24, press).toFixed(3)})`;
+
+        if (rippleP >= 0 && rippleP <= 1) {
+          clickRipple.style.left = x.toFixed(1) + 'px';
+          clickRipple.style.top = y.toFixed(1) + 'px';
+          clickRipple.style.opacity = ((1 - rippleP) * 0.92).toFixed(3);
+          const rs = lerp(0.28, 1.55, easeOutCubic(rippleP));
+          clickRipple.style.transform = `translate(-50%, -50%) scale(${rs.toFixed(3)})`;
+        } else {
+          clickRipple.style.opacity = '0';
+        }
+      }
+
+      function setToast(show, label = '', val = '') {
+        metricToast.style.opacity = show.toFixed(3);
+        metricToast.style.transform = `translateY(${lerp(-8, 0, easeOutCubic(show)).toFixed(1)}px)`;
+        if (label) metricLabel.textContent = label;
+        if (val) metricVal.textContent = val;
+      }
+
+      function setScroll(y) {
+        const yi = Math.round(y);
+        if (yi !== lastScrollY && iWin) {
+          iWin.scrollTo({ top: yi, behavior: 'instant' });
+          lastScrollY = yi;
+        }
+      }
+
+      // Compute exact SVG rect layouts for 'all' and 'variant' so all 47 squares slide seamlessly!
+      function captureUnitMorphData() {
+        const unitGroup = iDoc.getElementById('unit-group');
+        const unitCity = iDoc.getElementById('unit-city');
+        const unitSvg = iDoc.getElementById('unit-svg');
+        if (!unitGroup || !unitSvg) return;
+
+        unitCity.value = 'all';
+
+        unitGroup.value = 'all';
+        unitGroup.dispatchEvent(new Event('change'));
+        const allVB = unitSvg.getAttribute('viewBox').split(' ').map(Number);
+        const allLabels = Array.from(unitSvg.querySelectorAll('text')).map(t => t.outerHTML).join('');
+        const allRects = {};
+        unitSvg.querySelectorAll('rect.store-rect').forEach(r => {
+          allRects[r.dataset.store] = {
+            x: parseFloat(r.getAttribute('x')),
+            y: parseFloat(r.getAttribute('y')),
+            w: parseFloat(r.getAttribute('width')),
+            h: parseFloat(r.getAttribute('height')),
+            fill: r.getAttribute('fill'),
+            stroke: r.getAttribute('stroke'),
+            sw: r.getAttribute('stroke-width')
+          };
+        });
+
+        unitGroup.value = 'variant';
+        unitGroup.dispatchEvent(new Event('change'));
+        const varVB = unitSvg.getAttribute('viewBox').split(' ').map(Number);
+        const varLabels = Array.from(unitSvg.querySelectorAll('text')).map(t => t.outerHTML).join('');
+        const varRects = {};
+        unitSvg.querySelectorAll('rect.store-rect').forEach(r => {
+          varRects[r.dataset.store] = {
+            x: parseFloat(r.getAttribute('x')),
+            y: parseFloat(r.getAttribute('y')),
+            w: parseFloat(r.getAttribute('width')),
+            h: parseFloat(r.getAttribute('height')),
+            fill: r.getAttribute('fill'),
+            stroke: r.getAttribute('stroke'),
+            sw: r.getAttribute('stroke-width')
+          };
+        });
+
+        storeMorph = {
+          viewW: allVB[2] || 700,
+          allH: allVB[3] || 154,
+          varH: varVB[3] || 220,
+          allLabels,
+          varLabels,
+          allRects,
+          varRects,
+          names: Object.keys(varRects)
+        };
+      }
+
+      function renderUnitMorph(progress) {
+        if (!storeMorph || !iDoc) return;
+        const unitSvg = iDoc.getElementById('unit-svg');
+        if (!unitSvg) return;
+        const p = clamp01(progress);
+        const h = lerp(storeMorph.allH, storeMorph.varH, easeInOutCubic(p));
+        unitSvg.setAttribute('viewBox', `0 0 ${storeMorph.viewW} ${h.toFixed(1)}`);
+
+        let out = '';
+        // Crossfade group labels cleanly
+        if (p < 0.45) {
+          out += `<g opacity="${(1 - p / 0.45).toFixed(3)}">${storeMorph.allLabels}</g>`;
+        }
+        if (p > 0.35) {
+          out += `<g opacity="${clamp01((p - 0.35) / 0.55).toFixed(3)}">${storeMorph.varLabels}</g>`;
+        }
+
+        storeMorph.names.forEach((name, idx) => {
+          const a = storeMorph.allRects[name];
+          const b = storeMorph.varRects[name];
+          if (!a || !b) return;
+          // Subtle diagonal wave stagger across the 47 squares
+          const stagger = (idx / storeMorph.names.length) * 0.28;
+          const lp = easeInOutCubic(clamp01((p - stagger) / (1 - 0.28)));
+          const x = lerp(a.x, b.x, lp);
+          const y = lerp(a.y, b.y, lp);
+          const w = lerp(a.w, b.w, lp);
+          const hSq = lerp(a.h, b.h, lp);
+          out += `<rect class="store-rect" data-store="${name}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${hSq.toFixed(2)}" rx="4" fill="${b.fill}" stroke="${b.stroke}" stroke-width="${b.sw}"></rect>`;
+        });
+
+        unitSvg.innerHTML = out;
+      }
+
+      function setupIframe() {
+        iWin = iframeEl.contentWindow;
+        iDoc = iframeEl.contentDocument;
+        if (!iDoc || !iDoc.body) return;
+
+        // Lock out IntersectionObserver race conditions so __seekToTime is 100% deterministic
+        iWin.__MANUAL_DEMO__ = true;
+
+        // Disable smooth scrolling, transitions, animations & scrollbars inside iframe for frame-exact rendering
+        const style = iDoc.createElement('style');
+        style.textContent = `
+          html { scroll-behavior: auto !important; scrollbar-width: none; }
+          html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0; height: 0; }
+          *, *::before, *::after { transition: none !important; animation: none !important; }
+          .progress-bar { transition: none !important; }
+          .madlib-select.is-pulsing { animation: none !important; }
+        `;
+        iDoc.head.appendChild(style);
+
+        // Compute exact scroll tops for sticky visualization steps so each viz-tile sits cleanly at top: 0
+        const getTop = (sel) => {
+          const el = iDoc.querySelector(sel);
+          if (!el) return 0;
+          const r = el.getBoundingClientRect();
+          return r.top + iWin.scrollY;
+        };
+
+        sectionScrollY = {
+          hero: 0,
+          tldr: Math.max(0, getTop('#tldr') - 140),
+          act1: Math.max(0, getTop('#act-receipts .viz-tile') - 0),
+          act2: Math.max(0, getTop('#act-sunburst .viz-tile') - 0),
+          act3: Math.max(0, getTop('#act-stores .viz-tile') - 0),
+          benchmark: Math.max(0, getTop('.benchmark-card') - 190)
+        };
+
+        // Precompute exact sticky top positions for each step card
+        // Wait: using exact step scroll positions ensures sticky stays locked cleanly inside its parent wrapper
+        const s0Top = getTop('[data-step="0"]');
+        const s2Top = getTop('[data-step="2"]');
+        const s7Top = getTop('[data-step="7"]');
+        sectionScrollY.act1 = Math.max(0, s0Top - 220);
+        sectionScrollY.act2 = Math.max(0, s2Top - 220);
+        sectionScrollY.act3 = Math.max(0, s7Top - 220);
+
+        captureUnitMorphData();
+        measureRigOffsets();
+        frameReady = true;
+
+        // Re-apply current time once ready
+        window.__seekToTime(currentTime);
+      }
+
+      function setAct2Panel(mode, oatFillP = 1, mlVariantVal = 'avg') {
+        if (!iDoc) return;
+        const oatPanel = iDoc.getElementById('oat-panel');
+        const sbWrap = iDoc.getElementById('sunburst-wrap');
+        const sbLegend = iDoc.getElementById('sunburst-legend');
+        const mlBar = iDoc.getElementById('madlibs-bar');
+        const sbTitle = iDoc.getElementById('sunburst-title');
+        const sbSub = iDoc.getElementById('sunburst-sub');
+        const mlVar = iDoc.getElementById('ml-variant');
+        const mlCogs = iDoc.getElementById('ml-cogs');
+
+        const isOat = mode === 'oat';
+        const isMadlib = mode === 'madlib';
+
+        // Always enforce panel visibility deterministically
+        oatPanel.classList.toggle('is-visible', isOat);
+        sbWrap.style.display = isOat ? 'none' : 'block';
+        sbLegend.style.display = isOat ? 'none' : 'flex';
+        mlBar.classList.toggle('is-visible', isMadlib);
+        sbTitle.style.display = isMadlib ? 'none' : 'block';
+        sbSub.style.display = isMadlib ? 'none' : 'block';
+
+        if (mode === 'sunburst') {
+          sbTitle.textContent = 'Một đồng doanh thu tại cửa hàng Every Half đi về đâu?';
+          sbSub.textContent = 'Bình quân 47 cửa hàng cuối 2026 · Biên lãi sau khấu hao (Store EBIT) đạt 15,25%';
+          if (lastStepMode !== 'sunburst' || lastMadlibKey !== 'avg') {
+            mlVar.value = 'avg';
+            mlCogs.value = '0';
+            mlVar.dispatchEvent(new Event('change'));
+            lastMadlibKey = 'avg';
+          }
+        } else if (mode === 'oat') {
+          sbTitle.textContent = 'Nghịch lý sữa yến mạch: miễn phí cho khách, rẻ hơn cho quán';
+          sbSub.textContent = 'So sánh trực tiếp chi phí 180 ml sữa trong một ly Latte 70.000 ₫';
+          const fills = oatPanel.querySelectorAll('.oat-fill');
+          if (fills[0]) fills[0].style.width = (100 * easeOutCubic(clamp01(oatFillP * 1.15))).toFixed(2) + '%';
+          if (fills[1]) fills[1].style.width = (64 * easeOutCubic(clamp01((oatFillP - 0.14) / 0.86))).toFixed(2) + '%';
+        } else if (mode === 'madlib') {
+          mlVar.classList.remove('is-pulsing');
+          mlCogs.value = '0';
+          if (mlVar.value !== mlVariantVal || lastStepMode !== 'madlib' || lastMadlibKey !== mlVariantVal) {
+            mlVar.value = mlVariantVal;
+            mlVar.dispatchEvent(new Event('change'));
+            lastMadlibKey = mlVariantVal;
+          }
+        }
+        lastStepMode = mode;
+      }
+
+      function setReceiptDoc(key) {
+        if (!iDoc || lastReceiptKey === key) return;
+        const tab = iDoc.querySelector(`.receipt-tab[data-doc="${key}"]`);
+        if (tab) tab.click();
+        lastReceiptKey = key;
+      }
+
+      function setAct3Panel(showScale, nVal, unitGroupVal = 'variant') {
+        if (!iDoc) return;
+        const scalePanel = iDoc.getElementById('scale-panel');
+        const storeTip = iDoc.getElementById('store-tip');
+        const unitTitle = iDoc.getElementById('unit-title');
+        const unitSub = iDoc.getElementById('unit-sub');
+        const unitGroup = iDoc.getElementById('unit-group');
+        const scaleRange = iDoc.getElementById('scale-range');
+
+        scalePanel.classList.toggle('is-visible', showScale);
+        if (storeTip) storeTip.classList.toggle('is-hidden-for-scale', showScale);
+
+        if (showScale) {
+          unitTitle.textContent = 'Vượt mốc 35 quán, đòn bẩy quy mô kéo tập đoàn sang có lãi';
+          unitSub.textContent = 'Kéo thanh trượt bên dưới để xem chi phí HQ (G&A) bị nén từ quy mô 10 đến 80 quán';
+        } else if (unitGroupVal === 'all') {
+          unitTitle.textContent = 'Toàn bộ 47 cửa hàng Every Half cuối năm 2026';
+          unitSub.textContent = 'Mỗi ô vuông là một điểm bán thực tế · Chạm vào từng ô để xem hồ sơ';
+        } else {
+          unitTitle.textContent = '47 cửa hàng chia làm 5 nhóm mặt bằng bù trừ dòng tiền';
+          unitSub.textContent = 'Office Lobby gánh ngày thường · Shophouse gánh cuối tuần · M Village giữ vốn nhẹ';
+        }
+
+        if (unitGroup.value !== unitGroupVal || lastUnitMode !== unitGroupVal) {
+          unitGroup.value = unitGroupVal;
+          lastUnitMode = unitGroupVal;
+        }
+
+        const nInt = Math.round(Math.max(10, Math.min(80, nVal)));
+        if (lastScaleVal !== nInt) {
+          scaleRange.value = String(nInt);
+          scaleRange.dispatchEvent(new Event('input'));
+          lastScaleVal = nInt;
+        }
+      }
+
+      let currentTime = 0;
+
+      // Global deterministic API hooks required by video-motion-render-qa
+      window.__setTiming = function (cfg) {
+        if (!cfg) return;
+        T = {
+          duration: cfg.duration || T.duration,
+          s11: cfg.s11 || (cfg.shots && cfg.shots.s11) || T.s11,
+          s12: cfg.s12 || (cfg.shots && cfg.shots.s12) || T.s12,
+          s21: cfg.s21 || (cfg.shots && cfg.shots.s21) || T.s21,
+          s31: cfg.s31 || (cfg.shots && cfg.shots.s31) || T.s31,
+          s41: cfg.s41 || (cfg.shots && cfg.shots.s41) || T.s41
+        };
+        const sc = document.getElementById('scrub');
+        if (sc) sc.max = String(T.duration.toFixed(2));
+      };
+
+      window.__seekToTime = function (tRaw) {
+        const t = Math.max(0, Math.min(T.duration, tRaw));
+        currentTime = t;
+
+        // Update preview HUD
+        const sc = document.getElementById('scrub');
+        const tr = document.getElementById('time-readout');
+        if (sc) sc.value = t.toFixed(3);
+        if (tr) tr.textContent = `${t.toFixed(2)}s / ${T.duration.toFixed(2)}s`;
+
+        if (!frameReady) return;
+
+        // Reset overlays defaults
+        setHighlight(null, 0);
+        setCursor(0, 0, 0, 1);
+        setToast(0);
+        outroStack.style.opacity = '0';
+        outroStack.style.transform = 'translateX(-50%) translateY(18px)';
+
+        // Shot boundaries directly from full_timing.json (audio-first!)
+        const s11 = T.s11, s12 = T.s12, s21 = T.s21, s31 = T.s31, s41 = T.s41;
+
+        // ------------------------------------------------------------------
+        // SHOT 1: s11 — Hook (Full MacBook 3/4 -> flat, Hero -> TL;DR; KPIs)
+        // ------------------------------------------------------------------
+        if (t < s12.start) {
+          const p = winProgress(t, s11.start, s11.end);
+          chapterText.textContent = 'EVERY HALF · VISUAL ESSAY';
+          omniText.textContent = 'everyhalf-case-study.local/index.html';
+
+          // Open gently at 3/4 tilt, settle cleanly flat by ~35% of s11
+          const settle = easeOutQuint(winProgress(p, 0, 0.42));
+          const rotX = lerp(9.5, 0, settle);
+          const rotY = lerp(-8.5, 0, settle);
+          const camScale = lerp(0.84, 0.90, easeInOutCubic(p));
+          const extraY = lerp(22, 6, settle);
+
+          // Scroll from Hero + Modbar watercolor down to show TL;DR KPI strip (47 quán, ~15,25%, +1,15 tỷ/th)
+          const scrollP = easeInOutCubic(winProgress(p, 0.42, 0.88));
+          setScroll(lerp(0, sectionScrollY.tldr, scrollP));
+          applyCamera(720, 450, camScale, rotX, rotY, extraY);
+
+          // Highlight TL;DR KPI row subtly near end of Hook
+          if (p > 0.72) {
+            const kpiRow = iDoc.querySelector('.tldr-kpis');
+            const hlOp = winProgress(p, 0.72, 0.84) * (1 - winProgress(p, 0.95, 1.0));
+            setHighlight(getViewportRect(kpiRow), hlOp * 0.85, 8, 6);
+          }
+
+        // ------------------------------------------------------------------
+        // SHOT 2: s12 — Hồi 1 (Zoom 1.78× onto yellow receipt: Sala #120244 -> Ngọc Hà MCCQT)
+        // ------------------------------------------------------------------
+        } else if (t < s21.start) {
+          const p = winProgress(t, s12.start, s12.end);
+          chapterText.textContent = '01 · HÓA ĐƠN & MÃ THUẾ (×3,44)';
+          omniText.textContent = 'everyhalf-case-study.local/#act-receipts';
+
+          setScroll(sectionScrollY.act1);
+          // Smooth camera zoom-in centered cleanly on the yellow receipt card (zero prose/bezel edge peek)
+          const zIn = easeInOutCubic(winProgress(p, 0, 0.16));
+          const scale = lerp(0.88, 1.88, zIn);
+          const vx = lerp(720, 920, zIn);
+          const vy = lerp(450, 444, zIn);
+          applyCamera(vx, vy, scale, 0, 0, 0);
+
+          const tabClickP = 0.44;
+          const isMinv = p >= tabClickP;
+          setReceiptDoc(isMinv ? 'minvoice' : 'sala');
+
+          const salaNoEl = iDoc.getElementById('hl-sala-no');
+          const tabMinvEl = iDoc.querySelector('.receipt-tab[data-doc="minvoice"]');
+          const taxCodeEl = iDoc.querySelector('#doc-minvoice .doc-grid > div:last-child .doc-field__val');
+
+          const salaRect = getViewportRect(salaNoEl);
+          const tabRect = getViewportRect(tabMinvEl);
+          const taxRect = getViewportRect(taxCodeEl);
+
+          if (!isMinv) {
+            // Park cursor cleanly beside Sala #120244 then move to Ngọc Hà tab
+            const moveToTab = easeInOutCubic(winProgress(p, 0.24, 0.41));
+            const cx = lerp(salaRect ? salaRect.x + salaRect.w + 10 : 1000, tabRect ? tabRect.cx : 1012, moveToTab);
+            const cy = lerp(salaRect ? salaRect.cy + 6 : 382, tabRect ? tabRect.cy : 228, moveToTab);
+            const curOp = winProgress(p, 0.08, 0.18);
+            const press = p > 0.41 ? winProgress(p, 0.41, 0.44) : 0;
+            setCursor(cx, cy, curOp, scale, press, -1);
+
+            if (p > 0.14 && p < 0.34) {
+              setHighlight(salaRect, winProgress(p, 0.14, 0.22) * (1 - winProgress(p, 0.29, 0.34)), 6, 3);
+            }
+          } else {
+            // Click ripple on tab, then park cursor cleanly to right of 23-char tax code so all chars read 100%
+            const rip = p < 0.56 ? winProgress(p, tabClickP, 0.56) : -1;
+            const moveToTax = easeInOutCubic(winProgress(p, 0.48, 0.66));
+            const cx = lerp(tabRect ? tabRect.cx : 1012, taxRect ? taxRect.x + taxRect.w + 16 : 836, moveToTax);
+            const cy = lerp(tabRect ? tabRect.cy : 228, taxRect ? taxRect.cy + 4 : 402, moveToTax);
+            setCursor(cx, cy, 1 - winProgress(p, 0.94, 1.0), scale, 0, rip);
+
+            if (p > 0.56) {
+              setHighlight(taxRect, winProgress(p, 0.56, 0.66), 7, 3);
+            }
+            if (p > 0.60) {
+              setToast(winProgress(p, 0.60, 0.72), 'Đơn toàn chuỗi / năm', '×3,44 (3.622 đơn/ngày)');
+            }
+          }
+
+        // ------------------------------------------------------------------
+        // SHOT 3: s21 — Hồi 2 (Sunburst 15,25% -> Oatside -36% -> Mad-Libs Office Lobby 20,5%)
+        // ------------------------------------------------------------------
+        } else if (t < s31.start) {
+          const p = winProgress(t, s21.start, s31.start);
+          chapterText.textContent = '02 · TỰ RANG & SỮA YẾN MẠCH';
+          omniText.textContent = 'everyhalf-case-study.local/#act-sunburst';
+
+          setScroll(sectionScrollY.act2);
+
+          // Split s21 synced to Đức Trí audio:
+          // 0.00 -> oatSplit: Sunburst 15,3% during "Nhưng bán đông thôi chưa đủ. Bí mật nằm ở những cú lật rất kín"
+          // oatSplit -> clickFrac: Oat Milk bars reveal right at "đổi sữa yến mạch miễn phí, hóa ra còn rẻ hơn sữa tươi ba nghìn rưỡi mỗi ly"
+          // clickFrac -> 1.00: Quick Mad-Libs click -> Office Lobby 20,5%
+          const s21Dur = Math.max(0.5, s31.start - s21.start);
+          // Match "đổi sữa yến mạch miễn phí" phrase directly (~48% into s21, giving ~4s on Oatside + ~1.5s Mad-Libs)
+          const oatSplit = 0.46;
+          const clickFrac = s21.click
+            ? Math.max(0.84, Math.min(0.93, (s21.click - s21.start) / s21Dur))
+            : 0.88;
+          const madlibStart = Math.max(oatSplit + 0.34, clickFrac - 0.08);
+
+          if (p < oatSplit) {
+            setAct2Panel('sunburst');
+            const scale = lerp(1.90, 1.86, easeInOutCubic(winProgress(p, 0, oatSplit)));
+            applyCamera(920, 448, scale, 0, 0, 0);
+          } else if (p < madlibStart) {
+            const oatP = winProgress(p, oatSplit, oatSplit + 0.18);
+            setAct2Panel('oat', oatP);
+            const zoomOat = easeInOutCubic(winProgress(p, oatSplit, oatSplit + 0.11));
+            const scale = lerp(1.86, 1.94, zoomOat);
+            applyCamera(920, lerp(448, 456, zoomOat), scale, 0, 0, 0);
+
+            if (p > oatSplit + 0.12) {
+              setToast(winProgress(p, oatSplit + 0.12, oatSplit + 0.20), 'Oatside vs Meiji', '−3.500 ₫/ly (−36%)');
+            }
+          } else {
+            const clicked = p >= clickFrac;
+            setAct2Panel('madlib', 1, clicked ? 'office' : 'avg');
+            const zoomMl = easeInOutCubic(winProgress(p, madlibStart, madlibStart + 0.06));
+            const scale = lerp(1.94, 1.86, zoomMl);
+            applyCamera(920, lerp(456, 446, zoomMl), scale, 0, 0, 0);
+
+            const mlVarEl = iDoc.getElementById('ml-variant');
+            const mlResEl = iDoc.getElementById('ml-result');
+            const vRect = getViewportRect(mlVarEl);
+            const rRect = getViewportRect(mlResEl);
+
+            const press = !clicked && p > clickFrac - 0.03 ? winProgress(p, clickFrac - 0.03, clickFrac) : 0;
+            const rip = clicked ? winProgress(p, clickFrac, Math.min(1.0, clickFrac + 0.11)) : -1;
+            const curX = clicked ? lerp(vRect ? vRect.cx : 923, rRect ? rRect.x + rRect.w + 12 : 1192, easeOutCubic(winProgress(p, clickFrac + 0.02, 0.96))) : (vRect ? vRect.cx : 923);
+            const curY = clicked ? lerp(vRect ? vRect.cy : 203, rRect ? rRect.cy + 4 : 244, easeOutCubic(winProgress(p, clickFrac + 0.02, 0.96))) : (vRect ? vRect.cy : 203);
+            setCursor(curX, curY, winProgress(p, madlibStart, madlibStart + 0.04), scale, press, rip);
+
+            if (clicked) {
+              setHighlight(rRect, winProgress(p, clickFrac, clickFrac + 0.06), 6, 3);
+              setToast(winProgress(p, clickFrac, clickFrac + 0.06), 'Office Lobby · Store EBIT', '20,5%');
+            }
+          }
+
+        // ------------------------------------------------------------------
+        // SHOT 4: s31 — Hồi 3 (47 squares -> slide into 5 clusters -> drag slider 14 -> 47 -> 80)
+        // ------------------------------------------------------------------
+        } else if (t < s41.start) {
+          const p = winProgress(t, s31.start, s41.start);
+          chapterText.textContent = '03 · 47 QUÁN & ĐÒN BẨY QUY MÔ';
+          omniText.textContent = 'everyhalf-case-study.local/#act-stores';
+
+          setScroll(sectionScrollY.act3);
+
+          // Timeline within s31:
+          // 0.00 -> 0.18: All 47 squares in one grid, cursor moves to #unit-group dropdown & clicks
+          // 0.18 -> 0.36: 47 squares smoothly SLIDE into 5 color clusters!
+          // 0.36 -> 0.98: Scale slider panel appears -> drag 14 (-1,40 tỷ) -> 47 (+1,15 tỷ) -> 80 (+3,26 tỷ)
+          const showScale = p >= 0.35;
+          let sliderN = 14;
+          if (p >= 0.42 && p < 0.70) {
+            sliderN = lerp(14, 47, easeInOutCubic(winProgress(p, 0.42, 0.66)));
+          } else if (p >= 0.70) {
+            sliderN = lerp(47, 80, easeInOutCubic(winProgress(p, 0.74, 0.94)));
+          }
+          setAct3Panel(showScale, sliderN, p < 0.18 ? 'all' : 'variant');
+
+          const morphP = p < 0.18 ? 0 : (p >= 0.36 ? 1 : winProgress(p, 0.18, 0.36));
+          renderUnitMorph(morphP);
+
+          const scaleZoom = lerp(1.86, 1.86, easeInOutCubic(winProgress(p, 0.34, 0.46)));
+          const camY = showScale ? lerp(420, 456, easeInOutCubic(winProgress(p, 0.35, 0.46))) : 420;
+          applyCamera(920, camY, scaleZoom, 0, 0, 0);
+
+          if (!showScale) {
+            const ugEl = iDoc.getElementById('unit-group');
+            const ugRect = getViewportRect(ugEl);
+            const press = p > 0.15 && p < 0.18 ? winProgress(p, 0.15, 0.18) : 0;
+            const rip = p >= 0.18 && p < 0.28 ? winProgress(p, 0.18, 0.28) : -1;
+            setCursor(ugRect ? ugRect.cx : 814, ugRect ? ugRect.cy : 272, winProgress(p, 0.04, 0.11), scaleZoom, press, rip);
+          } else {
+            // Cursor locked onto real slider thumb position
+            const srEl = iDoc.getElementById('scale-range');
+            const ebEl = iDoc.getElementById('sc-ebit');
+            const srRect = getViewportRect(srEl);
+            const ebRect = getViewportRect(ebEl);
+            const frac = (Math.round(sliderN) - 10) / 70;
+            const thumbX = srRect ? (srRect.x + 11 + frac * (srRect.w - 22)) : (630 + frac * 584);
+            const thumbY = srRect ? srRect.cy : 592;
+            const moveToThumb = easeOutCubic(winProgress(p, 0.35, 0.42));
+            setCursor(
+              lerp(814, thumbX, moveToThumb),
+              lerp(330, thumbY, moveToThumb),
+              1, scaleZoom, p >= 0.42 && p <= 0.95 ? 0.65 : 0, -1
+            );
+
+            // Highlight Company EBIT readout subtly during milestone hits (tight pad so label stays clear)
+            if (p > 0.40) {
+              setHighlight(ebRect, winProgress(p, 0.40, 0.46) * 0.92, 6, 2);
+            }
+            const nDisplay = Math.round(sliderN);
+            const ebitTxt = iDoc.getElementById('sc-ebit')?.textContent || '';
+            setToast(winProgress(p, 0.40, 0.46), `${nDisplay} quán · Lãi tập đoàn`, ebitTxt);
+          }
+
+        // ------------------------------------------------------------------
+        // SHOT 5: s41 — Outro (Glide past Starbucks Benchmark -> Zoom out full MacBook + CTA + Disclaimer)
+        // ------------------------------------------------------------------
+        } else {
+          const p = winProgress(t, s41.start, s41.end);
+          chapterText.textContent = '04 · STARBUCKS BENCHMARK';
+          omniText.textContent = 'everyhalf-case-study.local/#act-outro';
+
+          // Glide smoothly across Starbucks Benchmark table, spotlight G&A & EBIT gap during open-loop question
+          const glide = easeInOutCubic(winProgress(p, 0, 0.52));
+          setScroll(sectionScrollY.benchmark + lerp(-24, 38, glide));
+
+          // Hold closer on Starbucks table through "...hụt ở đâu?", then zoom out on "Bấm link dưới..." (~0.56)
+          const zOut = easeInOutCubic(winProgress(p, 0.44, 0.72));
+          const scale = lerp(1.54, 0.79, zOut);
+          const vx = 720;
+          const vy = lerp(455, 450, zOut);
+          const extraY = lerp(0, -48, zOut);
+          applyCamera(vx, vy, scale, 0, 0, extraY);
+
+          // Highlight Starbucks vs Every Half G&A + Company EBIT rows while asking "...đặt cạnh Starbucks thì hụt ở đâu?"
+          if (p > 0.16 && p < 0.60) {
+            const gaRow = iDoc.querySelector('.bench-table tbody tr:nth-child(6)');
+            const ebRow = iDoc.querySelector('.bench-table tbody tr:nth-child(7)');
+            const r1 = getViewportRect(gaRow);
+            const r2 = getViewportRect(ebRow);
+            if (r1 && r2) {
+              const union = { x: r1.x, y: r1.y, w: r1.w, h: (r2.y + r2.h) - r1.y };
+              const hlOp = winProgress(p, 0.16, 0.28) * (1 - winProgress(p, 0.50, 0.60));
+              setHighlight(union, hlOp * 0.88, 8, 4);
+            }
+          }
+
+          // Fade out top-left chapter pill slightly on end-hold for clean executive close
+          chapterPill.style.opacity = (1 - winProgress(p, 0.76, 0.90) * 0.4).toFixed(3);
+
+          // Reveal CTA pill + disclaimer cleanly as MacBook settles on "Bấm link dưới..."
+          const ctaP = easeOutCubic(winProgress(p, 0.56, 0.76));
+          outroStack.style.opacity = ctaP.toFixed(3);
+          outroStack.style.transform = `translateX(-50%) translateY(${lerp(18, 0, ctaP).toFixed(1)}px)`;
+        }
+
+        if (t < s41.start) {
+          chapterPill.style.opacity = '1';
+        }
+      };
+
+      // Boot when iframe finishes loading
+      iframeEl.addEventListener('load', () => {
+        if (iframeEl.contentDocument && iframeEl.contentDocument.fonts) {
+          iframeEl.contentDocument.fonts.ready.then(() => {
+            setupIframe();
+          });
+        } else {
+          setupIframe();
+        }
+      });
+
+      // Fallback preview playback controls
+      const playBtn = document.getElementById('play-btn');
+      const scrub = document.getElementById('scrub');
+      let playing = false;
+      let playStart = 0;
+      let playBase = 0;
+      let rafId = null;
+
+      function tick(now) {
+        if (!playing) return;
+        const elapsed = (now - playStart) / 1000;
+        const nextT = playBase + elapsed;
+        if (nextT >= T.duration) {
+          window.__seekToTime(T.duration);
+          playing = false;
+          playBtn.textContent = 'Play';
+          return;
+        }
+        window.__seekToTime(nextT);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (playBtn && scrub) {
+        playBtn.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? 'Pause' : 'Play';
+          if (playing) {
+            playStart = performance.now();
+            playBase = currentTime >= T.duration ? 0 : currentTime;
+            rafId = requestAnimationFrame(tick);
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+          }
+        });
+        scrub.addEventListener('input', () => {
+          playing = false;
+          playBtn.textContent = 'Play';
+          window.__seekToTime(parseFloat(scrub.value));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

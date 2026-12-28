@@ -7,4 +7,4 @@ Rà soát 6 tiêu chí ngữ nghĩa trước khi chạy Hard Gate và trình `HU
 3. [ ] **Điểm chạm con người (Empathy Beat):** Đã kiểm tra xem câu chuyện có cần 1 nhịp đồng cảm / hậu trường để nâng chiều sâu cảm xúc trước kết bài không.
 4. [ ] **Nhịp độ hơi thở tự nhiên:** Mỗi shot chỉ truyền tải 1 ý chính (`10–35` từ), câu mở đầu đủ hook trong `3–5` giây đầu.
 5. [ ] **Tương phản âm thanh:** Có ít nhất 1 điểm lắng (`silence_drop`) hoặc cắt nhịp (`contrast_cut`) ngay trước khi lộ giải pháp.
-6. [ ] **Sạch song ngữ Việt–Anh:** `displayText` tự nhiên, gọn chữ trên hình; `ttsText` + `ttsStyle` đã đánh dấu rõ mọi từ viết tắt tiếng Anh cho giọng **Gemini TTS `Bodi`**.
+6. [ ] **Sạch song ngữ Việt–Anh:** `displayText` tự nhiên, gọn chữ trên hình; `ttsText` + `ttsStyle` đã chuẩn hóa từ viết tắt/tên riêng tiếng Anh cho giọng **VieNeu-TTS `Đức Trí`**.

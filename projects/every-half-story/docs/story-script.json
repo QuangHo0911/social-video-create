@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "contractName": "shot-script-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-story",
+    "title": "Every Half — 4 Lựa Chọn Để Đứng Vững Giữa Hai Thái Cực",
+    "aspectRatio": "9:16",
+    "resolution": "1080x1920",
+    "targetFps": 24,
+    "languageMode": "vi_en_bilingual",
+    "targetVoice": "Đức Trí",
+    "targetLufs": -16.0,
+    "styleReference": "/Users/apple/Downloads/harry_&_david_-_90_years_of_sharing (1080p).mp4",
+    "artStyle": "Mid-Century Storybook Gouache & Editorial Cel Animation (hybrid cadence: 1s camera, 2s close-up hands, 3s character motion)"
+  },
+  "sourceStory": {
+    "formula": "CAR",
+    "delegatedToShareYourThought": true,
+    "tone": "Warm, intimate, grounded Vietnamese business storytelling — like a thoughtful friend sharing a craft story over coffee (Đức Trí voice, VieNeu-TTS v3 Turbo)",
+    "summary": "Trong hơn hai năm, Every Half mở rộng từ 8 lên 47 cửa hàng và gọi công khai 11 triệu USD từ hai quỹ ngoại (Openspace Capital & DSG Consumer Partners). Giữa hai thái cực thị trường — giá rẻ chạy quy mô vs. specialty giá cao — họ đứng vững nhờ bốn lựa chọn rõ nét: chuỗi hạt trực tiếp trong nước, bỏ phụ phí sữa yến mạch & giảm giá cà phê máy, khép cửa đa số quán lúc 21:30 để tối ưu chi phí nhân sự khu văn phòng, và đa dạng danh mục mặt bằng."
+  },
+  "logicAudit": {
+    "challengeStatement": "Đứng giữa hai thái cực của thị trường cà phê Việt Nam — một bên giá rẻ chạy quy mô, một bên specialty giá cao khó nhân rộng.",
+    "actionStatement": "Thực hiện 4 lựa chọn cân bằng trực tiếp giải quyết chất lượng, khả năng tiếp cận và chi phí vận hành: (1) chuỗi hạt trực tiếp từ nông trại Việt, (2) bỏ phụ phí sữa yến mạch & giảm 8-10% giá cà phê máy, (3) khép cửa đa số quán lúc 21:30 tối ưu chi phí nhân sự khu văn phòng, (4) đa dạng danh mục mặt bằng (hẻm nhỏ, M Village, khối đế văn phòng, di sản).",
+    "challengeActionAligned": true,
+    "fabricatedDataCount": 0,
+    "notes": "Toàn bộ số liệu và lý do chiến lược đã được đối chiếu từ thông tin người dùng cung cấp/chốt và nguồn công khai (everyhalf.vn, Tuổi Trẻ, VietnamBiz, VIR, Kinhtedouong). Riêng lý do giờ đóng cửa 21:30 và định danh hai thái cực do người dùng trực tiếp chốt ngày 2026-12-19."
+  },
+  "empathyBeats": [
+    {
+      "shotId": "s24",
+      "purpose": "Khoảng lắng hậu trường trước khi bước vào phần mặt bằng — ghi nhận cái giá của kỷ luật và sự đánh đổi lợi nhuận ngắn hạn để giữ chất lượng đường dài."
+    }
+  ],
+  "acts": [
+    {
+      "actId": "act1",
+      "title": "Act 1 — Kết quả & Hai Thái Cực Thị Trường",
+      "timeRangeSec": "0.0 - 12.0",
+      "colorMood": "Bình minh cao nguyên ấm: vàng bơ #F3F087, đào #D9A97E, xanh thông sương #4D695B",
+      "harryDavidMirror": "Shot 1 (Establishing sunrise orchard) + Shot 2 (Founders MS two-shot)"
+    },
+    {
+      "actId": "act2",
+      "title": "Act 2 — Ba Lựa Chọn Cốt Lõi & Điểm Chạm Hậu Trường",
+      "timeRangeSec": "12.0 - 37.8",
+      "colorMood": "Đất đỏ bazan & xanh lá cà phê #162725/#A8C161 → trắng kem yến mạch #F6F8E9/#DCB580 → ánh đèn vàng hoàng hôn 21:30",
+      "harryDavidMirror": "Shot 3-4 (Seed in palm & planting) + Shot 6 (Gold-foil pear transformation) + Shot 5 (Heroic low-angle stillness)"
+    },
+    {
+      "actId": "act3",
+      "title": "Act 3 — Mặt Bằng & Nhịp Lắng Tương Phản",
+      "timeRangeSec": "37.8 - 50.8",
+      "colorMood": "Xanh sage đô thị #628170/#3A5152, gỗ mật ong #C79D71, nắng cửa sổ Sài Gòn",
+      "harryDavidMirror": "Shot 7-8 (Foreground leaf match-cut wipe + continuous panoramic kitchen pan)"
+    },
+    {
+      "actId": "act4",
+      "title": "Act 4 — Bài Học & Hero Lockup",
+      "timeRangeSec": "50.8 - 62.4",
+      "colorMood": "Kem giấy dó ấm #FAFCF8, xanh lục đậm Every Half, vàng đồng hạt rang #9A7C4E",
+      "harryDavidMirror": "Shot 9 (Tight hero product lockup with slow push-in ~6%)"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s11",
+      "actId": "act1",
+      "beatRole": "hook_result",
+      "estimatedSec": 6.0,
+      "cadence": "1s camera tilt/pan (24fps) + 3s silhouetted walkers",
+      "harryDavidMirror": "S1: Orchard Sunrise -> Tilt down to founders",
+      "displayText": "8 → 47 cửa hàng · 11 triệu USD",
+      "ttsText": "Từ tám cửa hàng lên bốn mươi bảy điểm bán — và mười một triệu USD từ hai quỹ ngoại, chỉ trong hơn hai năm.",
+      "ttsStyle": "Warm, calm Southern Vietnamese storytelling pace (Đức Trí, VieNeu-TTS v3 Turbo). Plain 'USD' pronounces cleanly as 'yoo-es-dee'. Pause ~300ms at the em-dash.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Wide vertical gouache sunrise over Misty Vietnamese highlands with god-rays piercing coffee rows; smooth 1s camera tilt down to reveal two founder silhouettes (Võ Duy Phú & Trần Lê Minh Trúc) walking a dirt path between red-cherry coffee trees.",
+      "proofFacts": [
+        "Mở rộng từ 8 lên 47 cửa hàng trong hơn 2 năm (user cung cấp; everyhalf.vn hiển thị 47 điểm bán)",
+        "Gọi công khai tổng cộng 11 triệu USD từ Openspace Capital & DSG Consumer Partners ($3M Pre-Series A + $8M Series A tháng 7/2026)"
+      ]
+    },
+    {
+      "shotId": "s12",
+      "actId": "act1",
+      "beatRole": "challenge",
+      "estimatedSec": 6.0,
+      "cadence": "1s subtle background drift + 3s character poses",
+      "harryDavidMirror": "S2: Founders MS two-shot under dappled leaves",
+      "displayText": "Giá rẻ chạy quy mô vs. Specialty giá cao",
+      "ttsText": "Giữa hai thái cực thị trường — một bên giá rẻ chạy quy mô, một bên specialty giá cao — Every Half chọn cách đứng vững rất khác.",
+      "ttsStyle": "Warm, reflective storytelling tone. Pronounce 'specialty' and 'Every Half' cleanly in natural English inside the same warm Vietnamese voice. Crisp ~250-300ms pauses at both em-dashes to separate the two extremes cleanly.",
+      "audioCue": "tension_pulse",
+      "visualIntent": "9:16 vertical split tension framing: top/left background shows crowded neon budget takeaway queue, bottom/right background shows austere pricey specialty bar. In the sunlit calm center under dappled leaf gobo shadows stand the two founders exchanging a composed look.",
+      "proofFacts": [
+        "Hai thái cực thị trường: giá rẻ chạy quy mô vs. specialty giá cao (user chốt)"
+      ]
+    },
+    {
+      "shotId": "s21",
+      "actId": "act2",
+      "beatRole": "action_1_supply_chain",
+      "estimatedSec": 6.8,
+      "cadence": "2s close-up hand opening & soil planting (12fps) + 1s dust motes",
+      "harryDavidMirror": "S3 + S4: Seed in open palm -> planting into soil -> sprout burst",
+      "displayText": "01 · Chuỗi hạt",
+      "ttsText": "Một là chuỗi hạt. Họ đi thẳng tới nông trại Điện Biên, Gia Lai, Đắk Lắk, Lâm Đồng — tự rang và giữ vùng nguyên liệu bền vững.",
+      "ttsStyle": "Grounded, respectful craft tone. Articulate the four highland region names clearly with gentle cadence; slight pause after 'Một là chuỗi hạt.' and at the em-dash.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Close-up gouache hand (espresso dry-ink knuckles, hard sunlit peach rim-light) opens to reveal ripe red coffee cherries & golden pollen dust, places beans into rich dark basalt soil, and a young coffee sprout bursts upward with hand-drawn white speed arcs.",
+      "proofFacts": [
+        "Hợp tác trực tiếp với nông trại và hợp tác xã tại Điện Biên, Gia Lai, Đắk Lắk, Lâm Đồng",
+        "Đầu tư Fine Robusta và giống cà phê chịu hạn khí hậu"
+      ]
+    },
+    {
+      "shotId": "s22",
+      "actId": "act2",
+      "beatRole": "action_2_oatmilk",
+      "estimatedSec": 6.8,
+      "cadence": "2s close-up pour & swirl transformation (12fps)",
+      "harryDavidMirror": "S6: Signature transformation (unwrapped pear -> gold-foil wrapped pear)",
+      "displayText": "02 · Sữa yến mạch · 0đ phụ phí",
+      "ttsText": "Hai là sữa yến mạch. Thay vì thu thêm phí, Every Half bỏ hẳn phụ phí sữa hạt — và giảm tám đến mười phần trăm giá cà phê máy.",
+      "ttsStyle": "Warm, slightly bright lift on 'bỏ hẳn phụ phí'. Spell out 'tám đến mười phần trăm' smoothly in Vietnamese; pronounce 'Every Half' cleanly in English.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Close-up signature brand transformation: silky cream oatmilk pours in a sweeping ribbon into espresso; as it swirls, warm golden halftone shimmer blooms across the glass with tiny 4-point sparkles — no surcharge badge, clean accessible warmth.",
+      "proofFacts": [
+        "Tháng 7/2025: bỏ hoàn toàn phụ phí sữa yến mạch và sữa hạt",
+        "Giảm 8-10% giá các dòng cà phê máy"
+      ]
+    },
+    {
+      "shotId": "s23a",
+      "actId": "act2",
+      "beatRole": "action_3_closing_time_setup",
+      "estimatedSec": 4.5,
+      "cadence": "2s hand flipping sign + 1s soft dusk light fade",
+      "harryDavidMirror": "S5: Heroic low-angle stillness (first half — calm dusk ritual)",
+      "displayText": "03 · 21:30",
+      "ttsText": "Ba là giờ đóng cửa. Không chạy theo guồng mở khuya — phần lớn quán khép lại lúc chín giờ rưỡi tối,",
+      "ttsStyle": "Slow down slightly to an unhurried evening warmth. Clear breath pause after 'Ba là giờ đóng cửa.' and gentle rising carry at the trailing comma into s23b.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Low-angle storybook illustration inside a warm wood-and-glass coffee bar at dusk. A smiling barista gently hangs a wooden '21:30' sign and dims the pendant lamp, leaving amber interior warmth glowing against a soft twilight blue window.",
+      "proofFacts": [
+        "Đa số cửa hàng mở 07:00-21:30, không chạy theo mở khuya/24/7 (everyhalf.vn)"
+      ]
+    },
+    {
+      "shotId": "s23b",
+      "actId": "act2",
+      "beatRole": "action_3_closing_time_reason",
+      "estimatedSec": 3.5,
+      "cadence": "1s gentle pull-back camera glide (24fps)",
+      "harryDavidMirror": "S5: Low-angle stillness (second half — purposeful breathing space)",
+      "displayText": "Tối ưu chi phí nhân sự khu văn phòng",
+      "ttsText": "để tối ưu chi phí nhân sự ở khu văn phòng.",
+      "ttsStyle": "Continue directly from s23a's cadence in a calm, assured, matter-of-fact resolution. Soft landing on 'khu văn phòng'.",
+      "audioCue": "empathy_stillness",
+      "visualIntent": "Smooth exterior pull-back looking across a quiet office-district sidewalk at 21:30 — dark office glass windows behind, warm closed cafe facade glowing softly below, calm trees swaying gently with zero chaotic late-night rush.",
+      "proofFacts": [
+        "Tối ưu chi phí nhân sự cho mặt bằng khu vực nhiều khách hàng văn phòng (user chốt)"
+      ]
+    },
+    {
+      "shotId": "s24",
+      "actId": "act2",
+      "beatRole": "empathy_beat",
+      "estimatedSec": 4.2,
+      "cadence": "1s drifting steam & floating dust motes",
+      "harryDavidMirror": "Pause/breathing beat mirroring H&D 25-26s RMS dip",
+      "displayText": "Kỷ luật thầm lặng",
+      "ttsText": "Lựa chọn nào nghe cũng nhỏ — nhưng cái nào cũng cần dám từ bỏ lợi nhuận ngắn hạn.",
+      "ttsStyle": "Quieter, closer, deeply intimate — like leaning in softly over the table. Pause ~350ms at the em-dash; let the final phrase linger warmly.",
+      "audioCue": "empathy_stillness",
+      "visualIntent": "Quiet close-up of a roaster's hands resting a tray of freshly roasted beans on a honey-oak table; curling aromatic steam catches golden side-light while ambient music dips softly.",
+      "proofFacts": [
+        "Nhịp đồng cảm / chiêm nghiệm chiến lược — không bổ sung số liệu mới"
+      ]
+    },
+    {
+      "shotId": "s31",
+      "actId": "act3",
+      "beatRole": "action_4_store_portfolio",
+      "estimatedSec": 8.8,
+      "cadence": "1s continuous panoramic pan (24fps) + 3s ensemble handoff poses",
+      "harryDavidMirror": "S7-S8: Foreground leaf match-cut wipe -> continuous panoramic kitchen relay pan",
+      "displayText": "04 · Danh mục mặt bằng",
+      "ttsText": "Bốn là mặt bằng. Không dồn hết vào một flagship hào nhoáng — họ đan xen hẻm nhỏ, tầng trệt Em Village, khối đế văn phòng và không gian di sản.",
+      "ttsStyle": "Warm expanding energy matching the panoramic camera reveal. Use 'Em Village' so VieNeu-TTS reads English 'M' crisply rather than Vietnamese 'Mờ'.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "1-frame dark foliage foreground match-cut wipe transitions into a seamless single-take horizontal panoramic mural adapted for 9:16 vertical framing: a single paper cup passes hand-to-hand across 4 connected architectural worlds — (1) leafy Saigon alley shop, (2) ground floor of M Village residence, (3) modern office tower lobby (Centec/MPlaza/Somerset feel), and (4) tiled heritage house.",
+      "proofFacts": [
+        "Danh mục mặt bằng đan xen nhà hẻm, tầng trệt căn hộ dịch vụ M Village, khối đế tòa nhà văn phòng (Centec, MPlaza, Somerset) và không gian di sản"
+      ]
+    },
+    {
+      "shotId": "s32",
+      "actId": "act3",
+      "beatRole": "contrast_payoff",
+      "estimatedSec": 4.2,
+      "cadence": "Hold still frame + slow floating golden pollen dust",
+      "harryDavidMirror": "Pre-end-card silence drop mirroring H&D 46s drop (-42.2 dB)",
+      "displayText": "Chắt lọc qua từng tách cà phê",
+      "ttsText": "Không thắng bằng phô trương — mà bằng sự chắt lọc qua từng tách cà phê.",
+      "ttsStyle": "Drop background music to near/complete silence before this line. Deliver bare, clear, poetic warmth with a deliberate ~350ms pause at the em-dash.",
+      "audioCue": "silence_drop",
+      "visualIntent": "Intimate medium close-up of two hands passing one warm ceramic coffee cup through a sunlit timber window frame; motion pauses softly leaving only golden dust motes suspended in diagonal sunlight.",
+      "proofFacts": [
+        "Câu kết tương phản trước bài học — không bổ sung số liệu mới"
+      ]
+    },
+    {
+      "shotId": "s41",
+      "actId": "act4",
+      "beatRole": "lesson_takeaway",
+      "estimatedSec": 5.8,
+      "cadence": "1s gentle convergence ease + 2s painted ink stamp pops",
+      "harryDavidMirror": "Case-study adaptation before H&D S9 lockup (requested by user)",
+      "displayText": "4 điểm cân bằng · Đi đường dài",
+      "ttsText": "Bài học rất rõ: đứng vững không cần chạy về một cực đoan — mà là dám chọn đúng bốn điểm cân bằng để đi đường dài.",
+      "ttsStyle": "Calm conviction and clarity — uplifting without sounding salesy or preachy. Gentle emphasis on 'bốn điểm cân bằng' and warm settling tone on 'đi đường dài'.",
+      "audioCue": "clean_resolve",
+      "visualIntent": "Cream textured parchment background framed in sage green botanical border. Four small hand-painted gouache medallions (coffee bean, oatmilk swirl, 21:30 wooden sign, 4-roof mini silhouette) settle symmetrically around a balanced espresso cup, echoing the 8 -> 47 growth arc cleanly.",
+      "proofFacts": [
+        "Tổng hợp từ đúng 4 lựa chọn đã chứng minh ở s21, s22, s23a/b và s31"
+      ]
+    },
+    {
+      "shotId": "s42",
+      "actId": "act4",
+      "beatRole": "hero_lockup",
+      "estimatedSec": 5.8,
+      "cadence": "1s slow push-in zoom (~6% scale over 5.8s) + warm dust motes",
+      "harryDavidMirror": "S9: Hero gift basket tight lockup with slow push-in & diegetic logo",
+      "displayText": "Every Half",
+      "ttsText": "Every Half. Bắt đầu từ hạt cà phê Việt — lớn lên bền bỉ, giữa một thị trường đầy ồn ào.",
+      "ttsStyle": "Final signature sign-off, resonant and unhurried. Pronounce 'Every Half' cleanly in warm English. Leave ~1.2s of acoustic chord ring-out fading to silence after the last syllable.",
+      "audioCue": "clean_resolve",
+      "visualIntent": "Tight storybook gouache hero packshot on a honey-oak counter in front of a sunlit window: Every Half roasted coffee bean bag, iced oatmilk latte cup, ceramic mug, and minimalist gift box with diegetic crest printed directly on the packaging; gentle 6% slow push-in and tiny persistent corner watermark.",
+      "proofFacts": [
+        "Thương hiệu: Every Half Coffee Roasters"
+      ]
+    }
+  ]
+}

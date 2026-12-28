@@ -12,7 +12,7 @@ description: >-
 
 # Video Motion Render & Pixel QA (`video-motion-render-qa`)
 
-Skill chuyên **biến Storyboard tĩnh + Master Audio Bodi thành file MP4 chuẩn phát hành**, đồng thời hỗ trợ xuất thêm biến thể tốc độ tùy ý (từ chậm hơn đến nhanh hơn, giữ nguyên bản `1.0x`) mà không bị drop-frame hay suy hao nén 2 lần.
+Skill chuyên **biến Storyboard tĩnh + Master Audio Đức Trí (VieNeu-TTS) thành file MP4 chuẩn phát hành**, đồng thời hỗ trợ xuất thêm biến thể tốc độ tùy ý (từ chậm hơn đến nhanh hơn, giữ nguyên bản `1.0x`) mà không bị drop-frame hay suy hao nén 2 lần.
 
 > **Nguyên tắc Zero Duplication:** **BẮT BUỘC kích hoạt `/product-designer` (`/Users/apple/.gemini/config/skills/product-designer/SKILL.md`)** để khóa cứng Rule 3 (0 raw emoji, Phosphor/SVGL), Rule 5 (typography), và Rule 6 (`window.__seekToTime(t)` deterministic virtual clock).
 
@@ -73,7 +73,7 @@ Xuất vào `<project>/renders/` tuân thủ **`motion-render-contract` (`v1.0.0
        --out "<project>/renders/<slug>-full-x1.15.mp4" \
        --fps 30 --speed 1.15
      ```
-   - Script tự động nối chuỗi bộ lọc `atempo` (hỗ trợ mọi tốc độ từ `0.25x` → `4.0x`, giữ nguyên cao độ giọng `Bodi`) và render lại **native `30fps`** (`t_orig = (i / fps) * speed`) nên 0 drop-frame và 0 nén kép H.264!
+   - Script tự động nối chuỗi bộ lọc `atempo` (hỗ trợ mọi tốc độ từ `0.25x` → `4.0x`, giữ nguyên cao độ giọng `Đức Trí`) và render lại **native `30fps`** (`t_orig = (i / fps) * speed`) nên 0 drop-frame và 0 nén kép H.264!
 4. **Bước 4 — Soft Gate 2 Tầng (`read_file`) & Hard Gate (`HG-01` → `HG-06`):**
    - Mở `contact-sheet.png` và toàn bộ `spotchecks/*.png` bằng `read_file`. Nếu phát hiện bất kỳ lỗi căn chỉnh nào → sửa `full-video.html` và render lại ngay!
    - Cập nhật `pixelQaPassed: true` trong `render.manifest.json` và chạy:

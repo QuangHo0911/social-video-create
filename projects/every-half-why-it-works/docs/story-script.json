@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "contractName": "shot-script-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-why-it-works",
+    "title": "Vì Sao Every Half Thành Công? Giải Mã 3 Đòn Bẩy Đằng Sau Biên Lãi 14%–16%",
+    "aspectRatio": "9:16",
+    "resolution": "1080x1920",
+    "targetFps": 24,
+    "languageMode": "vi_en_bilingual",
+    "targetVoice": "Đức Trí",
+    "targetLufs": -16.0,
+    "styleReference": "/Users/apple/Downloads/harry_&_david_-_90_years_of_sharing (1080p).mp4",
+    "artStyle": "Mid-Century Storybook Gouache & Editorial Cel Animation (same visual DNA as Video #1: parchment #FAFCF8, sage green #4D695B, plum purple #7E62AD, EV HA monogram, hybrid 1s/2s/3s cadence)"
+  },
+  "sourceStory": {
+    "formula": "3-2-1",
+    "delegatedToShareYourThought": true,
+    "tone": "Warm, analytical, grounded Southern Vietnamese storytelling (Đức Trí, VieNeu-TTS v3 Turbo) — like a sharp F&B analyst sharing real receipts and field notes over a morning cup",
+    "summary": "Nhìn từ dữ liệu hóa đơn công khai (nhịp đơn tăng 3,44x YoY) và hồ sơ mô hình 47 cửa hàng của Every Half Coffee Roasters, thành công ở khung giá 50.000–85.000 ₫ (giữ biên lãi cửa hàng quanh 14%–16% và gọi 11 triệu USD) đến từ 3 trụ cột khớp chặt: (1) Danh mục mặt bằng lai gồm 5 loại hình né ngã tư đắt đỏ, (2) Tự rang bằng Loring/Giesen & làm việc trực tiếp với nông hộ Việt để kéo giá vốn hạt, và (3) Chiến lược trải nghiệm không phá giá (bỏ phụ phí sữa yến mạch với nghịch lý giá sỉ Oatside, quầy mở Modbar, QR VAT 8%, Zalo Mini App + Loyalty kép & Drip Bag)."
+  },
+  "logicAudit": {
+    "challengeStatement": "Làm sao một chuỗi cà phê đặc sản bán ở khung giá 50.000–85.000 ₫/ly vẫn mở rộng lên 47 quán, tăng 3,44x lượng đơn/ngày theo mã thuế, gọi 11 triệu USD và giữ biên lãi cửa hàng quanh 14%–16% mà không đốt tiền khuyến mãi đại trà?",
+    "actionStatement": "Giải quyết đồng bộ đúng 3 bài toán cấu trúc: (1) giảm chi phí thuê & nhân sự ca vắng bằng 5 loại hình mặt bằng lai, (2) cắt giá vốn hạt và chủ động nguồn cung bằng tự rang & liên kết trực tiếp vùng trồng Việt, (3) tăng chuyển đổi, giá trị đơn & tần suất quay lại bằng đổi sữa yến mạch 0đ (giảm ~3.500 ₫ giá sỉ so với Meiji), Modbar, QR VAT 8%, Zalo Mini App và Loyalty kép.",
+    "challengeActionAligned": true,
+    "fabricatedDataCount": 0,
+    "notes": "Phân tầng minh bạch theo 03-source-register-and-evidence-audit.md: mọi số Tầng 1 (47 quán, 11M USD, EBIT 14–16% DSG, 5 hóa đơn, 8->18->50 ha, Loring S15/Giesen, HCV Global Coffee Awards 2025, giảm giá 8–10% + miễn phí Oatmilk 2025, xin lỗi & gia hạn bỏ thẻ giấy 21–22/06/2026) đều đã kiểm chứng; mọi số Tầng 2/3 (COGS hạt 150k–185k/kg, tiết kiệm 5–8k/ly, Oatside 6.200đ vs Meiji 9.700đ, nhân sự Office 16,6%, hoàn vốn 8,2 tháng, ứng vốn mùa vụ 8–10 tỷ/vụ) đều ghi rõ 'ước tính' hoặc 'theo giá sỉ tham chiếu' trên hình và trong lời thoại."
+  },
+  "empathyBeats": [
+    {
+      "shotId": "s33",
+      "purpose": "Khoảng lắng trung thực về cái giá đánh đổi của tự rang & direct trade: đòi hỏi quy mô tối thiểu 20+ quán để hòa vốn xưởng và vốn lưu động mùa vụ 8–10 tỷ ₫/vụ để đồng hành cùng nông dân."
+    }
+  ],
+  "acts": [
+    {
+      "actId": "act1",
+      "title": "Act 1 — Chứng Cứ Hóa Đơn & 3 Đòn Bẩy",
+      "timeRangeSec": "0.0 - 17.5",
+      "colorMood": "Giấy dó bình minh ấm #FAFCF8, vàng bơ #F3F087, mực nâu cà phê #2D221E, nhấn tím #7E62AD",
+      "harryDavidMirror": "Shot 1 (Establishing dawn + hero metric reveal) + Shot 2 (Founders MS two-shot framing 3 levers)"
+    },
+    {
+      "actId": "act2",
+      "title": "Act 2 — Trụ Cột 1: Danh Mục 5 Loại Hình Mặt Bằng",
+      "timeRangeSec": "17.5 - 45.0",
+      "colorMood": "Xanh sage đô thị #4D695B, gỗ mật ong #C79D71, ánh đèn 18:00 sảnh văn phòng vs nắng cuối tuần Sala",
+      "harryDavidMirror": "Shot 7-8 adapted: panoramic architectural contrast panning across 5 store formats"
+    },
+    {
+      "actId": "act3",
+      "title": "Act 3 — Trụ Cột 2: Tự Rang & Đi Thẳng Tới Farm",
+      "timeRangeSec": "45.0 - 71.0",
+      "colorMood": "Đất đỏ bazan & đỏ quả chín #8B3428, xanh lá cà phê #A8C161, ánh đồng trống rang Loring ấm",
+      "harryDavidMirror": "Shot 3-4 (Coffee cherries -> farm direct trade) + Shot 5 (Calm trade-off stillness)"
+    },
+    {
+      "actId": "act4",
+      "title": "Act 4 — Trụ Cột 3: Tối Ưu CX Không Phá Giá & Kết Luận",
+      "timeRangeSec": "71.0 - 114.0",
+      "colorMood": "Kem yến mạch #F6F8E9, ánh vàng Modbar, tím mận #7E62AD, nắng cửa sổ Sài Gòn & Hero lockup",
+      "harryDavidMirror": "Shot 6 (Oatmilk transformation shimmer) + Silence Drop + Shot 9 (Hero packshot push-in ~6%)"
+    }
+  ],
+  "shots": [
+    {
+      "shotId": "s11",
+      "actId": "act1",
+      "beatRole": "hook_evidence",
+      "estimatedSec": 8.5,
+      "cadence": "1s gentle camera push on gouache receipt desk + 2s ink number stamp",
+      "harryDavidMirror": "S1: Opening establishing sunlit reveal (adapted to Sala & M-Invoice receipts)",
+      "displayText": "50k–85k ₫ · Đơn/ngày ×3,44 (mã thuế)",
+      "ttsText": "Every Half bán cà phê đặc sản chỉ năm mươi đến tám mươi lăm nghìn đồng, mà nhịp đơn toàn chuỗi vẫn tăng gấp ba phẩy bốn bốn lần chỉ sau một năm.",
+      "ttsStyle": "Calm, intriguing Southern Vietnamese opening (Đức Trí). Pronounce 'Every Half' cleanly in English; let 'ba phẩy bốn bốn lần' land crisply.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Sunlit mid-century gouache counter in Sala at dusk: two thermal/e-invoice receipts gently unfold (#120244 Sala 18:25 and MCCQT 1.054 -> 3.622 đơn/ngày), stamped with hand-inked '×3,44 YoY'.",
+      "proofFacts": [
+        "[T1] Menu cuối 2026: 50.000–85.000 ₫/ly (everyhalf.vn / app đặt món)",
+        "[T1] HĐ GTGT MTT 11/02/2025 (44.285 HĐ/42 ngày = 1.054 đơn/ngày) vs 30/01/2026 (108.665 HĐ/30 ngày = 3.622 đơn/ngày) -> x3,44 YoY (có thể gồm tỷ lệ nhỏ HĐ hủy/điều chỉnh)"
+      ]
+    },
+    {
+      "shotId": "s12",
+      "actId": "act1",
+      "beatRole": "thesis_framing",
+      "estimatedSec": 9.0,
+      "cadence": "1s subtle background drift + 3s founders pose swap",
+      "harryDavidMirror": "S2: Founders MS two-shot under dappled shadows",
+      "displayText": "EBIT quán ~14%–16% (DSG) · 3 đòn bẩy",
+      "ttsText": "Bí quyết đứng sau biên lãi cửa hàng quanh mười bốn đến mười sáu phần trăm không phải khuyến mãi — mà là ba đòn bẩy vận hành khớp chặt với nhau.",
+      "ttsStyle": "Grounded, analytical warmth. Pause ~300ms at the em-dash before naming the 3 levers.",
+      "audioCue": "tension_pulse",
+      "visualIntent": "Founders (Võ Duy Phú & Trần Lê Minh Trúc, patched real EV HA logo) stand calm in center while 3 painted icon badges float subtly around them: (1) 5 mặt bằng, (2) Loring & Farm, (3) Oatside & Zalo Mini App.",
+      "proofFacts": [
+        "[T1] DSG Consumer Partners (07/2026): mature store operating margin mid-teens (14%–16%)"
+      ]
+    },
+    {
+      "shotId": "s21",
+      "actId": "act2",
+      "beatRole": "pillar_1_real_estate_intro",
+      "estimatedSec": 9.0,
+      "cadence": "1s smooth horizontal pan across Saigon corner -> quiet lobby",
+      "harryDavidMirror": "S7: Foreground leaf wipe into real-estate overview",
+      "displayText": "01 · 47 quán · 5 loại hình (né ngã tư)",
+      "ttsText": "Một là danh mục mặt bằng lai. Thay vì đấu giá ngã tư đắt đỏ, Every Half chia bốn mươi bảy quán vào năm loại hình để giữ tiền thuê ước quanh mười lăm phần trăm.",
+      "ttsStyle": "Steady rhythmic pace; crisp pause after 'Một là danh mục mặt bằng lai.' and clear English pronunciation of 'Every Half'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Split gouache map: faded crowded corner crossroads marked '20–25% DT (tham chiếu)' recedes behind a crisp sage-framed grid showing 47 miniature painted store tiles grouped into 5 color-coded archetypes (10 / 4 / 10 / 11 / 12).",
+      "proofFacts": [
+        "[T1] 47 cửa hàng xác nhận trên everyhalf.vn/en/location (12/2026): 34 HCM, 8 HN, 3 ĐN/Hội An, 1 Lâm Đồng, 1 Bình Dương",
+        "[T2/T3] Thuê mặt bằng ước tính bình quân 15,5% DT thuần (né ngã tư 20–25%)"
+      ]
+    },
+    {
+      "shotId": "s22",
+      "actId": "act2",
+      "beatRole": "pillar_1_office_vs_shophouse",
+      "estimatedSec": 10.0,
+      "cadence": "2s clock flip 18:00 + split day-to-weekend light shift",
+      "harryDavidMirror": "S8: Panoramic relay pan comparing two worlds side-by-side",
+      "displayText": "10 Office Lobby (đóng 18:00) ↔ 14 Shophouse",
+      "ttsText": "Mười quán sảnh văn phòng đóng cửa lúc sáu giờ tối, cắt hẳn ca vắng để hoàn vốn ước chỉ tám tháng — còn mười bốn căn sóp hao giữ khách đều cả cuối tuần.",
+      "ttsStyle": "Clear contrast between weekday efficiency and weekend warmth; 'sóp hao' phonetically renders English 'shophouse' cleanly for VieNeu-TTS.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Two-panel vertical storybook scene: top panel shows minimalist stainless-steel Office Lobby (mPlaza/Hallmark) dimming at 18:00 ('nhân sự ~16,6%, EBIT ~20,5% ước tính'); bottom panel shows sunny 2-floor Sala Shophouse humming on Saturday ('bill #120244: 244 đơn lúc 18:25').",
+      "proofFacts": [
+        "[T1] Giờ mở cửa Google Maps: mPlaza/The Hallmark đóng 18:00 (Hallmark nghỉ CN); Sala bill #120244 lúc 18:25 T7",
+        "[T2/T3] V1 Office Lobby (10 quán): nhân sự 16,6%, Store EBIT ~20,5%, payback ~8,2 tháng; V2A (4) + V2B (10) = 14 Shophouse"
+      ]
+    },
+    {
+      "shotId": "s23",
+      "actId": "act2",
+      "beatRole": "pillar_1_flagship_and_sandbox",
+      "estimatedSec": 9.5,
+      "cadence": "1s gentle zoom-out revealing interconnected neighborhood map",
+      "harryDavidMirror": "S8 continuation: ensemble architectural worlds",
+      "displayText": "11 Nhà phố/Flagship · 12 M Village & Kiosk",
+      "ttsText": "Mười một nhà phố trung tâm và flagship lo độ phủ thương hiệu. Còn mười hai điểm cộng sinh Em Village và kiosk giúp thử nghiệm thị trường với vốn nhẹ hơn nhiều.",
+      "ttsStyle": "Warm confident delivery; verify 'flagship' and 'Em Village' sound clean in English.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Warm gouache diptych: left shows heritage/core townhouse (Ngô Văn Năm, Hai Bà Trưng, Thảo Điền) glowing as brand anchor; right shows leafy M Village courtyard & compact Ngọc Hà kiosk ('CapEx ~660 tr ước tính, sẵn bãi xe').",
+      "proofFacts": [
+        "[T1] M Village là cổ đông/bệ đỡ ban đầu (Sandbox Võ Thị Sáu 2021); HĐ Ngọc Hà #2399 (~80 đơn/ngày); HĐ NVN #10049 (~239 đơn/ngày)",
+        "[T2/T3] V3 (11 quán, CapEx ~1,53 tỷ) & V4 Hospitality/Kiosk (12 quán, CapEx ~660 tr, EBIT ~14,8%)"
+      ]
+    },
+    {
+      "shotId": "s31",
+      "actId": "act3",
+      "beatRole": "pillar_2_farm_direct",
+      "estimatedSec": 9.0,
+      "cadence": "2s close-up farmer hands & ripe red cherries (12fps)",
+      "harryDavidMirror": "S3: Seed/cherry in open palm with sunlit rim-light",
+      "displayText": "02 · Direct Trade: 8 → 18 ha (mục tiêu 50 ha)",
+      "ttsText": "Hai là đi thẳng tới farm ở Đắk Lắk, Cầu Đất, Điện Biên — nâng vùng trồng lên mười tám héc-ta, với dòng Fine Robusta đoạt Huy chương Vàng quốc tế.",
+      "ttsStyle": "Respectful craft storytelling; crisp articulation on highland names and 'Fine Robusta'.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Close-up gouache hands holding ripe crimson Fine Robusta cherries over highland mist map linking Đắk Lắk (Cư M'gar), Cầu Đất, Điện Biên, accented by a painted gold medallion 'HCV Global Coffee Awards 2025'.",
+      "proofFacts": [
+        "[T1] Hợp tác nông hộ Đắk Lắk (Đạm Farm Cư M'gar), Cầu Đất, Điện Biên; vùng trồng 8 ha (2025) -> 18 ha (2026) -> mục tiêu 50 ha (everyhalf.vn, CafeF, VnEconomy)",
+        "[T1] Fine Robusta Cư M'gar đạt Gold (Filter Coffee – Robusta) tại Global Coffee Awards 2025 (everyhalf.vn)"
+      ]
+    },
+    {
+      "shotId": "s32",
+      "actId": "act3",
+      "beatRole": "pillar_2_self_roast_cogs",
+      "estimatedSec": 9.5,
+      "cadence": "2s rotating drum warmth + 1s cost comparison bar slide",
+      "harryDavidMirror": "S4: Craft transformation inside Thảo Điền roastery",
+      "displayText": "Loring S15 & Giesen · Tiết kiệm ước 5–8k ₫/ly",
+      "ttsText": "Tự rang bằng máy Loring và Giesen ngay tại xưởng Thảo Điền giúp giá vốn hạt ước chỉ còn ba nghìn ba đến bốn nghìn ba mỗi ly — tiết kiệm năm đến tám nghìn so với mua ngoài.",
+      "ttsStyle": "Warm reassuring clarity; keep numbers flowing naturally with a crisp pause at the em-dash.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Open solar-roofed Thảo Điền roastery (>600 m²) painted in warm terracotta and honey wood with copper Loring S15 drum; clean hand-drawn comparison bar: 'Mua rang sẵn 450–650k/kg (9–13k/ly)' vs 'Tự rang ước 150–185k/kg (3,3–4,3k/shot)'.",
+      "proofFacts": [
+        "[T1] 2 xưởng rang; Thảo Điền >600 m² tích hợp điện mặt trời, Loring S15, Giesen W6A/W1A (The Investor, Sprudge)",
+        "[T2/T3] Giá thành ước tính sau 17% hao hụt rang + 30k/kg vận hành: Fine Robusta 150–185k/kg (~3.300 ₫/20g), Arabica 200–260k/kg (~4.300 ₫/19g), tiết kiệm 5–8k ₫/ly"
+      ]
+    },
+    {
+      "shotId": "s33",
+      "actId": "act3",
+      "beatRole": "empathy_beat_tradeoff",
+      "estimatedSec": 8.0,
+      "cadence": "1s drifting roasted-bean steam & soft dust motes",
+      "harryDavidMirror": "H&D mid-film RMS dip stillness",
+      "displayText": "Đánh đổi: ≥20 quán & vốn mùa vụ 8–10 tỷ/vụ",
+      "ttsText": "Nhưng lợi thế nào cũng có giá. Xưởng rang chỉ hòa vốn từ hai mươi quán trở lên — và mỗi mùa vụ phải ứng trước khoảng tám đến mười tỷ đồng.",
+      "ttsStyle": "Lower, closer, reflective empathy beat; unhurried pacing letting the trade-off sink in.",
+      "audioCue": "empathy_stillness",
+      "visualIntent": "Quiet close-up of burlap green-bean sacks stacked neatly in a cool warehouse beside a wooden cupping tray; soft diagonal light catches rising steam while score drops gently.",
+      "proofFacts": [
+        "[T2/T3] Ngưỡng hòa vốn xưởng Loring/Giesen ~20–40+ quán (1,5–2,5 tấn/tháng); vốn lưu động mùa vụ T11–T2 ước 8–10 tỷ ₫/vụ để gom nhân xanh"
+      ]
+    },
+    {
+      "shotId": "s41",
+      "actId": "act4",
+      "beatRole": "pillar_3_oatmilk_paradox",
+      "estimatedSec": 10.5,
+      "cadence": "2s silky oatmilk swirl + golden halftone bloom (12fps)",
+      "harryDavidMirror": "S6: Signature brand transformation (oatmilk ribbon bloom)",
+      "displayText": "03 · Miễn phụ phí Oat Milk (−3.500 ₫ giá sỉ)",
+      "ttsText": "Ba là trải nghiệm không phá giá. Năm hai nghìn không trăm hai mươi lăm, họ bỏ phụ phí sữa yến mạch — nhưng theo giá sỉ, ốt sai còn rẻ hơn sữa tươi Meiji khoảng ba nghìn rưỡi mỗi ly.",
+      "ttsStyle": "Warm slight lift on 'nhưng theo giá sỉ'; 'ốt sai' phonetically renders English 'Oatside' cleanly for VieNeu-TTS.",
+      "audioCue": "warm_reveal",
+      "visualIntent": "Close-up gouache glass espresso receiving a silky ribbon of Oatside oatmilk that blooms with warm golden sparkles; side pill shows 'Tham chiếu sỉ 180ml: Meiji ~9.700 ₫ vs Oatside ~6.200 ₫ (−36%)'. Sub-note: 'Giảm giá cà phê máy 8–10% (7/2025)'.",
+      "proofFacts": [
+        "[T1] Tháng 7/2025: bỏ hoàn toàn phụ phí sữa hạt/yến mạch và giảm 8–10% giá cà phê máy (VietnamBiz, Kinh Tế Đồ Uống)",
+        "[T2] Giá sỉ TP.HCM tham chiếu (180 ml/ly Latte 70k): Meiji 946 ml ~9.700 ₫ vs Oatside Barista 1 L ~6.200 ₫ -> giảm ~3.500 ₫/ly (-36%)"
+      ]
+    },
+    {
+      "shotId": "s42",
+      "actId": "act4",
+      "beatRole": "pillar_3_modbar_and_vat",
+      "estimatedSec": 9.0,
+      "cadence": "2s barista conversation across low Modbar counter + 1s QR ticket glow",
+      "harryDavidMirror": "S5: Low-angle inviting hospitality framing",
+      "displayText": "Quầy mở Modbar · QR xuất VAT 8% (2 giờ)",
+      "ttsText": "Quầy mở Modbar giúp barista tư vấn trực diện, dễ ghép thêm bánh ngọt. Còn mã QR tự xuất hóa đơn VAT tám phần trăm trong hai giờ giữ mượt các đơn văn phòng.",
+      "ttsStyle": "Smooth practical rhythm; check 'Modbar', 'QR', and 'VAT' during Stage 4 listening audit.",
+      "audioCue": "steady_groove",
+      "visualIntent": "Wide warm gouache Modbar counter with zero bulky machine wall blocking eye contact; pastry case (Croissant) at eye level; foreground iPOS bill highlights small QR code 'VAT 8% trong 2 giờ'.",
+      "proofFacts": [
+        "[T1] Hệ máy Modbar âm bàn & La Marzocco (The Investor, Sprudge); QR tự xuất HĐĐT VAT 8% trong 2h liên thông iPOS + M-Invoice (trên bill thật)"
+      ]
+    },
+    {
+      "shotId": "s43",
+      "actId": "act4",
+      "beatRole": "pillar_3_zalo_mini_app_fix",
+      "estimatedSec": 9.5,
+      "cadence": "1s crisp card-flip transition from paper stamp card to phone screen",
+      "harryDavidMirror": "Contrast transition mirroring honest operational friction",
+      "displayText": "Bỏ thẻ giấy (6/2026) → Zalo Mini App",
+      "ttsText": "Khi bỏ thẻ giấy giữa năm hai nghìn hai mươi sáu gây tranh cãi, Every Half xin lỗi, gia hạn quy đổi rồi chuyển hẳn sang Zalo Mini App — không cần tải thêm app nặng.",
+      "ttsStyle": "Honest, measured journalistic warmth — acknowledging friction cleanly before showing the fix.",
+      "audioCue": "contrast_cut",
+      "visualIntent": "Hand-painted paper stamp card slides beside a phone showing clean Zalo Mini App screen (plum #7E62AD badge, 'Gia hạn đóng mộc 21/06 → Số hóa 22/06/2026'), zero harsh error UI.",
+      "proofFacts": [
+        "[T1] Bỏ thẻ giấy giữa 2026 gây tranh luận; Every Half xin lỗi, gia hạn đóng mộc tới 21/06/2026, chuyển đổi số từ 22/06/2026, hỗ trợ quy đổi tem cũ trên Zalo Mini App không cần tải app (CafeF, everyhalf.vn, oazbs.vn)"
+      ]
+    },
+    {
+      "shotId": "s44",
+      "actId": "act4",
+      "beatRole": "contrast_payoff_loyalty",
+      "estimatedSec": 8.5,
+      "cadence": "Hold still sunlit handoff frame + gentle floating pollen dust",
+      "harryDavidMirror": "Pre-end-card silence drop mirroring H&D 46s drop",
+      "displayText": "10 tem tặng 1 · 4 hạng · Drip Bag đa kênh",
+      "ttsText": "Không chạy voucher giảm năm mươi phần trăm — họ giữ khách bằng Loyalty kép: mười tem tặng một, bốn hạng thành viên, và hộp Drip Bag mang về.",
+      "ttsStyle": "Drop score to complete silence right before this line. Bare, clear, poetic conviction.",
+      "audioCue": "silence_drop",
+      "visualIntent": "Sunlit timber counter close-up: purple loyalty stamp progress bar ('10 tem → 1 ly · NEW/FRIEND/CHAMPION/SOULMATE') floats lightly next to hands passing a ceramic cup and minimalist Drip Bag box.",
+      "proofFacts": [
+        "[T1] Loyalty kép: tích tem mua 10 tặng 1 có kỳ hạn + 1.000 ₫ = 1 điểm (12 tháng, 4 hạng NEW/FRIEND/CHAMPION/SOULMATE); Drip Bag & hạt 250g bán tại quầy, everyhalf.vn, Shopee/Lazada, siêu thị"
+      ]
+    },
+    {
+      "shotId": "s45",
+      "actId": "act4",
+      "beatRole": "core_message_hero_lockup",
+      "estimatedSec": 9.0,
+      "cadence": "1s slow push-in (~6% scale) + warm acoustic ring-out",
+      "harryDavidMirror": "S9: Hero packshot tight lockup with diegetic EV HA logo",
+      "displayText": "47 quán · 11 triệu USD · 3 trụ cột khớp nhau",
+      "ttsText": "Ba trụ cột khớp nhau giải thích con số bốn mươi bảy quán và mười một triệu USD. Every Half thắng không bằng phô trương — mà bằng kỷ luật vận hành.",
+      "ttsStyle": "Final signature sign-off, resonant and unhurried. Plain 'USD' reads cleanly; leave ~1.5s warm chord fade.",
+      "audioCue": "clean_resolve",
+      "visualIntent": "Hero gouache packshot reused & refined with centered EV HA logo on matte forest-green coffee bag, iced oatmilk latte, purple ribbon gift box, and 3 small painted stamps fading softly along top ('Mặt bằng · Tự rang · CX'). Subtle corner watermark.",
+      "proofFacts": [
+        "[T1] 47 cửa hàng (everyhalf.vn, 12/2026) & tổng vốn công khai 11 triệu USD (Pre-Series A $3M + Series A $8M, Openspace & DSG)",
+        "Bài toán chặng 50->100 quán: giữ đồng đều chất lượng ở tốc độ mở ~2 quán/tháng, chống chịu giá nhân xanh và mở rộng CPG"
+      ]
+    }
+  ]
+}

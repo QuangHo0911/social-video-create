@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Act 2 Storyboard — 5 Loại Hình Mặt Bằng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1c1917; display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; font-family: 'Be Vietnam Pro', -apple-system, sans-serif; }
+  .shot-frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F4EE; color: #2B1F19; }
+  .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(43,31,25,0) 58%, rgba(43,31,25,0.20) 100%); }
+  .card {
+    position: absolute; background: rgba(250,248,242,0.94); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 22px; padding: 26px 32px;
+    box-shadow: 0 16px 36px rgba(43,31,25,0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7E62AD; margin-bottom: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7E62AD; }
+  .headline { font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #2B1F19; }
+  .headline .accent { color: #7E62AD; }
+  .sub { margin-top: 8px; font-size: 24px; font-weight: 500; line-height: 1.38; color: #54453D; }
+  .corner-pill {
+    position: absolute; left: 60px; top: 68px; right: 60px;
+    background: rgba(250,248,242,0.92); border: 1.5px solid rgba(134,55,45,0.25);
+    border-radius: 18px; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 12px 26px rgba(43,31,25,0.12);
+  }
+  .corner-pill .l { font-size: 24px; font-weight: 700; color: #86372D; }
+  .corner-pill .r { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; color: #2B1F19; background: rgba(134,55,45,0.10); padding: 6px 14px; border-radius: 10px; }
+  .grid-card {
+    position: absolute; left: 60px; right: 60px; top: 960px;
+    background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.14);
+    border-radius: 26px; padding: 30px 32px;
+    box-shadow: 0 20px 44px rgba(22,39,37,0.14);
+  }
+  .tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin: 22px 0 20px; }
+  .tile { aspect-ratio: 1; border-radius: 8px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 21px; font-weight: 600; color: #2B1F19; }
+  .leg-i { display: flex; align-items: center; gap: 10px; }
+  .sw { width: 16px; height: 16px; border-radius: 5px; flex-shrink: 0; }
+  .panel-badge {
+    position: absolute; background: rgba(250,248,242,0.94); border: 1.5px solid rgba(43,31,25,0.14);
+    border-radius: 20px; padding: 20px 26px; box-shadow: 0 14px 32px rgba(22,39,37,0.16);
+  }
+  .pb-k { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #7E62AD; letter-spacing: 0.03em; }
+  .pb-t { font-size: 32px; font-weight: 800; line-height: 1.22; color: #162725; margin-top: 4px; }
+  .pb-s { font-size: 22px; font-weight: 500; line-height: 1.35; color: #54453D; margin-top: 4px; }
+  .wm { position: absolute; right: 44px; bottom: 40px; width: 64px; opacity: 0.9; filter: drop-shadow(0 3px 10px rgba(22,39,37,0.45)); }
+</style>
+</head>
+<body>
+
+<section class="shot-frame" data-shot-id="s21">
+  <img class="bg-img" src="../assets/photos/s21_corner_vs_grid_9x16.jpg" alt="Saigon corner vs courtyard">
+  <div class="vignette"></div><div class="grain"></div>
+
+  <div class="corner-pill">
+    <span class="l">Tránh đấu giá ngã tư hai mặt tiền</span>
+    <span class="r">20%–25% DT (tham chiếu)</span>
+  </div>
+
+  <div class="grid-card">
+    <div class="kicker"><span class="dot"></span>01 · DANH MỤC MẶT BẰNG LAI (47 QUÁN)</div>
+    <div class="headline">5 loại hình · thuê <span class="accent">~15,5%</span> ước tính</div>
+    <div class="sub">Nguồn: everyhalf.vn (12/2026) · phân loại mô hình Tầng 2/3</div>
+    <div class="tiles">
+      <!-- 10 Office Lobby -->
+      <div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div>
+      <div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div><div class="tile" style="background:#D97757"></div>
+      <!-- 4 Shophouse A -->
+      <div class="tile" style="background:#2A8C7E"></div><div class="tile" style="background:#2A8C7E"></div><div class="tile" style="background:#2A8C7E"></div><div class="tile" style="background:#2A8C7E"></div>
+      <!-- 10 Shophouse Std -->
+      <div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div>
+      <div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div><div class="tile" style="background:#4A7B9D"></div>
+      <!-- 11 Townhouse Core & Flagship -->
+      <div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div>
+      <div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div><div class="tile" style="background:#7E62AD"></div>
+      <!-- 12 Hospitality & Kiosk -->
+      <div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div>
+      <div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div><div class="tile" style="background:#6B9350"></div>
+    </div>
+    <div class="legend">
+      <div class="leg-i"><span class="sw" style="background:#D97757"></span>10 Office Lobby (đóng 18:00)</div>
+      <div class="leg-i"><span class="sw" style="background:#2A8C7E"></span>4 Shophouse hạng A</div>
+      <div class="leg-i"><span class="sw" style="background:#4A7B9D"></span>10 Shophouse tiêu chuẩn</div>
+      <div class="leg-i"><span class="sw" style="background:#7E62AD"></span>11 Nhà phố &amp; Flagship</div>
+      <div class="leg-i" style="grid-column:1/-1"><span class="sw" style="background:#6B9350"></span>12 Cộng sinh M Village, Somerset &amp; Kiosk mới</div>
+    </div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s22">
+  <img class="bg-img" src="../assets/photos/s22_office_vs_sala_9x16.jpg" alt="Office lobby vs Sala shophouse">
+  <div class="vignette"></div><div class="grain"></div>
+
+  <div class="panel-badge" style="left:52px; top:68px; max-width:650px;">
+    <div class="pb-k">10 OFFICE LOBBY · mPLAZA / HALLMARK</div>
+    <div class="pb-t">Đóng 18:00 · Hoàn vốn ~8,2 tháng</div>
+    <div class="pb-s">Cắt ca tối vắng · nhân sự ước ~16,6% · EBIT ~20,5%</div>
+  </div>
+
+  <div class="panel-badge" style="left:52px; bottom:112px; max-width:740px;">
+    <div class="pb-k">14 SHOPHOUSE · SALA / VINHOMES CP / MIDTOWN</div>
+    <div class="pb-t">Giữ doanh thu đều cả 7 ngày</div>
+    <div class="pb-s">Bill Sala T7 #120244: 244 đơn lúc 18:25</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+<section class="shot-frame" data-shot-id="s23">
+  <img class="bg-img" src="../assets/photos/s23_townhouse_mvillage_9x16.jpg" alt="Townhouse vs M Village kiosk">
+  <div class="vignette"></div><div class="grain"></div>
+
+  <div class="panel-badge" style="left:52px; top:68px; max-width:680px;">
+    <div class="pb-k">11 NHÀ PHỐ LÕI &amp; FLAGSHIP</div>
+    <div class="pb-t">Neo nhận diện &amp; độ phủ thương hiệu</div>
+    <div class="pb-s">Ngô Văn Năm · Hai Bà Trưng · Thảo Điền · Bưu Điện HN</div>
+  </div>
+
+  <div class="panel-badge" style="left:52px; bottom:112px; max-width:740px;">
+    <div class="pb-k">12 M VILLAGE, SOMERSET &amp; KIOSK</div>
+    <div class="pb-t">Thử nghiệm thị trường vốn nhẹ</div>
+    <div class="pb-s">Sẵn bãi xe &amp; khách lưu trú · CapEx ~660 tr (ước tính)</div>
+  </div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</section>
+
+</body>
+</html>

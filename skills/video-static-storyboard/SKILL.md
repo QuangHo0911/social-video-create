@@ -62,7 +62,7 @@ Xuất bộ file theo từng Act và manifest tổng `<project>/storyboards/stor
    - **BẮT BUỘC mở từng PNG và board PNG bằng `read_file`** để kiểm tra lỗi cắt chữ, lệch viền spotlight, hay nền cutout.
    - Ghi/cập nhật `storyboard.manifest.json` và chạy `verify_static_storyboard.mjs --manifest <storyboard.manifest.json> --check-files`.
 5. **Bước 5 — Trình Duyệt Theo Từng Act (`HUM-03`):**
-   - Trình bày board + giải thích ngắn ý đồ từng shot để user duyệt trước khi sang `video-bodi-voice-score` hoặc Act kế tiếp.
+   - Trình bày board + giải thích ngắn ý đồ từng shot để user duyệt trước khi sang `video-voice-score` hoặc Act kế tiếp.
 
 ---
 

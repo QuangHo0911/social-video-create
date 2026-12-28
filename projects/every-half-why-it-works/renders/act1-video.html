@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Act 1 Preview — Every Half: Vì Sao Thành Công?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1917; font-family: 'Be Vietnam Pro', -apple-system, sans-serif; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F4EE; color: #2B1F19; }
+  .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; overflow: hidden; }
+  .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 52%; will-change: transform, opacity; }
+  .grain {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.04; z-index: 40;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 35;
+    background: radial-gradient(ellipse at 50% 45%, rgba(43,31,25,0) 56%, rgba(43,31,25,0.22) 100%);
+  }
+  .dust-layer { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+  .mote {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,248,200,0.92), rgba(243,240,135,0) 70%);
+  }
+  #lightSweep {
+    position: absolute; inset: -20%; z-index: 38; pointer-events: none; opacity: 0;
+    background: linear-gradient(112deg, rgba(255,244,200,0) 30%, rgba(255,242,188,0.88) 49%, rgba(250,248,242,0.96) 52%, rgba(255,240,180,0) 72%);
+  }
+  .top-card {
+    position: absolute; left: 64px; right: 64px; top: 108px; z-index: 12;
+    background: rgba(250,248,242,0.92); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 24px;
+    padding: 34px 40px;
+    box-shadow: 0 18px 40px rgba(43,31,25,0.10), inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 21px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #7E62AD; margin-bottom: 14px;
+  }
+  .kicker-dot { width: 9px; height: 9px; border-radius: 50%; background: #7E62AD; }
+  .headline { font-size: 56px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #2B1F19; }
+  .headline .accent { color: #7E62AD; }
+  .sub { margin-top: 14px; font-size: 27px; font-weight: 500; line-height: 1.4; color: #54453D; }
+
+  .receipt-tag {
+    position: absolute; z-index: 14; background: rgba(255,252,244,0.95);
+    border: 1.5px solid rgba(43,31,25,0.18); border-radius: 18px;
+    padding: 18px 24px; box-shadow: 0 14px 32px rgba(43,31,25,0.14);
+  }
+  .tag-mono { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #7E62AD; letter-spacing: 0.02em; }
+  .tag-val { font-size: 32px; font-weight: 800; color: #2B1F19; margin-top: 4px; line-height: 1.22; }
+  .tag-note { font-size: 20px; font-weight: 500; color: #5B4C43; margin-top: 3px; }
+  .stamp-badge {
+    position: absolute; right: 78px; top: 530px; z-index: 16;
+    background: #7E62AD; color: #FAF8F2; border: 3px solid rgba(250,248,242,0.92);
+    border-radius: 20px; padding: 18px 30px;
+    box-shadow: 0 18px 36px rgba(126,98,173,0.34);
+  }
+  .stamp-badge .big { font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .stamp-badge .sm { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; opacity: 0.92; margin-top: 4px; }
+
+  .s12-top {
+    position: absolute; left: 64px; right: 64px; top: 88px; z-index: 12;
+    background: rgba(250,248,242,0.90); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 22px;
+    padding: 26px 34px; box-shadow: 0 14px 30px rgba(43,31,25,0.10);
+  }
+  .s12-top .headline { font-size: 46px; line-height: 1.25; }
+  .s12-top .sub { font-size: 24px; margin-top: 8px; }
+
+  .levers-row {
+    position: absolute; left: 52px; right: 52px; bottom: 132px; z-index: 14;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  .lever-card {
+    background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.14);
+    border-radius: 20px; padding: 22px 20px;
+    box-shadow: 0 16px 34px rgba(22,39,37,0.18), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .lever-num {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #7E62AD;
+    margin-bottom: 10px;
+  }
+  .lever-title { font-size: 26px; font-weight: 800; line-height: 1.28; color: #162725; }
+  .lever-desc { font-size: 20px; font-weight: 500; line-height: 1.38; color: #53463E; margin-top: 6px; }
+  .wm {
+    position: absolute; right: 44px; bottom: 40px; width: 64px; opacity: 0.9; z-index: 45;
+    filter: drop-shadow(0 3px 10px rgba(22,39,37,0.45));
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="s11" class="scene">
+    <img id="s11Bg" class="bg-img" src="../assets/photos/s11_receipt_desk_9x16.jpg" alt="">
+    <div id="s11Card" class="top-card">
+      <div class="kicker"><span class="kicker-dot"></span>EVERY HALF · DỮ LIỆU HÓA ĐƠN CÔNG KHAI</div>
+      <div class="headline">Bán <span class="accent">50k–85k ₫</span>,<br>nhịp đơn vẫn <span class="accent">×3,44</span></div>
+      <div class="sub">Chứng cứ từ mã cơ quan thuế 23 ký tự · 1/2025 → 1/2026</div>
+    </div>
+    <div id="s11Stamp" class="stamp-badge">
+      <div class="big">×3,44</div>
+      <div class="sm">ĐƠN/NGÀY · YoY</div>
+    </div>
+    <div id="s11Tag1" class="receipt-tag" style="left: 56px; top: 1482px; width: 436px;">
+      <div class="tag-mono">BILL SALA · #120244</div>
+      <div class="tag-val">244 đơn lúc 18:25</div>
+      <div class="tag-note">Thứ Bảy · còn 3 giờ đóng cửa</div>
+    </div>
+    <div id="s11Tag2" class="receipt-tag" style="right: 52px; top: 1632px; width: 496px;">
+      <div class="tag-mono">MCCQT · LY0RV (M-INVOICE)</div>
+      <div class="tag-val">1.054 → 3.622 đơn/ngày</div>
+      <div class="tag-note">Tăng hơn 3× (khớp báo cáo Series A)</div>
+    </div>
+  </div>
+
+  <div id="s12" class="scene">
+    <img id="s12Kf1" class="bg-img" src="../assets/photos/s12_founders_kf1_clean.png" alt="">
+    <img id="s12Kf2" class="bg-img" src="../assets/photos/s12_founders_kf2_clean.png" alt="" style="opacity:0">
+    <img id="s12Kf3" class="bg-img" src="../assets/photos/s12_founders_kf3_clean.png" alt="" style="opacity:0">
+    <div id="s12Top" class="s12-top">
+      <div class="kicker"><span class="kicker-dot"></span>DSG CONSUMER PARTNERS · 07/2026</div>
+      <div class="headline">Biên lãi cửa hàng <span class="accent">~14%–16%</span></div>
+      <div class="sub">Không nhờ khuyến mãi — nhờ 3 đòn bẩy vận hành khớp chặt</div>
+    </div>
+    <div class="levers-row">
+      <div id="lev1" class="lever-card">
+        <div class="lever-num">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+          01
+        </div>
+        <div class="lever-title">5 loại mặt bằng</div>
+        <div class="lever-desc">Né ngã tư · thuê ~15%</div>
+      </div>
+      <div id="lev2" class="lever-card">
+        <div class="lever-num">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+          02
+        </div>
+        <div class="lever-title">Tự rang &amp; Farm</div>
+        <div class="lever-desc">Giảm ước 5–8k ₫/ly</div>
+      </div>
+      <div id="lev3" class="lever-card">
+        <div class="lever-num">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+          03
+        </div>
+        <div class="lever-title">CX không phá giá</div>
+        <div class="lever-desc">Oat Milk 0đ · Zalo App</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dust" class="dust-layer"></div>
+  <div id="lightSweep"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</div>
+
+<script>
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const prog = (t, a, b) => clamp((t - a) / Math.max(0.001, b - a));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const spring = (x) => {
+  const t = clamp(x);
+  if (t === 0 || t === 1) return t;
+  return 1 + Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * ((2 * Math.PI) / 3)) * 0.22;
+};
+
+let TIMING = {
+  duration: 21.179,
+  s11: { start: 0.0, vo: 0.22, split: 4.42, end: 9.768 },
+  s12: { start: 9.768, vo: 9.908, split: 16.798, endcard: 19.979, end: 21.179 }
+};
+
+window.__setTiming = function(cfg) {
+  TIMING = Object.assign({}, TIMING, cfg);
+};
+
+// Seeded floating dust motes (zero Math.random)
+const dust = document.getElementById('dust');
+const motes = [];
+for (let i = 0; i < 18; i++) {
+  const el = document.createElement('div');
+  el.className = 'mote';
+  const sz = 5 + ((i * 7) % 10);
+  el.style.width = sz + 'px';
+  el.style.height = sz + 'px';
+  dust.appendChild(el);
+  motes.push({ el, bx: ((i * 173 + 67) % 980) + 50, by: ((i * 251 + 113) % 1620) + 120, sp: 10 + (i % 5) * 4, ph: i * 1.1 });
+}
+
+function setCard(el, p, dy = 28) {
+  const e = easeOut(p);
+  el.style.opacity = e.toFixed(3);
+  el.style.transform = `translate3d(0, ${(1 - e) * dy}px, 0)`;
+}
+
+window.__seekToTime = function(tRaw) {
+  const t = clamp(tRaw, 0, TIMING.duration);
+  const s11 = TIMING.s11;
+  const s12 = TIMING.s12;
+  const trA = s12.start - 0.34;
+  const trB = s12.start + 0.34;
+
+  // s11 visibility & smooth push-in
+  const s11El = document.getElementById('s11');
+  const s11Op = t <= trA ? 1 : clamp(1 - prog(t, trA, trB));
+  s11El.style.opacity = s11Op.toFixed(3);
+  if (s11Op > 0) {
+    const p11 = prog(t, s11.start, s11.end);
+    const sc11 = 1.0 + 0.065 * easeInOut(p11);
+    document.getElementById('s11Bg').style.transform = `scale(${sc11.toFixed(4)}) translate3d(0, ${(-14 * p11).toFixed(1)}px, 0)`;
+    setCard(document.getElementById('s11Card'), prog(t, 0.05, 0.65), 22);
+    setCard(document.getElementById('s11Tag1'), prog(t, s11.vo + 0.4, s11.vo + 1.0), 30);
+    setCard(document.getElementById('s11Tag2'), prog(t, s11.split - 0.15, s11.split + 0.45), 34);
+    const stP = prog(t, s11.split + 0.1, s11.split + 0.6);
+    const stScale = 1.38 - 0.38 * spring(stP);
+    const stEl = document.getElementById('s11Stamp');
+    stEl.style.opacity = clamp(stP * 1.4).toFixed(3);
+    stEl.style.transform = `rotate(-6deg) scale(${stScale.toFixed(4)})`;
+  }
+
+  // Golden optical light-sweep wipe
+  const swP = prog(t, trA, trB);
+  const sw = document.getElementById('lightSweep');
+  if (swP > 0 && swP < 1) {
+    sw.style.opacity = Math.sin(swP * Math.PI).toFixed(3);
+    sw.style.transform = `translate3d(${(-95 + swP * 190).toFixed(1)}%, 0, 0)`;
+  } else {
+    sw.style.opacity = '0';
+  }
+
+  // s12 visibility, B-Lite pose swaps & 3 levers pop
+  const s12El = document.getElementById('s12');
+  const s12Op = t < trA ? 0 : prog(t, trA, trB);
+  s12El.style.opacity = s12Op.toFixed(3);
+  if (s12Op > 0) {
+    const p12 = prog(t, s12.start, s12.end);
+    const sc12 = 1.02 + 0.04 * easeInOut(p12);
+    const k1 = document.getElementById('s12Kf1');
+    const k2 = document.getElementById('s12Kf2');
+    const k3 = document.getElementById('s12Kf3');
+    [k1, k2, k3].forEach((k) => { k.style.transform = `scale(${sc12.toFixed(4)})`; });
+
+    const local = t - s12.start;
+    const kf2Fade = prog(local, 2.2, 2.55);
+    const kf3Fade = prog(local, 6.2, 6.6);
+    k1.style.opacity = '1';
+    k2.style.opacity = (kf2Fade * (1 - kf3Fade)).toFixed(3);
+    k3.style.opacity = kf3Fade.toFixed(3);
+
+    setCard(document.getElementById('s12Top'), prog(t, s12.start + 0.25, s12.start + 0.85), 24);
+    const baseL = s12.split - 0.85;
+    setCard(document.getElementById('lev1'), prog(t, baseL, baseL + 0.52), 34);
+    setCard(document.getElementById('lev2'), prog(t, baseL + 0.36, baseL + 0.88), 34);
+    setCard(document.getElementById('lev3'), prog(t, baseL + 0.72, baseL + 1.24), 34);
+  }
+
+  for (const m of motes) {
+    const y = m.by - ((t * m.sp) % 240);
+    const x = m.bx + Math.sin(t * 0.9 + m.ph) * 18;
+    const op = 0.26 + 0.32 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.ph));
+    m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    m.el.style.opacity = op.toFixed(3);
+  }
+};
+
+window.__seekToTime(0);
+</script>
+</body>
+</html>

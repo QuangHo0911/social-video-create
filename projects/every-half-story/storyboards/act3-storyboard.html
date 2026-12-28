@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Act 3 Static Storyboard — Every Half (9:16)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1B1D1B; display: flex; flex-direction: column; gap: 40px; align-items: center; padding: 40px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; }
+  .shot-frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #132A2B; }
+  .bg-img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; display: block; }
+  .pano-img { position: absolute; left: -600px; top: 0; width: 3413px; height: 1920px; object-fit: cover; }
+  .pill { position: absolute; left: 64px; top: 148px; display: inline-flex; flex-direction: column; gap: 6px; background: rgba(246,244,238,0.92); backdrop-filter: blur(12px); border: 1px solid rgba(43,31,25,0.14); border-radius: 20px; padding: 22px 30px; box-shadow: 0 12px 32px rgba(19,42,43,0.18); }
+  .eyebrow { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4089; }
+  .headline { font-size: 44px; font-weight: 800; letter-spacing: -0.025em; color: #162725; line-height: 1.08; }
+  .watermark { position: absolute; right: 48px; bottom: 54px; width: 92px; opacity: 0.92; filter: drop-shadow(0 4px 14px rgba(19,42,43,0.45)); }
+</style>
+</head>
+<body>
+  <section class="shot-frame" data-shot-id="s31">
+    <img class="pano-img" src="../assets/photos/s31_panoramic_4venues_wide.jpg" alt="" />
+    <div class="pill"><div class="eyebrow">04 · Danh mục mặt bằng</div><div class="headline">Hẻm nhỏ · M Village · Văn phòng · Di sản</div></div>
+    <img class="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+  </section>
+  <section class="shot-frame" data-shot-id="s32">
+    <img class="bg-img" src="../assets/photos/s32_handoff_window_9x16.jpg" alt="" />
+    <img class="watermark" src="../assets/cutouts/everyhalf_mark_white.png" alt="Every Half" />
+  </section>
+</body>
+</html>

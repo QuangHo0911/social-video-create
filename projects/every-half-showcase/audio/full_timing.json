@@ -1,0 +1,83 @@
+{
+  "voice": "Đức Trí (VieNeu-TTS v3 Turbo)",
+  "scope": "full",
+  "duration": 53.555,
+  "shots": {
+    "s11": {
+      "start": 0.0,
+      "vo": 0.22,
+      "split": 2.81,
+      "audioCue": "tension_pulse",
+      "end": 8.939
+    },
+    "s12": {
+      "start": 8.939,
+      "vo": 9.079,
+      "split": 13.639,
+      "audioCue": "steady_groove",
+      "end": 19.074
+    },
+    "s21": {
+      "start": 19.074,
+      "vo": 19.254,
+      "split": 26.534,
+      "audioCue": "silence_drop",
+      "silence": 19.494,
+      "click": 29.854,
+      "end": 30.624
+    },
+    "s31": {
+      "start": 30.624,
+      "vo": 30.764,
+      "split": 33.734,
+      "audioCue": "warm_reveal",
+      "end": 40.529
+    },
+    "s41": {
+      "start": 40.529,
+      "vo": 40.669,
+      "split": 48.339,
+      "audioCue": "clean_resolve",
+      "endcard": 51.755,
+      "end": 53.555
+    }
+  },
+  "s11": {
+    "start": 0.0,
+    "vo": 0.22,
+    "split": 2.81,
+    "audioCue": "tension_pulse",
+    "end": 8.939
+  },
+  "s12": {
+    "start": 8.939,
+    "vo": 9.079,
+    "split": 13.639,
+    "audioCue": "steady_groove",
+    "end": 19.074
+  },
+  "s21": {
+    "start": 19.074,
+    "vo": 19.254,
+    "split": 26.534,
+    "audioCue": "silence_drop",
+    "silence": 19.494,
+    "click": 29.854,
+    "end": 30.624
+  },
+  "s31": {
+    "start": 30.624,
+    "vo": 30.764,
+    "split": 33.734,
+    "audioCue": "warm_reveal",
+    "end": 40.529
+  },
+  "s41": {
+    "start": 40.529,
+    "vo": 40.669,
+    "split": 48.339,
+    "audioCue": "clean_resolve",
+    "endcard": 51.755,
+    "end": 53.555
+  }
+}

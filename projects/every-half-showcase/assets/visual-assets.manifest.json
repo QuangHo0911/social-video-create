@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "contractName": "visual-assets-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-showcase",
+    "scope": "full",
+    "scriptManifestPath": "../docs/story-script.json",
+    "referenceUrl": "/Users/apple/fnb-business-analyze/case-study/every-half/index.html"
+  },
+  "designTokens": {
+    "brandOverrideMode": "respect_live_ref",
+    "paletteHex": {
+      "canvasWarmStone": "#F6F6F3",
+      "pageBg": "#F9F9F9",
+      "inkPrimary": "#1A1A1A",
+      "inkMuted": "#666666",
+      "brandPlum": "#6E58A0",
+      "paperCard": "#FFFCEE",
+      "paperBorder": "#D8CE78",
+      "markerYellow": "#FEEE99",
+      "dataCogs": "#F5BA84",
+      "dataLabor": "#8DC665",
+      "dataOpex": "#658DC6",
+      "dataEbit": "#5BB6D2",
+      "borderGreige": "#D5D2CB"
+    },
+    "fontSans": "Be Vietnam Pro",
+    "fontSerif": "Lora",
+    "fontMono": "JetBrains Mono",
+    "surfaceStyle": "Warm stone #F6F6F3 backdrop with soft top-left studio light, multi-layer tactile MacBook Pro chassis (1px aluminum rim + ambient & contact shadows), authentic macOS chrome (12px dots, 8px gap), plum #6E58A0 cursor focus ring."
+  },
+  "motionGrammar": {
+    "fps": 30,
+    "cameraStrategy": "Guided Camera Showcase: full MacBook view only first ~5s and last ~5s; smooth cubic-bezier zoom 1.6×–1.9× onto interactive regions in middle shots for mobile LinkedIn legibility.",
+    "cursorGrammar": "Crisp macOS vector pointer with subtle plum #6E58A0 focus ring and tactile click ripple timed to SFX.",
+    "viewportPx": "1440x900"
+  },
+  "uiLandmarks": [
+    { "shotId": "s11", "region": "Hero + Modbar Watercolor + TL;DR KPI card", "xPx": 420, "yPx": 947, "wPx": 600, "hPx": 605.6, "note": "Scroll 0 -> ~780 inside hook to reveal Hero & TL;DR KPIs (47 quán, ~15,25%, +1,15 tỷ/th)." },
+    { "shotId": "s12", "region": "Act 1 Receipt Card (Sala -> M-Invoice)", "xPx": 590, "yPx": 3349.1, "wPx": 660, "hPx": 481.5, "note": "Hover Sala #120244 (vx=959.3,vy=375.5) -> click M-Invoice tab (vx=1012.8,vy=227.5) -> highlight M1-26-LY0RV-00000108665 (vx=718.5,vy=397.8)." },
+    { "shotId": "s21", "region": "Act 2 Sunburst -> Oat Panel -> Mad-Libs", "xPx": 600, "yPx": 5563.6, "wPx": 640, "hPx": 424.3, "note": "Sunburst center (vx=920,vy=471.7); Oat panel (vx=640,vy=351,w=560,h=272.4); Mad-Libs selector (vx=923.3,vy=203.2) -> result 20,5% (vx=1150.9,vy=239.7)." },
+    { "shotId": "s31", "region": "Act 3 47-Store Unit Grid + Scale Slider", "xPx": 560, "yPx": 12059.6, "wPx": 720, "hPx": 450, "note": "Dropdown #unit-group (vx=814.1,vy=272.7) -> 47 squares animate into 5 clusters -> drag #scale-range (vx=619..1225,vy=592.4) across 14, 47, 80." },
+    { "shotId": "s41", "region": "Act 6 Starbucks Benchmark Table", "xPx": 420, "yPx": 24322.1, "wPx": 600, "hPx": 523.6, "note": "Brief glide past benchmark card while zooming out to full MacBook + CTA + disclaimer footnote." }
+  ],
+  "assets": [
+    {
+      "assetId": "watercolor_hero",
+      "type": "photo",
+      "path": "photos/hero-every-half.jpg",
+      "usedInShots": ["s11", "s41"],
+      "description": "Original Japanese Ink & Warm Watercolor Modbar illustration from case study assets"
+    },
+    {
+      "assetId": "ui_s11_hero_tldr",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s11_hero_tldr.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s11"],
+      "description": "2x DPR live capture of Hero & Modbar watercolor (1440×900)"
+    },
+    {
+      "assetId": "ui_s11b_tldr_kpis",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s11b_tldr_kpis.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s11"],
+      "description": "2x DPR live capture of TL;DR KPI strip (47 quán, ~15,25%, +1,15 tỷ/th)"
+    },
+    {
+      "assetId": "ui_s12a_sala_receipt",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s12a_sala_receipt.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s12"],
+      "description": "2x DPR live capture of Act 1 Sala yellow receipt (#120244)"
+    },
+    {
+      "assetId": "ui_s12b_minvoice_receipt",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s12b_minvoice_receipt.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s12"],
+      "description": "2x DPR live capture of Act 1 Ngọc Hà M-Invoice (M1-26-LY0RV-00000108665)"
+    },
+    {
+      "assetId": "ui_s21a_sunburst",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s21a_sunburst.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s21"],
+      "description": "2x DPR live capture of Act 2 Sunburst (Store EBIT 15,25%)"
+    },
+    {
+      "assetId": "ui_s21b_oatmilk",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s21b_oatmilk.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s21"],
+      "description": "2x DPR live capture of Act 2 Oatside 6.200 ₫ vs Meiji 9.700 ₫ (−36%)"
+    },
+    {
+      "assetId": "ui_s21c_madlibs_office",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s21c_madlibs_office.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s21"],
+      "description": "2x DPR live capture of Act 2 Mad-Libs Office Lobby 20,5%"
+    },
+    {
+      "assetId": "ui_s31a_unit_all",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s31a_unit_all.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s31"],
+      "description": "2x DPR live capture of Act 3 47-store unit grid (all)"
+    },
+    {
+      "assetId": "ui_s31b_unit_5variants",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s31b_unit_5variants.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s31"],
+      "description": "2x DPR live capture of Act 3 47 stores grouped into 5 variants"
+    },
+    {
+      "assetId": "ui_s31c_scale_slider_47",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s31c_scale_slider_47.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s31"],
+      "description": "2x DPR live capture of Act 3 Operating Leverage slider at 47 stores (+1,15 tỷ/th)"
+    },
+    {
+      "assetId": "ui_s41_benchmark",
+      "type": "live_ui_capture",
+      "path": "ui_refs/ui_s41_benchmark.png",
+      "cssRuleCount": 213,
+      "usedInShots": ["s41"],
+      "description": "2x DPR live capture of Act 6 Starbucks FY2024 Benchmark table"
+    },
+    {
+      "assetId": "cursor_pointer_svg",
+      "type": "svg_icon",
+      "usedInShots": ["s12", "s21", "s31"],
+      "description": "Crisp macOS pointer arrow + plum #6E58A0 focus ring SVG"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "contractName": "video-pipeline-run-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-showcase",
+    "projectDir": "/Users/apple/.gemini/antigravity/scratch/social-video-create/projects/every-half-showcase",
+    "aspectRatio": "16:9"
+  },
+  "pipelineConfig": {
+    "mode": "full_staged",
+    "approvalMode": "auto_approved",
+    "voiceEngine": "vieneu-tts",
+    "voiceName": "Đức Trí",
+    "defaultSpeed": 1.0,
+    "speedVariants": [1.2]
+  },
+  "reusedSkills": {
+    "shareYourThought": true,
+    "productDesigner": true
+  },
+  "stageManifests": {
+    "stage1ScriptJson": "docs/story-script.json",
+    "stage1ScriptMd": "docs/story-script.md",
+    "stage2AssetsManifest": "assets/visual-assets.manifest.json",
+    "stage3StoryboardManifest": "storyboards/storyboard.manifest.json",
+    "stage4AudioManifest": "audio/audio.manifest.json",
+    "stage5RenderManifest": "renders/render.manifest.json"
+  },
+  "humanGateApprovals": {
+    "hum01Script": { "approved": true, "note": "User explicitly approved Option A script with exact edit to s21 ('đổi sữa yến mạch miễn phí')." },
+    "hum02Assets": { "approved": true, "note": "Reused verified 1440×900 live UI captures, brand-visual-dna.md tokens, and original Modbar watercolor." },
+    "hum03Storyboard": { "approved": true, "note": "Refreshed act4-storyboard.html & act4-board.png to match new interactive Starbucks CTA." },
+    "hum04Audio": { "approved": true, "note": "VieNeu-TTS Đức Trí v2 vo-check.mp3 audited via read_file (-16.2 LUFS, clean VI/EN pronunciation)." },
+    "hum05Final": { "approved": false, "note": "Delivered v2 1.0x (53.55s) and 1.2x (44.64s) MP4s for final user sign-off; v1 archived in _v1_backup/." }
+  },
+  "handoffReadiness": {
+    "readyToPublish": true,
+    "deliverables": [
+      "renders/every-half-showcase-full.mp4",
+      "renders/every-half-showcase-full-x1.2.mp4",
+      "renders/every-half-showcase-full-contact-sheet.png",
+      "renders/every-half-showcase-full-x1.2-contact-sheet.png",
+      "renders/full-video.html",
+      "audio/full-audio.wav",
+      "audio/vo-check.mp3",
+      "audio/full_timing.json",
+      "storyboards/act1-board.png",
+      "storyboards/act2-board.png",
+      "storyboards/act3-board.png",
+      "storyboards/act4-board.png"
+    ]
+  }
+}

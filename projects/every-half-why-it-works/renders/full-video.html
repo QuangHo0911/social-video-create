@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Every Half — Vì Sao Thành Công? (Full 4 Acts · 1.2x)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1c1917; font-family: 'Be Vietnam Pro', -apple-system, sans-serif; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F4EE; color: #2B1F19; }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; will-change: opacity; }
+  .bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; z-index: 40; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
+  .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 35; background: radial-gradient(ellipse at 50% 45%, rgba(43,31,25,0) 56%, rgba(43,31,25,0.22) 100%); }
+  .dust-layer { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+  .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,200,0.92), rgba(243,240,135,0) 70%); }
+  #lightSweep { position: absolute; inset: -20%; z-index: 38; pointer-events: none; opacity: 0; background: linear-gradient(112deg, rgba(255,244,200,0) 30%, rgba(255,242,188,0.88) 49%, rgba(250,248,242,0.96) 52%, rgba(255,240,180,0) 72%); }
+  .wm { position: absolute; right: 44px; bottom: 40px; width: 64px; opacity: 0.9; z-index: 45; filter: drop-shadow(0 3px 10px rgba(22,39,37,0.45)); }
+
+  .top-card {
+    position: absolute; left: 60px; right: 60px; top: 96px; z-index: 12;
+    background: rgba(250,248,242,0.93); backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(43,31,25,0.14); border-radius: 22px; padding: 26px 32px;
+    box-shadow: 0 16px 36px rgba(43,31,25,0.11), inset 0 1px 0 rgba(255,255,255,0.82);
+  }
+  .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7E62AD; margin-bottom: 10px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7E62AD; }
+  .headline { font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; color: #2B1F19; }
+  .headline .accent { color: #7E62AD; }
+  .headline .gold { color: #9A6B26; }
+  .sub { margin-top: 8px; font-size: 24px; font-weight: 500; line-height: 1.38; color: #54453D; }
+
+  /* s11 */
+  .receipt-tag { position: absolute; z-index: 14; background: rgba(255,252,244,0.95); border: 1.5px solid rgba(43,31,25,0.18); border-radius: 18px; padding: 18px 24px; box-shadow: 0 14px 32px rgba(43,31,25,0.14); }
+  .tag-mono { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #7E62AD; }
+  .tag-val { font-size: 32px; font-weight: 800; color: #2B1F19; margin-top: 4px; line-height: 1.22; }
+  .tag-note { font-size: 20px; font-weight: 500; color: #5B4C43; margin-top: 3px; }
+  .stamp-badge { position: absolute; right: 78px; top: 530px; z-index: 16; background: #7E62AD; color: #FAF8F2; border: 3px solid rgba(250,248,242,0.92); border-radius: 20px; padding: 18px 30px; box-shadow: 0 18px 36px rgba(126,98,173,0.34); }
+  .stamp-badge .big { font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .stamp-badge .sm { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 600; opacity: 0.92; margin-top: 4px; }
+
+  /* s12 */
+  .levers-row { position: absolute; left: 52px; right: 52px; bottom: 132px; z-index: 14; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .lever-card { background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.14); border-radius: 20px; padding: 22px 20px; box-shadow: 0 16px 34px rgba(22,39,37,0.18), inset 0 1px 0 rgba(255,255,255,0.85); }
+  .lever-num { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #7E62AD; margin-bottom: 10px; }
+  .lever-title { font-size: 26px; font-weight: 800; line-height: 1.28; color: #162725; }
+  .lever-desc { font-size: 20px; font-weight: 500; line-height: 1.38; color: #53463E; margin-top: 6px; }
+
+  /* s21 */
+  .corner-pill { position: absolute; left: 60px; top: 68px; right: 60px; z-index: 12; background: rgba(250,248,242,0.92); border: 1.5px solid rgba(134,55,45,0.25); border-radius: 18px; padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 12px 26px rgba(43,31,25,0.12); }
+  .corner-pill .l { font-size: 24px; font-weight: 700; color: #86372D; }
+  .corner-pill .r { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; color: #2B1F19; background: rgba(134,55,45,0.10); padding: 6px 14px; border-radius: 10px; }
+  .grid-card { position: absolute; left: 60px; right: 60px; top: 960px; z-index: 14; background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.14); border-radius: 26px; padding: 30px 32px; box-shadow: 0 20px 44px rgba(22,39,37,0.14); }
+  .tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin: 22px 0 20px; }
+  .tile { aspect-ratio: 1; border-radius: 8px; opacity: 0; transform: scale(0.5); }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 21px; font-weight: 600; color: #2B1F19; }
+  .leg-i { display: flex; align-items: center; gap: 10px; }
+  .sw { width: 16px; height: 16px; border-radius: 5px; flex-shrink: 0; }
+
+  /* s22 / s23 */
+  .panel-badge { position: absolute; z-index: 14; background: rgba(250,248,242,0.94); border: 1.5px solid rgba(43,31,25,0.14); border-radius: 20px; padding: 20px 26px; box-shadow: 0 14px 32px rgba(22,39,37,0.16); }
+  .pb-k { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #7E62AD; }
+  .pb-t { font-size: 32px; font-weight: 800; line-height: 1.22; color: #162725; margin-top: 4px; }
+  .pb-s { font-size: 22px; font-weight: 500; line-height: 1.35; color: #54453D; margin-top: 4px; }
+
+  /* s31 / s33 */
+  .pills-row { position: absolute; left: 60px; right: 60px; bottom: 230px; z-index: 14; display: flex; gap: 14px; flex-wrap: wrap; }
+  .farm-pill { background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15); border-radius: 999px; padding: 14px 24px; font-size: 24px; font-weight: 700; color: #162725; box-shadow: 0 12px 24px rgba(22,39,37,0.14); }
+  .medal-pill { position: absolute; left: 60px; bottom: 112px; z-index: 14; background: linear-gradient(135deg, #FBF2D5, #F1D991); border: 1.5px solid rgba(154,107,38,0.45); border-radius: 18px; padding: 18px 28px; display: inline-flex; align-items: center; gap: 16px; box-shadow: 0 14px 30px rgba(43,31,25,0.18); }
+  .medal-pill .t { font-size: 24px; font-weight: 800; color: #4A320C; }
+  .medal-pill .s { font-size: 19px; font-weight: 600; color: #6E4F1B; }
+
+  /* s32 / s41 bars */
+  .bar-card { position: absolute; left: 60px; right: 60px; bottom: 118px; z-index: 14; background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15); border-radius: 24px; padding: 26px 32px; box-shadow: 0 18px 40px rgba(22,39,37,0.16); }
+  .bar-head { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: #2B1F19; margin-bottom: 8px; }
+  .bar-head .m { font-family: 'JetBrains Mono', monospace; color: #5B4C43; }
+  .track { width: 100%; height: 34px; background: rgba(43,31,25,0.08); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+  .fill { height: 100%; width: 0%; border-radius: 10px; display: flex; align-items: center; padding-left: 14px; font-size: 18px; font-weight: 700; color: #FAF8F2; white-space: nowrap; overflow: hidden; }
+  .save-pill { display: inline-flex; align-items: center; background: #1E5F47; color: #FAF8F2; padding: 10px 20px; border-radius: 12px; font-size: 22px; font-weight: 700; }
+
+  /* s42 QR */
+  .qr-card { position: absolute; left: 60px; bottom: 120px; z-index: 14; width: 450px; background: rgba(250,248,242,0.96); border: 1.5px solid rgba(43,31,25,0.16); border-radius: 20px; padding: 20px 24px; display: flex; align-items: center; gap: 18px; box-shadow: 0 14px 32px rgba(22,39,37,0.16); }
+  .qr-box { width: 68px; height: 68px; border-radius: 12px; background: #FAF8F2; border: 1.5px solid rgba(126,98,173,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .qr-t { font-size: 25px; font-weight: 800; color: #162725; }
+  .qr-s { font-size: 19px; font-weight: 500; color: #54453D; margin-top: 2px; }
+
+  /* s43 phone UI */
+  .phone-ui { position: absolute; left: 737px; top: 1105px; width: 258px; height: 540px; z-index: 14; transform: translate(-50%, -50%) rotate(15.89deg); background: #FAF8F2; border-radius: 26px; padding: 24px 18px; display: flex; flex-direction: column; justify-content: space-between; color: #2B1F19; }
+  .p-head { display: flex; align-items: center; gap: 8px; }
+  .p-logo { width: 32px; }
+  .p-brand { font-size: 15px; font-weight: 800; color: #7E62AD; line-height: 1.15; }
+  .p-sub { font-size: 11px; font-weight: 600; color: #54453D; }
+  .p-card { background: #7E62AD; color: #FAF8F2; border-radius: 16px; padding: 14px; }
+  .p-card .l { font-size: 11px; font-weight: 600; opacity: 0.9; }
+  .p-card .b { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .p-stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .p-st { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.22); border: 1.2px solid rgba(255,255,255,0.7); }
+  .p-tiers { display: flex; flex-wrap: nowrap; gap: 3px; }
+  .p-tier { font-size: 7.5px; font-weight: 700; padding: 3px 5.5px; border-radius: 999px; background: rgba(126,98,173,0.12); color: #7E62AD; white-space: nowrap; }
+  .p-btn { background: #162725; color: #FAF8F2; border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; font-weight: 700; }
+  .timeline-pill { position: absolute; left: 60px; bottom: 132px; z-index: 14; width: 470px; background: rgba(250,248,242,0.95); border: 1.5px solid rgba(43,31,25,0.15); border-radius: 18px; padding: 18px 22px; box-shadow: 0 14px 30px rgba(22,39,37,0.14); }
+  .tl-k { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #7E62AD; }
+  .tl-v { font-size: 23px; font-weight: 700; color: #162725; margin-top: 4px; line-height: 1.32; }
+
+  /* s44 */
+  .tier-row { position: absolute; left: 60px; right: 60px; bottom: 122px; z-index: 14; display: flex; gap: 10px; flex-wrap: wrap; }
+  .tier-b { background: rgba(250,248,242,0.95); border: 1.5px solid rgba(126,98,173,0.28); color: #7E62AD; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 10px 22px rgba(22,39,37,0.14); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- s11 -->
+  <div id="s11" class="scene">
+    <img id="s11Bg" class="bg-img" src="../assets/photos/s11_receipt_desk_9x16.jpg" alt="">
+    <div id="s11Card" class="top-card" style="top:108px; padding:34px 40px;">
+      <div class="kicker"><span class="dot"></span>EVERY HALF · DỮ LIỆU HÓA ĐƠN CÔNG KHAI</div>
+      <div class="headline" style="font-size:56px;">Bán <span class="accent">50k–85k ₫</span>,<br>nhịp đơn vẫn <span class="accent">×3,44</span></div>
+      <div class="sub" style="font-size:27px; margin-top:14px;">Chứng cứ từ mã cơ quan thuế 23 ký tự · 1/2025 → 1/2026</div>
+    </div>
+    <div id="s11Stamp" class="stamp-badge"><div class="big">×3,44</div><div class="sm">ĐƠN/NGÀY · YoY</div></div>
+    <div id="s11Tag1" class="receipt-tag" style="left:56px; top:1482px; width:436px;"><div class="tag-mono">BILL SALA · #120244</div><div class="tag-val">244 đơn lúc 18:25</div><div class="tag-note">Thứ Bảy · còn 3 giờ đóng cửa</div></div>
+    <div id="s11Tag2" class="receipt-tag" style="right:52px; top:1632px; width:496px;"><div class="tag-mono">MCCQT · LY0RV (M-INVOICE)</div><div class="tag-val">1.054 → 3.622 đơn/ngày</div><div class="tag-note">Tăng hơn 3× (khớp báo cáo Series A)</div></div>
+  </div>
+
+  <!-- s12 -->
+  <div id="s12" class="scene">
+    <img id="s12Kf1" class="bg-img" src="../assets/photos/s12_founders_kf1_clean.png" alt="">
+    <img id="s12Kf2" class="bg-img" src="../assets/photos/s12_founders_kf2_clean.png" alt="" style="opacity:0">
+    <img id="s12Kf3" class="bg-img" src="../assets/photos/s12_founders_kf3_clean.png" alt="" style="opacity:0">
+    <div id="s12Top" class="top-card" style="top:88px;"><div class="kicker"><span class="dot"></span>DSG CONSUMER PARTNERS · 07/2026</div><div class="headline">Biên lãi cửa hàng <span class="accent">~14%–16%</span></div><div class="sub">Không nhờ khuyến mãi — nhờ 3 đòn bẩy vận hành khớp chặt</div></div>
+    <div class="levers-row">
+      <div id="lev1" class="lever-card"><div class="lever-num"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>01</div><div class="lever-title">5 loại mặt bằng</div><div class="lever-desc">Né ngã tư · thuê ~15%</div></div>
+      <div id="lev2" class="lever-card"><div class="lever-num"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="11" r="2.5"/></svg>02</div><div class="lever-title">Tự rang &amp; Farm</div><div class="lever-desc">Giảm ước 5–8k ₫/ly</div></div>
+      <div id="lev3" class="lever-card"><div class="lever-num"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>03</div><div class="lever-title">CX không phá giá</div><div class="lever-desc">Oat Milk 0đ · Zalo App</div></div>
+    </div>
+  </div>
+
+  <!-- s21 -->
+  <div id="s21" class="scene">
+    <img id="s21Bg" class="bg-img" src="../assets/photos/s21_corner_vs_grid_9x16.jpg" alt="">
+    <div id="s21Corner" class="corner-pill"><span class="l">Tránh đấu giá ngã tư hai mặt tiền</span><span class="r">20%–25% DT (tham chiếu)</span></div>
+    <div id="s21Grid" class="grid-card">
+      <div class="kicker"><span class="dot"></span>01 · DANH MỤC MẶT BẰNG LAI (47 QUÁN)</div>
+      <div class="headline">5 loại hình · thuê <span class="accent">~15,5%</span> ước tính</div>
+      <div class="sub">Nguồn: everyhalf.vn (12/2026) · phân loại mô hình Tầng 2/3</div>
+      <div id="tilesBox" class="tiles"></div>
+      <div class="legend">
+        <div class="leg-i"><span class="sw" style="background:#D97757"></span>10 Office Lobby (đóng 18:00)</div>
+        <div class="leg-i"><span class="sw" style="background:#2A8C7E"></span>4 Shophouse hạng A</div>
+        <div class="leg-i"><span class="sw" style="background:#4A7B9D"></span>10 Shophouse tiêu chuẩn</div>
+        <div class="leg-i"><span class="sw" style="background:#7E62AD"></span>11 Nhà phố &amp; Flagship</div>
+        <div class="leg-i" style="grid-column:1/-1"><span class="sw" style="background:#6B9350"></span>12 Cộng sinh M Village, Somerset &amp; Kiosk mới</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- s22 -->
+  <div id="s22" class="scene">
+    <img id="s22Bg" class="bg-img" src="../assets/photos/s22_office_vs_sala_9x16.jpg" alt="">
+    <div id="s22Top" class="panel-badge" style="left:52px; top:68px; max-width:650px;"><div class="pb-k">10 OFFICE LOBBY · mPLAZA / HALLMARK</div><div class="pb-t">Đóng 18:00 · Hoàn vốn ~8,2 tháng</div><div class="pb-s">Cắt ca tối vắng · nhân sự ước ~16,6% · EBIT ~20,5%</div></div>
+    <div id="s22Bot" class="panel-badge" style="left:52px; bottom:112px; max-width:740px;"><div class="pb-k">14 SHOPHOUSE · SALA / VINHOMES CP / MIDTOWN</div><div class="pb-t">Giữ doanh thu đều cả 7 ngày</div><div class="pb-s">Bill Sala T7 #120244: 244 đơn lúc 18:25</div></div>
+  </div>
+
+  <!-- s23 -->
+  <div id="s23" class="scene">
+    <img id="s23Bg" class="bg-img" src="../assets/photos/s23_townhouse_mvillage_9x16.jpg" alt="">
+    <div id="s23Top" class="panel-badge" style="left:52px; top:68px; max-width:680px;"><div class="pb-k">11 NHÀ PHỐ LÕI &amp; FLAGSHIP</div><div class="pb-t">Neo nhận diện &amp; độ phủ thương hiệu</div><div class="pb-s">Ngô Văn Năm · Hai Bà Trưng · Thảo Điền · Bưu Điện HN</div></div>
+    <div id="s23Bot" class="panel-badge" style="left:52px; bottom:112px; max-width:740px;"><div class="pb-k">12 M VILLAGE, SOMERSET &amp; KIOSK</div><div class="pb-t">Thử nghiệm thị trường vốn nhẹ</div><div class="pb-s">Sẵn bãi xe &amp; khách lưu trú · CapEx ~660 tr (ước tính)</div></div>
+  </div>
+
+  <!-- s31 -->
+  <div id="s31" class="scene">
+    <img id="s31Bg" class="bg-img" src="../assets/photos/s21a_hand_cherries_9x16.jpg" alt="">
+    <div id="s31Top" class="top-card"><div class="kicker"><span class="dot"></span>02 · DIRECT TRADE VÙNG TRỒNG</div><div class="headline">8 ha → <span class="accent">18 ha</span><br>mục tiêu 50 ha</div><div class="sub">Liên kết trực tiếp nông hộ Việt · Fine Robusta &amp; Arabica</div></div>
+    <div class="pills-row">
+      <div id="fp1" class="farm-pill">Đắk Lắk · Cư M'gar</div>
+      <div id="fp2" class="farm-pill">Cầu Đất · Lâm Đồng</div>
+      <div id="fp3" class="farm-pill">Điện Biên</div>
+    </div>
+    <div id="s31Medal" class="medal-pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9A6B26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><div><div class="t">HCV Global Coffee Awards 2025</div><div class="s">Fine Robusta Cư M'gar · Filter Coffee (Origin Edition)</div></div></div>
+  </div>
+
+  <!-- s32 -->
+  <div id="s32" class="scene">
+    <img id="s32Bg" class="bg-img" src="../assets/photos/s32_thaodien_loring_9x16.jpg" alt="">
+    <div id="s32Top" class="top-card"><div class="kicker"><span class="dot"></span>XƯỞNG RANG THẢO ĐIỀN (&gt;600 m²)</div><div class="headline"><span class="gold">Loring S15</span> &amp; Giesen</div><div class="sub">Tích hợp đốt khói · đặt ngay trong khu dân cư · điện mặt trời</div></div>
+    <div id="s32Card" class="bar-card">
+      <div class="bar-head"><span>Mua hạt rang sẵn (độc lập)</span><span class="m">450–650k ₫/kg</span></div>
+      <div class="track"><div id="s32Bar1" class="fill" style="background:#9B8C82;">9.000–13.000 ₫/ly</div></div>
+      <div class="bar-head"><span>Tự rang nội địa (ước tính sau hao hụt 17%)</span><span class="m" style="color:#1E5F47;">150–185k ₫/kg</span></div>
+      <div class="track"><div id="s32Bar2" class="fill" style="background:#1E5F47;">3,3–4,3k ₫/ly</div></div>
+      <div id="s32Save" class="save-pill">Tiết kiệm ước tính 5.000–8.000 ₫/ly</div>
+    </div>
+  </div>
+
+  <!-- s33 -->
+  <div id="s33" class="scene">
+    <img id="s33Bg" class="bg-img" src="../assets/photos/s24_roaster_hands_empathy_9x16.jpg" alt="">
+    <div id="s33Top" class="top-card" style="top:116px;"><div class="kicker"><span class="dot"></span>KHOẢNG LẮNG · CÁI GIÁ ĐÁNH ĐỔI</div><div class="headline">Lợi thế nào cũng <span class="accent">có giá</span></div><div class="sub">Ước tính Tầng 2/3 · cần quy mô để bù định phí &amp; mùa vụ</div></div>
+    <div class="pills-row" style="bottom:130px; flex-direction:column; gap:14px;">
+      <div id="tr1" class="farm-pill" style="border-radius:18px; width:fit-content;">Hòa vốn xưởng: <strong>≥ 20–40 quán</strong> (1,5–2,5 tấn/th)</div>
+      <div id="tr2" class="farm-pill" style="border-radius:18px; width:fit-content;">Ứng vốn mùa vụ T11–T2: <strong>~8–10 tỷ ₫/vụ</strong></div>
+    </div>
+  </div>
+
+  <!-- s41 -->
+  <div id="s41" class="scene">
+    <img id="s41BgA" class="bg-img" src="../assets/photos/s22a_oatmilk_pour_9x16.jpg" alt="">
+    <img id="s41BgB" class="bg-img" src="../assets/photos/s22b_oatmilk_gold_bloom_9x16.jpg" alt="" style="opacity:0">
+    <div id="s41Top" class="top-card"><div class="kicker"><span class="dot"></span>03 · BỎ PHỤ PHÍ SỮA YẾN MẠCH (7/2025)</div><div class="headline">Chiều khách <span class="accent">0đ phụ phí</span></div><div class="sub">Kèm giảm 8–10% cà phê máy · tham chiếu giá sỉ 180 ml/ly</div></div>
+    <div id="s41Card" class="bar-card">
+      <div class="bar-head"><span>Sữa tươi thanh trùng Meiji</span><span class="m">~9.700 ₫/ly</span></div>
+      <div class="track"><div id="s41Bar1" class="fill" style="background:#9B8C82;">100% chi phí sữa chuẩn</div></div>
+      <div class="bar-head"><span>Sữa yến mạch Oatside Barista</span><span class="m" style="color:#1E5F47;">~6.200 ₫/ly</span></div>
+      <div class="track"><div id="s41Bar2" class="fill" style="background:#1E5F47;">−36% giá sỉ</div></div>
+      <div id="s41Save" class="save-pill">Giảm ước ~3.500 ₫/ly COGS</div>
+    </div>
+  </div>
+
+  <!-- s42 -->
+  <div id="s42" class="scene">
+    <img id="s42Bg" class="bg-img" src="../assets/photos/s42_modbar_counter_9x16.jpg" alt="">
+    <div id="s42Top" class="top-card"><div class="kicker"><span class="dot"></span>QUẦY MỞ MODBAR · HỆ THỐNG iPOS</div><div class="headline">Tư vấn trực diện,<br><span class="accent">dễ ghép thêm bánh</span></div><div class="sub">Không còn tường máy pha lớn chắn tầm mắt tại quầy</div></div>
+    <div id="s42Qr" class="qr-card">
+      <div class="qr-box"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#7E62AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h.01"/><path d="M14 20h3"/></svg></div>
+      <div><div class="qr-t">QR xuất VAT 8%</div><div class="qr-s">Tự động trong 2 giờ · mượt đơn văn phòng</div></div>
+    </div>
+  </div>
+
+  <!-- s43 -->
+  <div id="s43" class="scene">
+    <div id="s43Cam" style="position:absolute; inset:0; transform-origin:50% 50%;">
+      <img id="s43Bg" class="bg-img" src="../assets/photos/s43_stamp_to_phone_9x16.jpg" alt="">
+      <div id="s43Phone" class="phone-ui">
+        <div class="p-head"><img class="p-logo" src="../assets/cutouts/everyhalf_mark_purple.png" alt=""><div><div class="p-brand">Every Half</div><div class="p-sub">Zalo Mini App</div></div></div>
+        <div class="p-card"><div class="l">TÍCH TEM ĐỒ UỐNG</div><div class="b">Mua 10 tặng 1</div><div id="pStamps" class="p-stamps"></div></div>
+        <div><div class="p-sub" style="margin-bottom:6px; font-weight:700;">1.000 ₫ = 1 điểm · 4 hạng</div><div class="p-tiers"><span class="p-tier">NEW</span><span class="p-tier">FRIEND</span><span class="p-tier">CHAMPION</span><span class="p-tier">SOULMATE</span></div></div>
+        <div class="p-btn">Quy đổi thẻ giấy cũ</div>
+      </div>
+    </div>
+    <div id="s43Top" class="top-card"><div class="kicker"><span class="dot"></span>CHUYỂN ĐỔI SỐ · THÁNG 6/2026</div><div class="headline">Bỏ thẻ giấy → <span class="accent">Zalo Mini App</span></div><div class="sub">Xin lỗi kịp thời · không bắt khách tải thêm app nặng</div></div>
+    <div id="s43Tl" class="timeline-pill"><div class="tl-k">LỘ TRÌNH 06/2026 · CafeF</div><div class="tl-v">Gia hạn thẻ giấy tới 21/06<br>Chuyển số hóa từ 22/06/2026</div></div>
+  </div>
+
+  <!-- s44 -->
+  <div id="s44" class="scene">
+    <img id="s44Bg" class="bg-img" src="../assets/photos/s32_handoff_window_9x16.jpg" alt="">
+    <div id="s44Top" class="top-card"><div class="kicker"><span class="dot"></span>GIỮ CHÂN KHÔNG PHÁ GIÁ</div><div class="headline">Không chạy voucher <span class="accent">−50%</span></div><div class="sub">Loyalty kép + Drip Bag đa kênh (everyhalf.vn · Shopee · siêu thị)</div></div>
+    <div class="tier-row">
+      <span id="tb1" class="tier-b">10 TEM → 1 LY</span>
+      <span id="tb2" class="tier-b">NEW</span>
+      <span id="tb3" class="tier-b">FRIEND</span>
+      <span id="tb4" class="tier-b">CHAMPION</span>
+      <span id="tb5" class="tier-b">SOULMATE</span>
+    </div>
+  </div>
+
+  <!-- s45 -->
+  <div id="s45" class="scene">
+    <img id="s45Bg" class="bg-img" src="../assets/photos/s42_hero_packshot_branded.png" alt="">
+    <div id="s45Top" class="top-card" style="padding:28px 34px;"><div class="kicker"><span class="dot"></span>EVERY HALF · 47 QUÁN · 11 TRIỆU USD</div><div class="headline">Thắng bằng <span class="accent">kỷ luật vận hành</span></div><div class="sub">3 trụ cột khớp nhau · Mặt bằng · Tự rang · CX</div></div>
+  </div>
+
+  <div id="dust" class="dust-layer"></div>
+  <div id="lightSweep"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <img class="wm" src="../assets/cutouts/everyhalf_mark_white.png" alt="EV HA">
+</div>
+
+<script>
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const prog = (t, a, b) => clamp((t - a) / Math.max(0.001, b - a));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const spring = (x) => {
+  const t = clamp(x);
+  if (t === 0 || t === 1) return t;
+  return 1 + Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * ((2 * Math.PI) / 3)) * 0.22;
+};
+
+let TIMING = { duration: 156.0, shots: {} };
+const SHOT_ORDER = ['s11','s12','s21','s22','s23','s31','s32','s33','s41','s42','s43','s44','s45'];
+const SWEEP_AT = new Set(['s12','s21','s31','s41','s44']);
+
+window.__setTiming = function(cfg) { TIMING = cfg; };
+const getShot = (id) => TIMING[id] || (TIMING.shots && TIMING.shots[id]) || { start: 0, vo: 0, split: 5, end: 10 };
+
+// Build 47-store tiles
+const tilesBox = document.getElementById('tilesBox');
+const tileGroups = [
+  ...Array(10).fill('#D97757'),
+  ...Array(4).fill('#2A8C7E'),
+  ...Array(10).fill('#4A7B9D'),
+  ...Array(11).fill('#7E62AD'),
+  ...Array(12).fill('#6B9350'),
+];
+const tileEls = tileGroups.map((col) => {
+  const d = document.createElement('div');
+  d.className = 'tile';
+  d.style.background = col;
+  tilesBox.appendChild(d);
+  return d;
+});
+
+// Build 10 stamps in Zalo Mini App
+const pStampsBox = document.getElementById('pStamps');
+const stampEls = [];
+for (let i = 0; i < 10; i++) {
+  const d = document.createElement('div');
+  d.className = 'p-st';
+  pStampsBox.appendChild(d);
+  stampEls.push(d);
+}
+
+// Seeded dust motes
+const dust = document.getElementById('dust');
+const motes = [];
+for (let i = 0; i < 18; i++) {
+  const el = document.createElement('div');
+  el.className = 'mote';
+  const sz = 5 + ((i * 7) % 10);
+  el.style.width = sz + 'px'; el.style.height = sz + 'px';
+  dust.appendChild(el);
+  motes.push({ el, bx: ((i * 173 + 67) % 980) + 50, by: ((i * 251 + 113) % 1620) + 120, sp: 10 + (i % 5) * 4, ph: i * 1.1 });
+}
+
+function setCard(el, p, dy = 26) {
+  const e = easeOut(p);
+  el.style.opacity = e.toFixed(3);
+  el.style.transform = `translate3d(0, ${(1 - e) * dy}px, 0)`;
+}
+
+function sceneOpacity(t, id, idx) {
+  const s = getShot(id);
+  const fade = SWEEP_AT.has(id) ? 0.34 : 0.28;
+  const nextId = idx < SHOT_ORDER.length - 1 ? SHOT_ORDER[idx + 1] : null;
+  const nextFade = nextId && SWEEP_AT.has(nextId) ? 0.34 : 0.28;
+  const inOp = idx === 0 ? 1 : prog(t, s.start - fade, s.start + fade);
+  const outOp = nextId ? (1 - prog(t, s.end - nextFade, s.end + nextFade)) : 1;
+  return clamp(Math.min(inOp, outOp));
+}
+
+window.__seekToTime = function(tRaw) {
+  const t = clamp(tRaw, 0, TIMING.duration || 156.0);
+
+  // Light sweep on Act transitions
+  let swAlpha = 0; let swX = 0;
+  for (const sid of SWEEP_AT) {
+    const s = getShot(sid);
+    const p = prog(t, s.start - 0.34, s.start + 0.34);
+    if (p > 0 && p < 1) {
+      swAlpha = Math.sin(p * Math.PI);
+      swX = -95 + p * 190;
+    }
+  }
+  const swEl = document.getElementById('lightSweep');
+  swEl.style.opacity = swAlpha.toFixed(3);
+  swEl.style.transform = `translate3d(${swX.toFixed(1)}%, 0, 0)`;
+
+  SHOT_ORDER.forEach((id, idx) => {
+    const el = document.getElementById(id);
+    const op = sceneOpacity(t, id, idx);
+    el.style.opacity = op.toFixed(3);
+    if (op <= 0.002) return;
+
+    const s = getShot(id);
+    const loc = t - s.start;
+    const p = prog(t, s.start, s.end);
+    const e = easeInOut(p);
+
+    if (id === 's11') {
+      document.getElementById('s11Bg').style.transform = `scale(${(1 + 0.06 * e).toFixed(4)}) translate3d(0,${(-12 * p).toFixed(1)}px,0)`;
+      setCard(document.getElementById('s11Card'), prog(t, 0.05, 0.65), 22);
+      setCard(document.getElementById('s11Tag1'), prog(t, s.vo + 0.5, s.vo + 1.15), 28);
+      setCard(document.getElementById('s11Tag2'), prog(t, s.split - 0.2, s.split + 0.45), 32);
+      const sp = prog(t, s.split + 0.1, s.split + 0.6);
+      const st = document.getElementById('s11Stamp');
+      st.style.opacity = clamp(sp * 1.4).toFixed(3);
+      st.style.transform = `rotate(-6deg) scale(${(1.38 - 0.38 * spring(sp)).toFixed(4)})`;
+    } else if (id === 's12') {
+      const sc = 1.02 + 0.04 * e;
+      const k1 = document.getElementById('s12Kf1'), k2 = document.getElementById('s12Kf2'), k3 = document.getElementById('s12Kf3');
+      [k1, k2, k3].forEach((k) => { k.style.transform = `scale(${sc.toFixed(4)})`; });
+      const f2 = prog(loc, 2.4, 2.8), f3 = prog(loc, 6.4, 6.8);
+      k1.style.opacity = '1'; k2.style.opacity = (f2 * (1 - f3)).toFixed(3); k3.style.opacity = f3.toFixed(3);
+      setCard(document.getElementById('s12Top'), prog(t, s.start + 0.2, s.start + 0.8), 22);
+      const b = s.split - 0.8;
+      setCard(document.getElementById('lev1'), prog(t, b, b + 0.5), 30);
+      setCard(document.getElementById('lev2'), prog(t, b + 0.35, b + 0.85), 30);
+      setCard(document.getElementById('lev3'), prog(t, b + 0.7, b + 1.2), 30);
+    } else if (id === 's21') {
+      document.getElementById('s21Bg').style.transform = `scale(${(1.01 + 0.04 * e).toFixed(4)})`;
+      setCard(document.getElementById('s21Corner'), prog(t, s.start + 0.2, s.start + 0.75), -20);
+      setCard(document.getElementById('s21Grid'), prog(t, s.split - 0.6, s.split + 0.1), 34);
+      const tStart = s.split - 0.1;
+      tileEls.forEach((te, i) => {
+        const tp = easeOut(prog(t, tStart + i * 0.07, tStart + i * 0.07 + 0.35));
+        te.style.opacity = tp.toFixed(3);
+        te.style.transform = `scale(${(0.55 + 0.45 * tp).toFixed(3)})`;
+      });
+    } else if (id === 's22') {
+      document.getElementById('s22Bg').style.transform = `scale(${(1.01 + 0.035 * e).toFixed(4)})`;
+      setCard(document.getElementById('s22Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('s22Bot'), prog(t, s.split - 0.25, s.split + 0.4), 28);
+    } else if (id === 's23') {
+      document.getElementById('s23Bg').style.transform = `scale(${(1.01 + 0.035 * e).toFixed(4)})`;
+      setCard(document.getElementById('s23Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('s23Bot'), prog(t, s.split - 0.8, s.split - 0.2), 28);
+    } else if (id === 's31') {
+      document.getElementById('s31Bg').style.transform = `scale(${(1.02 + 0.045 * e).toFixed(4)})`;
+      setCard(document.getElementById('s31Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('fp1'), prog(t, s.vo + 1.0, s.vo + 1.5), 22);
+      setCard(document.getElementById('fp2'), prog(t, s.vo + 1.6, s.vo + 2.1), 22);
+      setCard(document.getElementById('fp3'), prog(t, s.vo + 2.2, s.vo + 2.7), 22);
+      setCard(document.getElementById('s31Medal'), prog(t, s.split + 0.4, s.split + 1.0), 30);
+    } else if (id === 's32') {
+      document.getElementById('s32Bg').style.transform = `scale(${(1.01 + 0.04 * e).toFixed(4)})`;
+      setCard(document.getElementById('s32Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('s32Card'), prog(t, s.vo + 1.2, s.vo + 1.9), 34);
+      document.getElementById('s32Bar1').style.width = `${(100 * easeOut(prog(t, s.vo + 1.6, s.vo + 2.7))).toFixed(1)}%`;
+      document.getElementById('s32Bar2').style.width = `${(34 * easeOut(prog(t, s.split - 0.3, s.split + 0.7))).toFixed(1)}%`;
+      setCard(document.getElementById('s32Save'), prog(t, s.split + 0.6, s.split + 1.2), 18);
+    } else if (id === 's33') {
+      document.getElementById('s33Bg').style.transform = `scale(${(1.01 + 0.03 * e).toFixed(4)})`;
+      setCard(document.getElementById('s33Top'), prog(t, s.start + 0.25, s.start + 0.9), 20);
+      setCard(document.getElementById('tr1'), prog(t, s.vo + 2.2, s.vo + 2.9), 24);
+      setCard(document.getElementById('tr2'), prog(t, s.split + 0.4, s.split + 1.1), 24);
+    } else if (id === 's41') {
+      const sc = 1.01 + 0.04 * e;
+      document.getElementById('s41BgA').style.transform = `scale(${sc.toFixed(4)})`;
+      document.getElementById('s41BgB').style.transform = `scale(${sc.toFixed(4)})`;
+      document.getElementById('s41BgB').style.opacity = easeInOut(prog(t, s.split - 1.2, s.split + 0.3)).toFixed(3);
+      setCard(document.getElementById('s41Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('s41Card'), prog(t, s.split - 0.8, s.split - 0.1), 32);
+      document.getElementById('s41Bar1').style.width = `${(100 * easeOut(prog(t, s.split - 0.4, s.split + 0.6))).toFixed(1)}%`;
+      document.getElementById('s41Bar2').style.width = `${(64 * easeOut(prog(t, s.split + 0.2, s.split + 1.1))).toFixed(1)}%`;
+      setCard(document.getElementById('s41Save'), prog(t, s.split + 0.9, s.split + 1.5), 18);
+    } else if (id === 's42') {
+      document.getElementById('s42Bg').style.transform = `scale(${(1.01 + 0.04 * e).toFixed(4)})`;
+      setCard(document.getElementById('s42Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      setCard(document.getElementById('s42Qr'), prog(t, s.split + 0.3, s.split + 0.95), 28);
+    } else if (id === 's43') {
+      document.getElementById('s43Cam').style.transform = `scale(${(1.00 + 0.02 * e).toFixed(4)})`;
+      setCard(document.getElementById('s43Top'), prog(t, s.start + 0.25, s.start + 0.85), 24);
+      const ph = document.getElementById('s43Phone');
+      ph.style.opacity = easeOut(prog(t, s.start + 0.5, s.start + 1.2)).toFixed(3);
+      ph.style.transform = `translate(-50%, -50%) rotate(15.89deg)`;
+      stampEls.forEach((se, i) => {
+        const on = i < 7 ? prog(t, s.split + i * 0.25, s.split + i * 0.25 + 0.3) : 0;
+        se.style.background = on > 0.2 ? '#FAF8F2' : 'rgba(255,255,255,0.22)';
+      });
+      setCard(document.getElementById('s43Tl'), prog(t, s.split - 0.5, s.split + 0.2), 26);
+    } else if (id === 's44') {
+      document.getElementById('s44Bg').style.transform = `scale(${(1.00 + 0.03 * e).toFixed(4)})`;
+      setCard(document.getElementById('s44Top'), prog(t, s.start + 0.3, s.start + 0.9), 20);
+      ['tb1','tb2','tb3','tb4','tb5'].forEach((tid, i) => {
+        setCard(document.getElementById(tid), prog(t, s.split - 0.2 + i * 0.25, s.split + 0.3 + i * 0.25), 20);
+      });
+    } else if (id === 's45') {
+      document.getElementById('s45Bg').style.transform = `scale(${(1.00 + 0.06 * e).toFixed(4)})`;
+      setCard(document.getElementById('s45Top'), prog(t, s.start + 0.25, s.start + 0.85), 22);
+    }
+  });
+
+  for (const m of motes) {
+    const y = m.by - ((t * m.sp) % 240);
+    const x = m.bx + Math.sin(t * 0.9 + m.ph) * 18;
+    const op = 0.24 + 0.30 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.ph));
+    m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    m.el.style.opacity = op.toFixed(3);
+  }
+};
+
+window.__seekToTime(0);
+</script>
+</body>
+</html>

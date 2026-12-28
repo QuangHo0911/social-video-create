@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "contractName": "motion-render-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-story",
+    "scope": "full",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "productDesignerActivated": true
+  },
+  "sources": {
+    "htmlPath": "full-video.html",
+    "audioPath": "../audio/full-audio.wav",
+    "timingJsonPath": "../audio/full_timing.json"
+  },
+  "outputs": [
+    {
+      "variantId": "release-1.25x",
+      "speed": 1.25,
+      "mp4Path": "every-half-story.mp4",
+      "contactSheetPath": "full-contact-sheet.png"
+    }
+  ],
+  "qaEvidence": {
+    "spotCheckPaths": [
+      "spotchecks/spot_ductri_s12_founders.png",
+      "spotchecks/spot_ductri_s31_mvillage.png",
+      "spotchecks/spot_ductri_s32_handoff.png",
+      "spotchecks/spot_ductri_s42_hero.png"
+    ],
+    "pixelQaPassed": true,
+    "notes": "Inspected 16-frame contact sheet and all 4 full-res 1080x1920 spot-checks (s12 founders EV HA logo patch, s31 M Village label, s32 sunlit handoff, s42 hero packshot with centered bag logo & pill) via read_file. Single release MP4 every-half-story.mp4 (Đức Trí 1.25x, 71.04s, 1705f, native 24fps, 62,483,904 B, 0 ffmpeg decode errors, -16.3 LUFS, LRA 2.3 LU, TP -2.7 dBFS). Audio master full-audio.wav kept at 1.0x (88.81s)."
+  }
+}

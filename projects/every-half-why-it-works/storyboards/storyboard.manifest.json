@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "contractName": "static-storyboard-contract",
+    "contractVersion": "1.0.0",
+    "slug": "every-half-why-it-works",
+    "scope": "full",
+    "width": 1080,
+    "height": 1920,
+    "productDesignerActivated": true
+  },
+  "acts": [
+    { "actId": "act1", "htmlPath": "act1-storyboard.html", "boardPngPath": "act1-board.png", "reviewMdPath": "act1-review.md" },
+    { "actId": "act2", "htmlPath": "act2-storyboard.html", "boardPngPath": "act2-board.png", "reviewMdPath": "act2-review.md" },
+    { "actId": "act3", "htmlPath": "act3-storyboard.html", "boardPngPath": "act3-board.png", "reviewMdPath": "act3-review.md" },
+    { "actId": "act4", "htmlPath": "act4-storyboard.html", "boardPngPath": "act4-board.png", "reviewMdPath": "act4-review.md" }
+  ],
+  "shots": [
+    { "shotId": "s11", "actId": "act1", "pngPath": "act1-shot-s11.png" },
+    { "shotId": "s12", "actId": "act1", "pngPath": "act1-shot-s12.png" },
+    { "shotId": "s21", "actId": "act2", "pngPath": "act2-shot-s21.png" },
+    { "shotId": "s22", "actId": "act2", "pngPath": "act2-shot-s22.png" },
+    { "shotId": "s23", "actId": "act2", "pngPath": "act2-shot-s23.png" },
+    { "shotId": "s31", "actId": "act3", "pngPath": "act3-shot-s31.png" },
+    { "shotId": "s32", "actId": "act3", "pngPath": "act3-shot-s32.png" },
+    { "shotId": "s33", "actId": "act3", "pngPath": "act3-shot-s33.png" },
+    { "shotId": "s41", "actId": "act4", "pngPath": "act4-shot-s41.png" },
+    { "shotId": "s42", "actId": "act4", "pngPath": "act4-shot-s42.png" },
+    { "shotId": "s43", "actId": "act4", "pngPath": "act4-shot-s43.png" },
+    { "shotId": "s44", "actId": "act4", "pngPath": "act4-shot-s44.png" },
+    { "shotId": "s45", "actId": "act4", "pngPath": "act4-shot-s45.png" }
+  ]
+}
