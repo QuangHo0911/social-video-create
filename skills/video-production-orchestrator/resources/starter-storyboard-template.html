@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SLUG}} — Static Storyboard Starter (DS v1.2.0)</title>
+  <!-- Quang Design System v1.2.0 (local portable copy synced from repo design/tokens.css) -->
+  <link rel="stylesheet" href="../design-tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      letter-spacing: var(--ls-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .board-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: {{WIDTH}}px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shot-frame {
+      width: {{WIDTH}}px;
+      height: {{HEIGHT}}px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-lg);
+      padding: 88px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shot-frame.aspect-vertical {
+      padding: 96px 72px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--r-pill);
+      background: var(--c-brand-tint);
+      border: 1px solid var(--c-brand-border);
+      color: var(--c-brand-accent);
+      font-size: 18px;
+      font-weight: var(--fw-semibold);
+      letter-spacing: var(--ls-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .shot-code {
+      font-size: 18px;
+      font-weight: var(--fw-medium);
+      color: var(--ink-muted);
+      letter-spacing: var(--ls-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-block {
+      max-width: 1240px;
+    }
+
+    .hero-title {
+      margin: 0 0 28px;
+      font-size: 84px;
+      line-height: 1.12;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-heading);
+      color: var(--ink);
+    }
+
+    .aspect-vertical .hero-title {
+      font-size: 72px;
+      line-height: 1.16;
+    }
+
+    .hero-title .accent {
+      color: var(--c-brand-accent);
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.48;
+      font-weight: var(--fw-regular);
+      letter-spacing: var(--ls-body);
+      color: var(--ink-soft);
+      max-width: 1040px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 1.25fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .aspect-vertical .bottom-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-md);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .metric-card.primary {
+      background: var(--c-brand-accent);
+      border-color: var(--c-brand-accent);
+      color: var(--ink-on-accent);
+    }
+
+    .metric-label {
+      font-size: 17px;
+      font-weight: var(--fw-medium);
+      color: var(--ink-muted);
+      letter-spacing: var(--ls-body);
+    }
+
+    .metric-card.primary .metric-label {
+      color: var(--navy-100);
+    }
+
+    .metric-value {
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-body);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-card.primary .metric-value {
+      color: var(--ink-on-accent);
+    }
+
+    .metric-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-card.primary .metric-sub {
+      color: var(--navy-100);
+    }
+
+    .ramp-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-md);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ramp-strip {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+      height: 44px;
+    }
+
+    .ramp-strip span {
+      display: block;
+      border-radius: var(--r-sm);
+    }
+
+    .ramp-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-line {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--c-brand-accent);
+      font-weight: var(--fw-semibold);
+    }
+
+    .footer-brand svg {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-meta">
+    <span>Dự án: {{SLUG}}</span>
+    <span>Quang Design System v1.2.0 | {{WIDTH}}×{{HEIGHT}} ({{ASPECT}}) | Offline Inter</span>
+  </div>
+
+  <section class="shot-frame {{ASPECT_CLASS}}" data-shot-id="s01_intro">
+    <div class="top-bar">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M7 9h10M7 13h6" />
+        </svg>
+        <span>Hệ thiết kế dùng chung v1.2.0</span>
+      </div>
+      <div class="shot-code">Cảnh 01 / {{ASPECT}} / #FAF7F2 · #000080</div>
+    </div>
+
+    <div class="hero-block">
+      <h1 class="hero-title">
+        Tiếng Việt rõ nét.<br />
+        <span class="accent">Đậm đà từng dấu thanh.</span>
+      </h1>
+      <p class="hero-lead">
+        Khung khởi tạo mặc định cho video mới: nền giấy ấm #FAF7F2, màu nhấn Navy #000080,
+        kiểu chữ Inter nhúng ngoại tuyến (Việt + Latin) và chữ số thẳng hàng <span style="white-space: nowrap;">tabular-nums</span>.
+      </p>
+    </div>
+
+    <div>
+      <div class="bottom-grid">
+        <div class="metric-card primary">
+          <div class="metric-label">Tương phản Navy trên nền ấm</div>
+          <div class="metric-value">14.98:1</div>
+          <div class="metric-sub">Chuẩn WCAG AAA</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Doanh thu mẫu (tabular-nums)</div>
+          <div class="metric-value">1.250.000₫</div>
+          <div class="metric-sub">2026 · 01/01–31/12</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Kiểu chữ khóa chuẩn</div>
+          <div class="metric-value">Inter</div>
+          <div class="metric-sub">Heading -4% · Body 0%</div>
+        </div>
+        <div class="ramp-card">
+          <div class="metric-label">Dải màu Navy (50–950)</div>
+          <div class="ramp-strip" aria-label="Dải màu Navy 50 đến 950">
+            <span style="background: var(--navy-50);"></span>
+            <span style="background: var(--navy-100);"></span>
+            <span style="background: var(--navy-200);"></span>
+            <span style="background: var(--navy-300);"></span>
+            <span style="background: var(--navy-400);"></span>
+            <span style="background: var(--navy-500);"></span>
+            <span style="background: var(--navy-600);"></span>
+            <span style="background: var(--navy-700);"></span>
+            <span style="background: var(--navy-800);"></span>
+            <span style="background: var(--navy-900);"></span>
+            <span style="background: var(--navy-950);"></span>
+          </div>
+          <div class="ramp-caption">
+            <span>#E8EFFF</span>
+            <span>Primary #000080</span>
+            <span>#06063B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-line">
+        <span class="footer-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8.5 12.5l2.3 2.3 4.7-5.1" />
+          </svg>
+          <span>Offline Inter v21 (SIL OFL 1.1)</span>
+        </span>
+        <span>0 CDN · 0 emoji thô · Thay nội dung thật ở Bước 2</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

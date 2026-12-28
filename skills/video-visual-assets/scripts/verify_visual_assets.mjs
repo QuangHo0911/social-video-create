@@ -14,6 +14,21 @@ const hasFlag = (flag) => args.includes(flag);
 
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 const ALLOWED_TYPES = new Set(['photo', 'cutout_png', 'live_ui_capture', 'svg_icon']);
+const FORBIDDEN_FONT_RE = /(Be[\s+_-]*Vietnam[\s+_-]*Pro|JetBrains[\s+_-]*Mono|\bLora\b|\bRoboto\b)/i;
+
+function findDsConfig(startDir) {
+  for (const rel of ['ds-config.json', '../ds-config.json']) {
+    const candidate = path.resolve(startDir, rel);
+    if (fs.existsSync(candidate)) {
+      try {
+        return JSON.parse(fs.readFileSync(candidate, 'utf8'));
+      } catch {
+        return { dsVersion: 'invalid' };
+      }
+    }
+  }
+  return null;
+}
 
 function checkPngHasAlpha(filePath) {
   const buf = fs.readFileSync(filePath);
@@ -67,12 +82,33 @@ if (errors.length === 0) {
     }
     if (!meta.slug || !meta.scope) fail('HG-01', 'meta.slug and meta.scope are required');
 
-    // HG-02: Design tokens
+    // HG-02: Design tokens (DS v1.2.0 Inter + #faf7f2 + #000080 enforced for new projects; fontMono optional in shared_ds)
     const dt = data.designTokens || {};
+    const dsCfg = findDsConfig(baseDir);
+    const mode = dt.brandOverrideMode || meta.brandOverrideMode || (dsCfg && dsCfg.brandOverrideMode) || '';
+    const reason = (dt.brandOverrideReason || meta.brandOverrideReason || (dsCfg && dsCfg.brandOverrideReason) || '').trim();
+    const isOverride = mode === 'respect_live_ref' && reason.length > 0;
+    const enforceDs = !isOverride && Boolean(dt.dsVersion || meta.dsVersion || mode === 'shared_ds' || dsCfg);
+
     const pal = dt.paletteHex || {};
     const hexVals = Object.values(pal).filter((v) => typeof v === 'string' && HEX_RE.test(v));
     if (hexVals.length < 4) fail('HG-02', `designTokens.paletteHex needs >= 4 valid #RRGGBB values (got ${hexVals.length})`);
-    if (!dt.fontSans || !dt.fontMono) fail('HG-02', 'designTokens.fontSans and fontMono are required');
+    if (enforceDs) {
+      const lowerHex = new Set(hexVals.map((v) => v.toLowerCase()));
+      if (!lowerHex.has('#faf7f2')) fail('HG-02', 'DS v1.2.0 requires #faf7f2 canvas in designTokens.paletteHex');
+      if (!lowerHex.has('#000080')) fail('HG-02', 'DS v1.2.0 requires #000080 Navy accent in designTokens.paletteHex');
+      if (!dt.fontSans || !/\binter\b/i.test(dt.fontSans)) {
+        fail('HG-02', `DS v1.2.0 requires Inter in designTokens.fontSans (got "${dt.fontSans || ''}")`);
+      }
+      if (dt.fontSans && FORBIDDEN_FONT_RE.test(dt.fontSans)) {
+        fail('HG-02', `DS v1.2.0 forbids "${dt.fontSans}" in designTokens.fontSans without explicit Brand/UI Ref Override`);
+      }
+      if (dt.fontMono && dt.fontMono !== 'none' && FORBIDDEN_FONT_RE.test(dt.fontMono)) {
+        fail('HG-02', `DS v1.2.0 forbids "${dt.fontMono}" in designTokens.fontMono without explicit Brand/UI Ref Override`);
+      }
+    } else if (!dt.fontSans || !dt.fontMono) {
+      fail('HG-02', 'designTokens.fontSans and fontMono are required');
+    }
 
     // HG-03, HG-04, HG-05: Assets audit
     const assets = Array.isArray(data.assets) ? data.assets : [];

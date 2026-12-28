@@ -16,8 +16,10 @@ Skill chuyên **biến Storyboard tĩnh + Master Audio Đức Trí (VieNeu-TTS) 
 
 > **Nguyên tắc Zero Duplication:** **BẮT BUỘC kích hoạt `/product-designer` (`/Users/apple/.gemini/config/skills/product-designer/SKILL.md`)** để khóa cứng Rule 3 (0 raw emoji, Phosphor/SVGL), Rule 5 (typography), và Rule 6 (`window.__seekToTime(t)` deterministic virtual clock).
 
+> **Shared Design System v1.2.0 (Mặc định cho mọi dự án mới):** Engine `renders/full-video.html` của dự án mới phải liên kết `../design-tokens.css` (đồng bộ từ `../../design/tokens.css` + `../../design/core-palette.css` + offline `Inter` v21 trong `design/fonts/`): nền `#faf7f2`, màu nhấn Navy `#000080`, status tokens `--c-status-{info,warn,danger,success}*`, kiểu chữ **`Inter` (Vietnamese + Latin)** với heading `-0.04em`, body `0em` và **`tabular-nums`**. **KHÔNG** dùng `Be Vietnam Pro`, `JetBrains Mono`, `Lora`, hay `Roboto` trừ khi có Brand/UI Ref Override tường minh (`brandOverrideMode: "respect_live_ref"` + `brandOverrideReason`).
+
 * Hợp đồng đầu ra JSON (`v1.0.0`): [resources/motion-render-contract.json](./resources/motion-render-contract.json)
-* Hard Gate Validator (`HG-01` → `HG-06`): [scripts/verify_motion_render.mjs](./scripts/verify_motion_render.mjs)
+* Hard Gate Validator (`HG-01` → `HG-07`): [scripts/verify_motion_render.mjs](./scripts/verify_motion_render.mjs) (tự kích hoạt `HG-07` DS v1.2.0 trên dự án mới có `ds-config.json`, `meta.dsVersion`, `brandOverrideMode: "shared_ds"`, hoặc `--enforce-ds`)
 * Script render native `30fps` + multi-speed + contact sheet + spot-checks: [scripts/render_motion_mp4.py](./scripts/render_motion_mp4.py)
 * Quy tắc chống lỗi hình ảnh & căn chỉnh xác định: [references/deterministic-engine-rules.md](./references/deterministic-engine-rules.md)
 * Soft Gate Checklist (Soi Pixel 2 Tầng): [references/soft-gate-checklist.md](./references/soft-gate-checklist.md)
@@ -42,7 +44,7 @@ Xuất vào `<project>/renders/` tuân thủ **`motion-render-contract` (`v1.0.0
 | **Input Gate** | `node /Users/apple/.gemini/config/skills/video-motion-render-qa/scripts/verify_motion_render.mjs --check-input --html <full-video.html> --audio <full-audio.wav> --timing <full_timing.json>` | Kiểm tra `full-video.html` có đủ `window.__seekToTime` + `window.__setTiming`, không có raw emoji, và audio/timing tồn tại. |
 | **Human Gate (`HUM-05`)** | Nghiệm thu MP4 & Biến thể | Gửi link clickable MP4, contact sheet, thông số kiểm định thực tế (`ffmpeg -v error`, `ebur128 LUFS`, độ dài, dung lượng) và ghi rõ phạm vi chưa làm (vd chưa xuất `9:16`). |
 | **Soft Gate (Soi Pixel 2 Tầng)** | **BẮT BUỘC dùng `read_file`** soi cả `contact-sheet.png` lẫn `spotchecks/*.png` theo [references/soft-gate-checklist.md](./references/soft-gate-checklist.md) | 0 khung trắng/đen rỗng, 0 frame-0 flash, 0 chữ bị cắt đáy, 0 viền highlight trôi khỏi chữ khi zoom, 0 rìa chữ lẻ peeking mép trái/phải, 0 thanh đáy rỗng trước click. |
-| **Hard Gate (`HG-01` → `HG-06`)** | `node /Users/apple/.gemini/config/skills/video-motion-render-qa/scripts/verify_motion_render.mjs --manifest <render.manifest.json> --check-files` | `HG-01` Header contract & HTML có `window.__seekToTime` + 0 raw emoji; `HG-02` `ffmpeg -v error` trả **0 lỗi giải mã** trên mọi MP4; `HG-03` `ffprobe` khớp độ phân giải, FPS, codec (`h264`/`aac`) & thời lượng khớp `timing.duration / speed`; `HG-04` Đo trực tiếp `ebur128` đạt **`-16.0 ± 1.2 LUFS`**; `HG-05` Contact sheet & ≥ 3 khung full-res spot-check tồn tại trên đĩa; `HG-06` Ghi nhận `pixelQaPassed === true`. |
+| **Hard Gate (`HG-01` → `HG-07`)** | `node /Users/apple/.gemini/config/skills/video-motion-render-qa/scripts/verify_motion_render.mjs --manifest <render.manifest.json> --check-files` | `HG-01` Header contract & HTML có `window.__seekToTime` + 0 raw emoji; `HG-02` `ffmpeg -v error` trả **0 lỗi giải mã** trên mọi MP4; `HG-03` `ffprobe` khớp độ phân giải, FPS, codec (`h264`/`aac`) & thời lượng khớp `timing.duration / speed`; `HG-04` Đo trực tiếp `ebur128` đạt **`-16.0 ± 1.2 LUFS`**; `HG-05` Contact sheet & ≥ 3 khung full-res spot-check tồn tại trên đĩa; `HG-06` Ghi nhận `pixelQaPassed === true`; `HG-07` *(dự án mới / `--enforce-ds`)* Kiểm DS v1.2.0: `#faf7f2`, `#000080`, `Inter` + `tabular-nums`, 0 font cấm, 0 font CDN ngoài (trừ khi có `brandOverrideMode: "respect_live_ref"` + `brandOverrideReason`). |
 
 ---
 
@@ -74,7 +76,7 @@ Xuất vào `<project>/renders/` tuân thủ **`motion-render-contract` (`v1.0.0
        --fps 30 --speed 1.15
      ```
    - Script tự động nối chuỗi bộ lọc `atempo` (hỗ trợ mọi tốc độ từ `0.25x` → `4.0x`, giữ nguyên cao độ giọng `Đức Trí`) và render lại **native `30fps`** (`t_orig = (i / fps) * speed`) nên 0 drop-frame và 0 nén kép H.264!
-4. **Bước 4 — Soft Gate 2 Tầng (`read_file`) & Hard Gate (`HG-01` → `HG-06`):**
+4. **Bước 4 — Soft Gate 2 Tầng (`read_file`) & Hard Gate (`HG-01` → `HG-07`):**
    - Mở `contact-sheet.png` và toàn bộ `spotchecks/*.png` bằng `read_file`. Nếu phát hiện bất kỳ lỗi căn chỉnh nào → sửa `full-video.html` và render lại ngay!
    - Cập nhật `pixelQaPassed: true` trong `render.manifest.json` và chạy:
      ```sh

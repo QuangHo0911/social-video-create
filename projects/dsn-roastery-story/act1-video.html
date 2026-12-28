@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Act 1 Motion Video Preview — DSN Roastery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design/fonts/inter-offline.css" />
   <style>
     :root {
-      --paper: #f7f6f2;
+      --paper: #faf7f2;
       --surface: #ffffff;
       --raised: #f4f4f5;
       --border: #e4e4e7;
@@ -17,15 +15,15 @@
       --ink: #09090b;
       --ink-secondary: #52525b;
       --ink-muted: #71717a;
-      --accent: #b83f0a;
-      --accent-soft: #fff5ef;
-      --accent-border: #f2c4ae;
+      --accent: #000080;
+      --accent-soft: #e8efff;
+      --accent-border: #b3c7ff;
       --success: #15803d;
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
-      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --warning: #92400e;
+      --warning-soft: #fef3c7;
+      --warning-border: #fcd34d;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +33,7 @@
       height: 1080px;
       overflow: hidden;
       background: var(--paper);
-      font-family: var(--font-sans);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -152,7 +150,7 @@
     #s11-result {
       overflow: hidden;
       border-top: 1px solid var(--border);
-      background: #fafafa;
+      background: #faf7f2;
       will-change: opacity, transform;
     }
 
@@ -456,7 +454,7 @@
       <div id="s11-card">
         <div class="s11-bar">
           <div class="s11-prompt-wrap">
-            <svg width="32" height="32" viewBox="0 0 256 256" fill="#b83f0a"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
+            <svg width="32" height="32" viewBox="0 0 256 256" fill="#000080"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
             <span id="s11-typed"></span><span id="s11-caret"></span>
           </div>
           <div id="s11-btn">Tạo ↵</div>
@@ -531,7 +529,7 @@
     <section class="scene" id="scene-14">
       <svg id="s14-lines" viewBox="0 0 1920 1080" fill="none">
         <path id="s14-p1" d="M280 220 C560 95, 1320 75, 1620 265" stroke="#d4d4d8" stroke-width="3" stroke-dasharray="10 10"/>
-        <path id="s14-p2" d="M230 860 C600 980, 1320 990, 1690 820" stroke="#b83f0a" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
+        <path id="s14-p2" d="M230 860 C600 980, 1320 990, 1690 820" stroke="#000080" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
         <path id="s14-p3" d="M170 440 C290 555, 220 710, 325 835" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
         <path id="s14-p4" d="M1730 390 C1620 530, 1700 670, 1605 805" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
       </svg>
@@ -642,7 +640,7 @@
         cur.style.opacity = curOp.toFixed(3);
         cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${clickDip})`;
 
-        // Button press + Vermilion ripple
+        // Button press + Navy ripple
         const btnScale = (t >= TIMING.s11.click && t <= TIMING.s11.click + 0.14) ? 0.93 : 1.0;
         el('s11-btn').style.transform = `scale(${btnScale})`;
 

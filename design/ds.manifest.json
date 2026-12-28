@@ -1,0 +1,29 @@
+{
+  "changelog": [
+    {
+      "by": "ui ds set-role",
+      "kind": "set-role",
+      "path": "color.c-status-info-border",
+      "to": "border",
+      "ts": "2026-12-28T11:59:49.975Z"
+    },
+    {
+      "by": "ui ds set-role",
+      "kind": "set-role",
+      "path": "color.c-status-success-border",
+      "to": "border",
+      "ts": "2026-12-28T11:59:49.977Z"
+    }
+  ],
+  "compiledHash": "sha256-U6PbBXWJlNblmjvZub3sDcGts2dPlRBS5P8iwBoivB4",
+  "createdAt": "2026-12-28T11:59:49.973Z",
+  "generation": 3,
+  "intent": "imported from /var/folders/42/gjqxgn8956d6b8nrkxx3qbzw0000gn/T/quang-ds-tyddmj1l/ingested/tokens.json",
+  "name": "quang-design-system",
+  "persona": {
+    "family": "imported",
+    "slug": "imported"
+  },
+  "registryHash": "sha256-SSt6U5_2txSLRWCLIhVJ2XMsW2WODUBMKGFj44qhvZI",
+  "version": "1.2.0"
+}

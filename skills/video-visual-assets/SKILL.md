@@ -12,6 +12,8 @@ description: >-
 
 Skill chuẩn hóa chặng **Phân tích Reference & Chuẩn bị Asset TRƯỚC KHI VẼ STORYBOARD** cho bất kỳ video nào. Chặn tận gốc lỗi phổ biến nhất: lao vào vẽ storyboard giả kiểu SaaS đại trà rồi bị loại vì sai gu, sai bảng màu sản phẩm, hoặc cutout dính viền nền xám.
 
+> **Shared Design System v1.2.0 (Mặc định cho mọi dự án mới):** Nếu không phải dự án của thương hiệu bên thứ ba có UI ref riêng, `designTokens` mặc định khóa theo `design/tokens.css` & `design/core-palette.css` (`brandOverrideMode: "shared_ds"`, `dsVersion: "1.2.0"`): nền `#faf7f2`, màu nhấn Navy `#000080`, **`fontSans: "Inter"`** (ngoại tuyến tiếng Việt + Latin, `tabular-nums`), **`fontMono` tùy chọn** (không yêu cầu monospace). **Cấm** dùng `Be Vietnam Pro`, `JetBrains Mono`, `Lora`, hoặc `Roboto` trừ khi có Brand/UI Ref Override tường minh (`brandOverrideMode: "respect_live_ref"` kèm `brandOverrideReason`).
+
 * Hợp đồng đầu ra JSON (`v1.0.0`): [resources/visual-assets-contract.json](./resources/visual-assets-contract.json)
 * Hard Gate Validator (`HG-01` → `HG-06`): [scripts/verify_visual_assets.mjs](./scripts/verify_visual_assets.mjs)
 * Script tách nền cutout sạch halo: [scripts/cutout_alpha_clean.py](./scripts/cutout_alpha_clean.py)
@@ -39,7 +41,7 @@ Quy ước thư mục chứa asset thực tế:
 | **Input Gate** | `node /Users/apple/.gemini/config/skills/video-visual-assets/scripts/verify_visual_assets.mjs --check-input --script <story-script.json> --scope <act1\|full>` | Xác nhận có `story-script.json` PASS và phạm vi chuẩn bị asset (`act1` khi chạy Act-1-First Proof hoặc `full`). |
 | **Human Gate (`HUM-02`)** | Dừng xác nhận ngắn với user | Trình bảng **Asset Decomposition** + cho user xem trực tiếp hình các asset chủ chốt (photography, cutout, live UI capture) để chốt gu **TRƯỚC KHI** sang `video-static-storyboard`. |
 | **Soft Gate** | Tự rà soát theo [references/soft-gate-checklist.md](./references/soft-gate-checklist.md) | **BẮT BUỘC mở từng ảnh bằng `read_file`** để kiểm 0 khung halo xám ở cutout, 0 ảnh vỡ CSS ở UI capture, đúng bảng màu ref, và 0 emoji Unicode thô (chỉ dùng Phosphor SVG + SVGL). |
-| **Hard Gate (`HG-01` → `HG-06`)** | `node /Users/apple/.gemini/config/skills/video-visual-assets/scripts/verify_visual_assets.mjs --manifest <visual-assets.manifest.json> --check-files` | `HG-01` Header contract; `HG-02` Đủ `designTokens` (≥ 4 màu HEX `#RRGGBB`, font chính + mono, `brandOverrideMode`); `HG-03` Mọi `assets[]` tồn tại thật trên đĩa & dung lượng > 4KB; `HG-04` Mọi asset loại `cutout_png` thực sự là PNG có kênh alpha (`RGBA`, kiểm bằng PNG IHDR color type `6` hoặc `4`); `HG-05` Mọi asset loại `live_ui_capture` có ghi `cssRuleCount > 10` (chống file local vỡ CSS); `HG-06` Mọi `shotId` trong phạm vi đều được gắn asset rõ ràng. |
+| **Hard Gate (`HG-01` → `HG-06`)** | `node /Users/apple/.gemini/config/skills/video-visual-assets/scripts/verify_visual_assets.mjs --manifest <visual-assets.manifest.json> --check-files` | `HG-01` Header contract; `HG-02` Đủ `designTokens` (≥ 4 màu HEX `#RRGGBB`, `fontSans`, `brandOverrideMode`; dự án mới `shared_ds` bắt buộc `#faf7f2`, `#000080`, `Inter`, 0 font cấm và `fontMono` tùy chọn; dự án legacy giữ nguyên yêu cầu `fontMono`); `HG-03` Mọi `assets[]` tồn tại thật trên đĩa & dung lượng > 4KB; `HG-04` Mọi asset loại `cutout_png` thực sự là PNG có kênh alpha (`RGBA`, kiểm bằng PNG IHDR color type `6` hoặc `4`); `HG-05` Mọi asset loại `live_ui_capture` có ghi `cssRuleCount > 10` (chống file local vỡ CSS); `HG-06` Mọi `shotId` trong phạm vi đều được gắn asset rõ ràng. |
 
 ---
 
@@ -76,7 +78,7 @@ Quy ước thư mục chứa asset thực tế:
 ## 4. Do & Don't
 
 ### Do
-- Luôn ưu tiên **Live Product UI Ref** cho bảng màu và ngôn ngữ viền (`brandOverrideMode: "respect_live_ref"`).
+- Mặc định dùng **Shared Design System v1.2.0** (`brandOverrideMode: "shared_ds"`, `#faf7f2`, `#000080`, `Inter` + `tabular-nums`). Chỉ chuyển sang `brandOverrideMode: "respect_live_ref"` kèm `brandOverrideReason` khi làm video bám **Live Product UI Ref** của thương hiệu bên thứ ba.
 - Luôn xử lý ảnh cutout nền trắng/xám bằng `cutout_alpha_clean.py` (border-sampled flood-fill alpha) rồi soi lại bằng `read_file`.
 - Đo sẵn tọa độ `%` của các mốc quan trọng trên UI (đường phân cách, ranh giới cột spotlight) và ghi vào `uiLandmarks[]` để Skill 3 và Skill 5 bám chính xác tuyệt đối.
 

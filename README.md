@@ -47,6 +47,19 @@ node skills/video-production-orchestrator/scripts/init_video_project.mjs \
   --dir "projects/<new-case-slug>" --slug "<new-case-slug>"
 ```
 
+### Shared Design System v1.2.0 (`design/`)
+
+Every **new** video project scaffolded via `init_video_project.mjs` defaults to **Quang Design System v1.2.0** — synced from `~/Products/design-system` via `python3 ~/Products/design-system/scripts/sync_to_repo.py --repo social-video-create`:
+
+- **Locked tokens:** warm-paper canvas `#faf7f2` (`--bg`), primary Navy accent `#000080` (`--c-brand-accent`, ramp `--navy-50..950`), unified semantic status tokens (`--c-status-info*`, `--c-status-warn*` `#92400e`, `--c-status-danger*` `#881337`, `--c-status-success*` `#15803d`, all WCAG AA/AAA), **`Inter` (Vietnamese + Latin variable `.woff2`, SIL OFL 1.1, offline zero-CDN)** with heading tracking `-0.04em`, body `0em`, and **`font-variant-numeric: tabular-nums`**.
+- **No legacy ad-hoc fonts in new projects:** `Be Vietnam Pro`, `JetBrains Mono`, `Lora`, and `Roboto` are forbidden unless an explicit third-party Brand/UI Ref Override is declared (`brandOverrideMode: "respect_live_ref"` with non-empty `brandOverrideReason`).
+- **Auto-scaffolded per project:** `init_video_project.mjs` copies `design/{core-palette.css,tokens.css,ds.manifest.json,fonts/*}`, generates a portable `design-tokens.css` (referencing `../../design/tokens.css` & `core-palette.css`), writes `ds-config.json`, and seeds `storyboards/template.html` (`1920×1080` or `1080×1920` via `--aspect 9:16`).
+- **Hard Gates:**
+  - Repo & new-project validator: `python3 scripts/verify_design_system.py --check-repo` and `python3 scripts/verify_design_system.py --project-dir "<project-dir>"`
+  - Cross-repo SSOT validator: `python3 /Users/apple/Products/design-system/scripts/verify_consumer.py --repo social-video-create --path .`
+  - Pipeline-integrated gates: `verify_static_storyboard.mjs` (`HG-06`), `verify_motion_render.mjs` (`HG-07`), and `verify_visual_assets.mjs` (`HG-02`) auto-enforce DS v1.2.0 whenever `ds-config.json`, `dsVersion`, `brandOverrideMode: "shared_ds"`, or `--enforce-ds` is present.
+- **Legacy projects migrated safely:** Non-brand-override projects (`dsn-roastery-story`, `service-blueprint-demo`) use `#faf7f2` + `#000080` + offline `Inter`; Every Half brand-override projects (`every-half-*`) use offline `Inter` + preserved brand swatches (rendered `.mp4`/`.png` binaries and frozen `assets/source_site/` snapshot left untouched pending owner decision).
+
 ## Included Reference Project: DSN Roastery Case Study
 
 `projects/dsn-roastery-story/` contains the full working reference implementation of the 3-Act (11-shot) **Nhà Rang DSN Service Blueprint** motion video:

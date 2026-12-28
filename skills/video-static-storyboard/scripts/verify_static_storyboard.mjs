@@ -14,6 +14,111 @@ const hasFlag = (flag) => args.includes(flag);
 
 // Detects common pictographic emojis while allowing crisp arrows/symbols (→, ≤, ·, ↵, ●, ×)
 const RAW_EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+const FORBIDDEN_FONT_RE = /(Be[\s+_-]*Vietnam[\s+_-]*Pro|JetBrains[\s+_-]*Mono|\bLora\b|\bRoboto\b)/i;
+const EXTERNAL_FONT_CDN_RE = /(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net\/font|unpkg\.com\/@fontsource)/i;
+
+function stripCssComments(text) {
+  return text.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+function extractCssVars(cssText) {
+  const clean = stripCssComments(cssText);
+  const out = {};
+  for (const m of clean.matchAll(/(--[\w-]+)\s*:\s*([^;}]+);/g)) {
+    out[m[1].trim()] = m[2].trim();
+  }
+  return out;
+}
+
+function resolveCssVar(val, vars, depth = 0) {
+  const v = (val || '').trim();
+  if (depth > 4) return v;
+  const m = v.match(/^var\(\s*(--[\w-]+)\s*(?:,\s*([^)]+))?\)$/);
+  if (m) {
+    if (vars[m[1]] !== undefined) return resolveCssVar(vars[m[1]], vars, depth + 1);
+    if (m[2]) return resolveCssVar(m[2], vars, depth + 1);
+  }
+  return v;
+}
+
+function findDsConfig(startDir) {
+  for (const rel of ['ds-config.json', '../ds-config.json']) {
+    const candidate = path.resolve(startDir, rel);
+    if (fs.existsSync(candidate)) {
+      try {
+        return JSON.parse(fs.readFileSync(candidate, 'utf8'));
+      } catch {
+        return { dsVersion: 'invalid' };
+      }
+    }
+  }
+  return null;
+}
+
+function shouldEnforceDs(baseDir, metaObj, forceFlag) {
+  const dsCfg = findDsConfig(baseDir);
+  const mode = metaObj.brandOverrideMode || (dsCfg && dsCfg.brandOverrideMode) || '';
+  const reason = (metaObj.brandOverrideReason || (dsCfg && dsCfg.brandOverrideReason) || '').trim();
+  if (!forceFlag && mode === 'respect_live_ref' && reason.length > 0) return false;
+  return Boolean(forceFlag || metaObj.dsVersion || mode === 'shared_ds' || dsCfg);
+}
+
+function checkHtmlDesignSystem(htmlAbs) {
+  const issues = [];
+  const html = fs.readFileSync(htmlAbs, 'utf8');
+  const styleBlocks = Array.from(html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)).map((m) => m[1]);
+  const inlineStyles = Array.from(html.matchAll(/\bstyle\s*=\s*"([^"]*)"/gi)).map((m) => m[1]);
+  const cssInline = stripCssComments([...styleBlocks, ...inlineStyles].join('\n'));
+  const links = Array.from(html.matchAll(/<link\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>/gi)).map((m) => m[1]);
+
+  let linkedCss = '';
+  for (const href of links) {
+    if (/^(https?:|data:|\/\/)/i.test(href)) {
+      if (EXTERNAL_FONT_CDN_RE.test(href)) issues.push(`external font CDN link: ${href}`);
+      continue;
+    }
+    const cleanHref = href.split('?')[0];
+    if (!cleanHref.toLowerCase().endsWith('.css')) continue;
+    const cssPath = path.resolve(path.dirname(htmlAbs), cleanHref);
+    if (fs.existsSync(cssPath)) linkedCss += '\n' + fs.readFileSync(cssPath, 'utf8');
+    else issues.push(`missing linked stylesheet: ${href}`);
+  }
+
+  const vars = { ...extractCssVars(linkedCss), ...extractCssVars(cssInline) };
+  let bg = resolveCssVar(vars['--bg'], vars).toLowerCase();
+  const bodyBgs = Array.from(cssInline.matchAll(/(?:^|\})\s*(?:html\s*,\s*)?body\s*\{[^}]*background(?:-color)?\s*:\s*([^;}]+)/gi)).map((m) => resolveCssVar(m[1], vars).toLowerCase());
+  if (bodyBgs.length && bodyBgs[bodyBgs.length - 1] && !bodyBgs[bodyBgs.length - 1].startsWith('var(')) {
+    bg = bodyBgs[bodyBgs.length - 1];
+  }
+  if (!bg && cssInline.toLowerCase().includes('#faf7f2')) bg = '#faf7f2';
+  if (bg !== '#faf7f2') issues.push(`canvas --bg/body="${bg || 'MISSING'}" (expected #faf7f2)`);
+
+  let accent = resolveCssVar(vars['--c-brand-accent'] || vars['--accent'], vars).toLowerCase();
+  if (!accent && cssInline.toLowerCase().includes('#000080')) accent = '#000080';
+  if (accent !== '#000080') issues.push(`primary accent="${accent || 'MISSING'}" (expected #000080)`);
+
+  const fontSans = resolveCssVar(vars['--font-sans'], vars);
+  if (!/\binter\b/i.test(fontSans)) issues.push(`--font-sans="${fontSans || 'MISSING'}" (expected Inter)`);
+
+  const cssAllFonts = `${cssInline}\n${stripCssComments(linkedCss)}`;
+  const fontDecls = [
+    ...Array.from(cssAllFonts.matchAll(/(?:--font-[\w-]+|font-family)\s*:\s*([^;}]+)/gi)).map((m) => m[0]),
+    ...Array.from(cssAllFonts.matchAll(/@import\s+[^;]+/gi)).map((m) => m[0]),
+  ];
+  for (const d of fontDecls) {
+    if (FORBIDDEN_FONT_RE.test(d)) issues.push(`forbidden font declaration: ${d.trim()}`);
+  }
+  for (const href of links) {
+    if (/family=/i.test(href) && FORBIDDEN_FONT_RE.test(href)) issues.push(`forbidden font link: ${href}`);
+  }
+  if (EXTERNAL_FONT_CDN_RE.test(cssInline) || EXTERNAL_FONT_CDN_RE.test(linkedCss)) {
+    issues.push('external font CDN URL detected in CSS');
+  }
+  if (!/tabular-nums/i.test(cssInline) && !/tabular-nums/i.test(linkedCss)) {
+    issues.push('missing font-variant-numeric: tabular-nums');
+  }
+  return issues;
+}
 
 function readPngDimensions(filePath) {
   const buf = fs.readFileSync(filePath);
@@ -41,8 +146,9 @@ if (hasFlag('--check-input')) {
 
 const manifestPath = getArg('--manifest');
 const checkFiles = hasFlag('--check-files');
+const enforceDsFlag = hasFlag('--enforce-ds');
 if (!manifestPath) {
-  console.error('Usage: node verify_static_storyboard.mjs --manifest <storyboard.manifest.json> [--check-files]');
+  console.error('Usage: node verify_static_storyboard.mjs --manifest <storyboard.manifest.json> [--check-files] [--enforce-ds]');
   process.exit(1);
 }
 
@@ -73,7 +179,8 @@ if (errors.length === 0) {
 
     const resolveP = (p) => (path.isAbsolute(p) ? p : path.resolve(baseDir, p));
 
-    // HG-04 & HG-05: Act HTML emoji scan + board PNG + review MD
+    // HG-04, HG-05 & HG-06 (DS v1.2.0 for new projects): Act HTML emoji scan + board PNG + review MD + DS Gate
+    const enforceDs = shouldEnforceDs(baseDir, meta, enforceDsFlag);
     for (const a of acts) {
       if (!a.actId || !a.htmlPath || !a.boardPngPath || !a.reviewMdPath) {
         fail('HG-05', `Act entry missing required paths: ${JSON.stringify(a)}`);
@@ -88,6 +195,11 @@ if (errors.length === 0) {
           const htmlText = fs.readFileSync(htmlAbs, 'utf8');
           const m = htmlText.match(RAW_EMOJI_RE);
           if (m) fail('HG-04', `Raw Unicode emoji "${m[0]}" found in ${path.basename(htmlAbs)} — replace with Phosphor SVG (/product-designer Rule 3)`);
+          if (enforceDs) {
+            for (const issue of checkHtmlDesignSystem(htmlAbs)) {
+              fail('HG-06', `${path.basename(htmlAbs)}: ${issue}`);
+            }
+          }
         }
         if (!fs.existsSync(boardAbs)) fail('HG-05', `Missing board PNG: ${boardAbs}`);
         if (!fs.existsSync(revAbs)) fail('HG-05', `Missing review Markdown: ${revAbs}`);
@@ -125,4 +237,4 @@ if (errors.length > 0) {
   console.error(`RESULT: FAIL (Errors: ${errors.length})`);
   process.exit(1);
 }
-console.log(`RESULT: PASS (video-static-storyboard HG-01 -> HG-05, Errors: 0) -> ${path.basename(manifestPath)}`);
+console.log(`RESULT: PASS (video-static-storyboard HG-01 -> HG-06, Errors: 0) -> ${path.basename(manifestPath)}`);

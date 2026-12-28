@@ -10,4 +10,4 @@
    - Đường chia `Line of Visibility` (vạch laser trùng khít đường đứt gốc trên UI).
    - End-Card đứng yên sạch sẽ ở 2+ giây cuối cùng (logo SVGL chuẩn, không nhảy chữ).
 3. [ ] **Khớp nhịp Audio-Video:** Thời lượng MP4 khớp `timing.duration / speed` (sai số `< 0.15s`), không bị cắt cụt âm cuối.
-4. [ ] **Chuẩn âm lượng & giải mã:** `ffmpeg -v error` trả 0 lỗi; `ebur128` đạt `-16.0 ± 1.0 LUFS`.
+4. [ ] **Chuẩn âm lượng, giải mã & Design System v1.2.0:** `ffmpeg -v error` trả 0 lỗi; `ebur128` đạt `-16.0 ± 1.0 LUFS`; với dự án mới, `full-video.html` dùng `#faf7f2`, `#000080`, `Inter` ngoại tuyến và `tabular-nums` (không rơi về `Be Vietnam Pro`/`JetBrains Mono`/`Lora` trừ khi có Brand Ref Override tường minh).

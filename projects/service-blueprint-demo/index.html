@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Service Blueprint — Quán Cafe ở Việt Nam</title>
+  <link rel="stylesheet" href="../../design/fonts/inter-offline.css" />
   <style>
     /* ==========================================================================
        Standalone Portable Light-Theme Stylesheet (Zero External CDN Dependencies)
@@ -11,9 +12,9 @@
        ========================================================================== */
     :root {
       color-scheme: light;
-      --bg: #f8fafc;
+      --bg: #faf7f2;
       --card: #ffffff;
-      --content: #f8fafc;
+      --content: #faf7f2;
       --content-alt: #f1f5f9;
       --border: #cbd5e1;
       --card-border: #e2e8f0;
@@ -21,10 +22,11 @@
       --muted: #64748b;
       --placeholder: #94a3b8;
 
-      --primary: #2563eb;
+      --primary: #000080;
       --primary-fg: #ffffff;
-      --primary-tint-bg: #eff6ff;
-      --primary-tint-bd: #bfdbfe;
+      --primary-tint-bg: #e8efff;
+      --primary-tint-bd: #b3c7ff;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
       --secondary-bg: #f1f5f9;
       --secondary-fg: #334155;
@@ -33,23 +35,23 @@
       --success-tint-bg: #f0fdf4;
       --success-tint-bd: #bbf7d0;
 
-      --warning: #b45309;
+      --warning: #92400e;
       --warning-bar: #d97706;
-      --warning-tint-bg: #fffbeb;
-      --warning-tint-bd: #fde68a;
+      --warning-tint-bg: #fef3c7;
+      --warning-tint-bd: #fcd34d;
 
-      --error: #dc2626;
-      --error-tint-bg: #fef2f2;
-      --error-tint-bd: #fecaca;
+      --error: #881337;
+      --error-tint-bg: #ffe4e6;
+      --error-tint-bd: #fecdd3;
 
-      --line-interaction: #dc2626;
-      --line-visibility: #2563eb;
+      --line-interaction: #881337;
+      --line-visibility: #000080;
       --line-internal: #7c3aed;
 
       --dot-physical: #10b981;
-      --dot-digital: #2563eb;
+      --dot-digital: #000080;
 
-      --c1-bg: #eff6ff; --c1-bd: #bfdbfe; --c1-fg: #1d4ed8;
+      --c1-bg: #e8efff; --c1-bd: #b3c7ff; --c1-fg: #0606cd;
       --c2-bg: #ecfdf5; --c2-bd: #a7f3d0; --c2-fg: #047857;
       --c3-bg: #ecfeff; --c3-bd: #a5f3fc; --c3-fg: #0e7490;
       --c4-bg: #f5f3ff; --c4-bd: #ddd6fe; --c4-fg: #6d28d9;
@@ -64,7 +66,7 @@
       padding: 0;
       background-color: var(--bg);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -201,7 +203,7 @@
       background: var(--primary);
       color: var(--primary-fg);
     }
-    .btn.is-active:hover { background: #1d4ed8; }
+    .btn.is-active:hover { background: #0606cd; }
 
     .controls {
       display: flex;
@@ -752,7 +754,7 @@
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
-      background-color: #f8fafc !important;
+      background-color: #faf7f2 !important;
     }
 
     #viewport-frame {
@@ -761,7 +763,7 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: #f8fafc;
+      background: #faf7f2;
     }
 
     #camera-stage {
@@ -834,7 +836,7 @@
     #s1-right-line-highlight {
       position: absolute;
       width: 3.5px;
-      background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+      background: linear-gradient(180deg, #0606cd 0%, #000080 50%, #2f40ff 100%);
       box-shadow: 0 0 14px rgba(37, 99, 235, 0.65), 0 0 4px rgba(37, 99, 235, 0.9);
       border-radius: 999px;
       pointer-events: none;
@@ -864,7 +866,7 @@
       margin-left: -22px;
       margin-top: -22px;
       border-radius: 999px;
-      border: 2.5px solid #2563eb;
+      border: 2.5px solid #000080;
       background: rgba(37, 99, 235, 0.12);
       pointer-events: none;
       z-index: 99990;
@@ -898,14 +900,14 @@
       padding: 8px 14px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.88);
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      color: #faf7f2;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 12.5px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
       backdrop-filter: blur(8px);
     }
     #live-player-hud button {
-      background: #2563eb;
+      background: #000080;
       color: #ffffff;
       border: none;
       border-radius: 999px;
@@ -914,10 +916,10 @@
       font-weight: 600;
       cursor: pointer;
     }
-    #live-player-hud button:hover { background: #1d4ed8; }
+    #live-player-hud button:hover { background: #0606cd; }
     #live-player-hud input[type="range"] {
       width: 260px;
-      accent-color: #3b82f6;
+      accent-color: #2f40ff;
       cursor: pointer;
     }
     #live-player-hud .hud-time {

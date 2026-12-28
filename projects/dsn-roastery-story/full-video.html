@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DSN Roastery — Full 3-Act Service Blueprint Story (1920×1080)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design/fonts/inter-offline.css" />
   <style>
     :root {
-      --paper: #f7f6f2;
+      --paper: #faf7f2;
       --surface: #ffffff;
       --raised: #f4f4f5;
       --border: #e4e4e7;
@@ -17,15 +15,15 @@
       --ink: #09090b;
       --ink-secondary: #52525b;
       --ink-muted: #71717a;
-      --accent: #b83f0a;
-      --accent-soft: #fff5ef;
-      --accent-border: #f2c4ae;
+      --accent: #000080;
+      --accent-soft: #e8efff;
+      --accent-border: #b3c7ff;
       --success: #15803d;
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
-      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --warning: #92400e;
+      --warning-soft: #fef3c7;
+      --warning-border: #fcd34d;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,7 +56,7 @@
     .s11-prompt-wrap { display: inline-flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); min-height: 40px; }
     #s11-caret { display: inline-block; width: 3px; height: 32px; background: var(--accent); margin-left: 2px; vertical-align: -5px; }
     #s11-btn { font-family: var(--font-mono); font-size: 22px; font-weight: 600; background: var(--accent); color: #ffffff; padding: 12px 26px; border-radius: 8px; white-space: nowrap; }
-    #s11-result { overflow: hidden; border-top: 1px solid var(--border); background: #fafafa; }
+    #s11-result { overflow: hidden; border-top: 1px solid var(--border); background: #faf7f2; }
     .s11-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
     .s11-col { padding: 28px 30px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .s11-col:last-child { border-right: 0; }
@@ -107,19 +105,19 @@
 
     /* ==================== S2.2: PHƯƠNG ÁN A — COLLAGE → SILENCE DROP → SKILL ==================== */
     #s22-cmd { position: absolute; left: 50%; top: 50%; width: 1320px; background: #ffffff; border: 3px solid var(--ink); border-radius: 16px; overflow: hidden; z-index: 14; }
-    .s22-top { padding: 20px 30px; background: #fafafa; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 21px; color: var(--ink-secondary); }
+    .s22-top { padding: 20px 30px; background: #faf7f2; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 21px; color: var(--ink-secondary); }
     .s22-file { display: inline-flex; align-items: center; gap: 10px; background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 6px 16px; color: var(--ink); font-weight: 600; }
     .s22-main { padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #ffffff; }
     .s22-str { font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 16px; }
     #s22-run { font-family: var(--font-mono); font-size: 24px; font-weight: 700; background: var(--accent); color: #ffffff; padding: 14px 30px; border-radius: 9px; white-space: nowrap; }
-    #s22-outs { padding: 20px 34px; background: #fafafa; border-top: 1.5px solid var(--border); display: flex; align-items: center; gap: 18px; }
+    #s22-outs { padding: 20px 34px; background: #faf7f2; border-top: 1.5px solid var(--border); display: flex; align-items: center; gap: 18px; }
     .s22-chip { font-family: var(--font-mono); font-size: 22px; font-weight: 600; color: var(--ink); background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 8px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 10px; }
 
     /* ==================== S2.3: LIVE REF OVERVIEW ==================== */
     #s23-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; transform-origin: center center; }
-    .hl-box { position: absolute; border: 3.5px solid var(--accent); background: rgba(184, 63, 10, 0.07); border-radius: 10px; pointer-events: none; z-index: 6; }
+    .hl-box { position: absolute; border: 3.5px solid var(--accent); background: rgba(0, 0, 128, 0.07); border-radius: 10px; pointer-events: none; z-index: 6; }
     #s23-bar { position: absolute; left: 50%; bottom: 36px; background: rgba(9, 9, 11, 0.94); color: #ffffff; border-radius: 12px; padding: 18px 34px; display: inline-flex; align-items: center; gap: 24px; font-family: var(--font-mono); font-size: 25px; font-weight: 700; white-space: nowrap; z-index: 12; }
-    #s23-bar .acc { color: #f2c4ae; }
+    #s23-bar .acc { color: #b3c7ff; }
 
     /* ==================== S2.4: LIVE REF S5 QC ZOOM ==================== */
     #s24-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: 42% 16%; transform-origin: 48% 36%; }
@@ -135,9 +133,9 @@
     /* ==================== S3.1: SLA & UNMEASURED GAPS ==================== */
     #s31-img { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; object-position: top center; transform-origin: 50% 6%; }
     #s31-veil { position: absolute; inset: 0; background: rgba(250, 250, 250, 0.36); z-index: 2; }
-    #s31-sla-box { position: absolute; top: 1.0%; left: 41.8%; width: 19.4%; height: 9.8%; border: 4px solid var(--accent); background: rgba(184, 63, 10, 0.08); border-radius: 10px; z-index: 5; }
+    #s31-sla-box { position: absolute; top: 1.0%; left: 41.8%; width: 19.4%; height: 9.8%; border: 4px solid var(--accent); background: rgba(0, 0, 128, 0.08); border-radius: 10px; z-index: 5; }
     #s31-pill { position: absolute; top: 12.2%; left: 41.8%; background: var(--ink); color: #ffffff; font-family: var(--font-mono); font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 8px; z-index: 8; }
-    #s31-pill .acc { color: #f2c4ae; }
+    #s31-pill .acc { color: #b3c7ff; }
     #s31-gap { position: absolute; left: 50%; bottom: 48px; width: 1480px; background: var(--warning-soft); border: 2.5px solid var(--warning); border-left: 10px solid var(--warning); border-radius: 14px; padding: 28px 36px; display: flex; flex-direction: column; gap: 12px; z-index: 10; }
     .s31-gh { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 23px; font-weight: 700; color: var(--warning); text-transform: uppercase; }
     .s31-gt { font-size: 30px; line-height: 1.45; color: var(--ink); }
@@ -149,7 +147,7 @@
     #s32-laser { position: absolute; left: 0; top: 29.4%; height: 6px; width: 1920px; background: var(--accent); transform-origin: left center; z-index: 8; }
     #s32-lbadge { position: absolute; right: 54px; top: calc(29.4% - 28px); background: var(--accent); color: #ffffff; font-family: var(--font-mono); font-size: 23px; font-weight: 700; letter-spacing: 0.04em; padding: 10px 24px; border-radius: 8px; z-index: 10; }
     #s32-bar { position: absolute; left: 50%; bottom: 38px; background: rgba(9, 9, 11, 0.94); color: #ffffff; border-radius: 12px; padding: 20px 36px; display: inline-flex; align-items: center; gap: 18px; font-size: 28px; font-weight: 600; white-space: nowrap; z-index: 12; }
-    #s32-bar .acc { color: #f2c4ae; font-weight: 700; }
+    #s32-bar .acc { color: #b3c7ff; font-weight: 700; }
 
     /* ==================== S3.3: CLEAN RESOLUTION & GITHUB END-CARD ==================== */
     #s33-paper { position: absolute; inset: 0; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 60px; }
@@ -163,7 +161,7 @@
     .s33-pillar p { font-size: 29px; line-height: 1.45; color: var(--ink-secondary); }
     #s33-plus { align-self: center; width: 76px; height: 76px; border-radius: 999px; background: var(--accent-soft); border: 2.5px solid var(--accent-border); color: var(--accent); font-family: var(--font-mono); font-size: 44px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     #s33-end { position: relative; z-index: 2; background: var(--ink); color: #ffffff; border-radius: 14px; padding: 22px 42px; display: inline-flex; align-items: center; gap: 22px; font-family: var(--font-mono); font-size: 26px; font-weight: 500; }
-    #s33-end .sep { color: #f2c4ae; border-left: 2px solid rgba(255, 255, 255, 0.25); padding-left: 22px; font-weight: 700; }
+    #s33-end .sep { color: #b3c7ff; border-left: 2px solid rgba(255, 255, 255, 0.25); padding-left: 22px; font-weight: 700; }
 
     /* Non-exported interactive preview playbar */
     #preview-bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(9, 9, 11, 0.90); color: #fff; padding: 10px 18px; border-radius: 999px; display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 14px; z-index: 999; }
@@ -182,7 +180,7 @@
       <div id="s11-card">
         <div class="s11-bar">
           <div class="s11-prompt-wrap">
-            <svg width="32" height="32" viewBox="0 0 256 256" fill="#b83f0a"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
+            <svg width="32" height="32" viewBox="0 0 256 256" fill="#000080"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.84,15.84,0,0,0,9.25,14.5A16.05,16.05,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78.69.69,0,0,0,.13-.11L82.5,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H79.5a8,8,0,0,0-5.25,1.95L40,224V64H216Z"/></svg>
             <span id="s11-typed"></span><span id="s11-caret"></span>
           </div>
           <div id="s11-btn">Tạo ↵</div>
@@ -235,7 +233,7 @@
     <section class="scene" id="scene-14">
       <svg id="s14-lines" viewBox="0 0 1920 1080" fill="none">
         <path d="M280 220 C560 95, 1320 75, 1620 265" stroke="#d4d4d8" stroke-width="3" stroke-dasharray="10 10"/>
-        <path d="M230 860 C600 980, 1320 990, 1690 820" stroke="#b83f0a" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
+        <path d="M230 860 C600 980, 1320 990, 1690 820" stroke="#000080" stroke-width="2.8" stroke-dasharray="10 12" opacity="0.55"/>
         <path d="M170 440 C290 555, 220 710, 325 835" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
         <path d="M1730 390 C1620 530, 1700 670, 1605 805" stroke="#a1a1aa" stroke-width="2.5" stroke-dasharray="8 10"/>
       </svg>
@@ -296,7 +294,7 @@
         </div>
         <div class="s22-main">
           <span class="s22-str">
-            <svg width="36" height="36" viewBox="0 0 256 256" fill="#b83f0a"><path d="M117.31,134l-72,64a8,8,0,1,1-10.63-12L100,128,34.69,70a8,8,0,1,1,10.63-12l72,64a8,8,0,0,1,0,12ZM216,184H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Z"/></svg>
+            <svg width="36" height="36" viewBox="0 0 256 256" fill="#000080"><path d="M117.31,134l-72,64a8,8,0,1,1-10.63-12L100,128,34.69,70a8,8,0,1,1,10.63-12l72,64a8,8,0,0,1,0,12ZM216,184H120a8,8,0,0,0,0,16h96a8,8,0,0,0,0-16Z"/></svg>
             /service-blueprint-brainstorm
           </span>
           <div id="s22-run">Chạy ↵</div>
@@ -370,7 +368,7 @@
       <div id="s32-laser"></div>
       <div id="s32-lbadge">LINE OF VISIBILITY · BÊN DƯỚI TẦM NHÌN</div>
       <div id="s32-bar">
-        <i class="dot" style="background: #f2c4ae;"></i>
+        <i class="dot" style="background: #b3c7ff;"></i>
         <span>Toàn bộ công việc thầm lặng phía sau của đội ngũ <span class="acc">Back Office</span> (QC · Roaster · Admin · Kho lạnh)</span>
       </div>
     </section>
@@ -390,7 +388,7 @@
           <div id="s33-plus">+</div>
           <div class="s33-pillar is-skill" id="s33-p2">
             <div class="s33-ph">
-              <svg width="42" height="42" viewBox="0 0 256 256" fill="#b83f0a"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+              <svg width="42" height="42" viewBox="0 0 256 256" fill="#000080"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
               Dùng đúng Skill
             </div>
             <p>Để công cụ thay mình tổng hợp thủ công thành bức tranh toàn cảnh.</p>
@@ -591,7 +589,7 @@
         const baseH = BAR_HEIGHTS[idx];
         const pulse = idx <= playedIdx ? (0.82 + 0.26 * Math.abs(Math.sin(lt * 7.5 + idx * 0.65))) : 1.0;
         b.style.height = `${Math.round(baseH * pulse)}px`;
-        b.style.background = idx <= playedIdx ? '#b83f0a' : '#d4d4d8';
+        b.style.background = idx <= playedIdx ? '#000080' : '#d4d4d8';
       });
       const fakeSec = Math.round(prog * 2712); // sweeps cleanly up to 45:12
       const mm = String(Math.floor(fakeSec / 60)).padStart(2, '0');
@@ -621,7 +619,7 @@
       el('s22-cmd').style.opacity = cmdOp.toFixed(3);
       el('s22-cmd').style.transform = `translate(-50%, -50%) scale(${lerp(0.90, 1.0, pCmd).toFixed(4)})`;
 
-      // Cursor arcs onto Vermilion Chạy ↵ at T.click
+      // Cursor arcs onto Navy Chạy ↵ at T.click
       const cur = el('s22-cursor');
       if (t < T.click - 1.1) { cur.style.opacity = '0'; el('s22-ripple').style.opacity = '0'; }
       else {
@@ -648,8 +646,8 @@
         const chipEl = el(id);
         chipEl.style.opacity = easeOutCubic((lt - dChip) / 0.16).toFixed(3);
         const activeClick = t >= T.click;
-        chipEl.style.borderColor = activeClick ? '#b83f0a' : '#d4d4d8';
-        chipEl.style.background = activeClick ? '#fff5ef' : '#ffffff';
+        chipEl.style.borderColor = activeClick ? '#000080' : '#d4d4d8';
+        chipEl.style.background = activeClick ? '#e8efff' : '#ffffff';
         chipEl.style.transform = `translateY(${lerp(14, 0, p).toFixed(1)}px) scale(${lerp(0.92, 1.0, p).toFixed(4)})`;
       });
     }
@@ -717,7 +715,7 @@
       // Gentle slow drift downward to emphasize the deep Backstage/Support engine
       el('s32-img').style.transform = `scale(${lerp(1.0, 1.035, easeOutCubic(lt / dur)).toFixed(4)})`;
 
-      // Vermilion laser beam sweeps left -> right along the REAL Line of Visibility (0.08s -> 0.95s)
+      // Navy laser beam sweeps left -> right along the REAL Line of Visibility (0.08s -> 0.95s)
       const pLaser = easeInOutCubic((lt - 0.08) / 0.88);
       el('s32-laser').style.transform = `scaleX(${pLaser.toFixed(4)})`;
 

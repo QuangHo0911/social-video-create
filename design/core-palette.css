@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Quang Design System — core-palette.css (v1.2.0)
+   Cross-repo shared core tokens ONLY:
+   - Canvas: #faf7f2 (warm paper)
+   - Primary Accent: #000080 (Navy, AAA 14.98:1 on #faf7f2, 16.01:1 on #ffffff)
+   - Semantic Status: info, warn, danger, success (all >= 4.5:1 AA on bg/surface/tint)
+   - Typography: Inter (SIL OFL 1.1, Vietnamese + Latin subsets)
+   Safe for every repo (zero chart-only purple tokens, zero CDN URLs).
+   ========================================================================== */
+
+:root {
+  /* --- Navy Accent Scale (uicolors.app/generate/000080) --- */
+  --navy-50: #e8efff;
+  --navy-100: #d5e1ff;
+  --navy-200: #b3c7ff;
+  --navy-300: #85a2ff;
+  --navy-400: #556fff;
+  --navy-500: #2f40ff;
+  --navy-600: #0c0dff;
+  --navy-700: #0603ff;
+  --navy-800: #0606cd;
+  --navy-900: #10149f;
+  --navy-950: #06063b;
+
+  /* --- Locked Primary Accent Role (#000080: AAA 14.98:1 on #faf7f2, 16.01:1 on #ffffff) --- */
+  --c-brand-accent: #000080;
+  --c-brand-hover: var(--navy-950);
+  --c-brand-tint: var(--navy-50);
+  --c-brand-pill: var(--navy-100);
+  --c-brand-border: var(--navy-200);
+  --c-brand-focus: var(--navy-300);
+
+  /* --- Locked Canvas & Base Surface --- */
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --header-bg: rgba(250, 247, 242, 0.94);
+  --ink-on-accent: #ffffff;
+
+  /* --- Shared Semantic Status Tokens (v1.2.0, WCAG AA/AAA) --- */
+  --c-status-info: var(--navy-900);       /* #10149f: 11.23:1 AAA on #e8efff, 12.11:1 AAA on #faf7f2 */
+  --c-status-info-bg: var(--navy-50);
+  --c-status-info-border: var(--navy-200);
+  --c-status-warn: #92400e;               /* 6.37:1 AA on #fef3c7, 6.63:1 AA on #faf7f2 */
+  --c-status-warn-bg: #fef3c7;
+  --c-status-warn-border: #fcd34d;
+  --c-status-danger: #881337;             /* 7.97:1 AAA on #ffe4e6, 8.95:1 AAA on #faf7f2 */
+  --c-status-danger-bg: #ffe4e6;
+  --c-status-danger-border: #fecdd3;
+  --c-status-success: #15803d;            /* 4.79:1 AA on #f0fdf4, 4.69:1 AA on #faf7f2 */
+  --c-status-success-bg: #f0fdf4;
+  --c-status-success-border: #bbf7d0;
+
+  /* --- Shared Typography Core (Inter, Vietnamese + Latin, SIL OFL 1.1) --- */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ls-heading: -0.04em;
+  --ls-body: 0em;
+}

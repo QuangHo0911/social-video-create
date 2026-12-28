@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Quang Design System — tokens.css (v1.2.0)
+   Single Source of Truth for web tokens (zero build step).
+   Core canvas: #faf7f2 (warm paper) | Primary accent: #000080 (Navy, AAA 14.98:1 on #faf7f2) | Font: Inter (SIL OFL 1.1).
+   Semantic status tokens unified in v1.2.0 (info, warn, danger, success).
+   Synced to consumer repos via scripts/sync_to_repo.py.
+   ========================================================================== */
+
+:root {
+  /* --- 1. Navy Accent Scale (owner-supplied uicolors.app/generate/000080) --- */
+  --navy-50: #e8efff;
+  --navy-100: #d5e1ff;
+  --navy-200: #b3c7ff;
+  --navy-300: #85a2ff;
+  --navy-400: #556fff;
+  --navy-500: #2f40ff;
+  --navy-600: #0c0dff;
+  --navy-700: #0603ff;
+  --navy-800: #0606cd;
+  --navy-900: #10149f;
+  --navy-950: #06063b;
+
+  /* --- 2. Locked Brand Accent Role (R-006: #000080, AAA 14.98:1 on #faf7f2) --- */
+  --c-brand-accent: #000080;
+  --c-brand-hover: var(--navy-950);
+  --c-brand-tint: var(--navy-50);
+  --c-brand-pill: var(--navy-100);
+  --c-brand-border: var(--navy-200);
+  --c-brand-focus: var(--navy-300);
+
+  /* --- 3. Neutral Surfaces, Paper & Ink (Tailwind neutral + locked #faf7f2) --- */
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-tint: #f5f5f5;
+  --surface-overlay: rgba(255, 255, 255, 0.96);
+  --header-bg: rgba(250, 247, 242, 0.94);
+
+  --paper-card: #fffcee;
+  --paper-border: #d8ce78;
+  --marker-yellow: #fef08a;
+
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --border-mobile: #a3a3a3;
+
+  --ink: #171717;
+  --ink-soft: #404040;
+  --ink-muted: #525252; /* neutral-600: 7.31:1 on #faf7f2 (AAA) */
+  --ink-on-accent: #ffffff;
+
+  /* --- 4. Semantic Data Palette (R-008: Tailwind hues for CSS/SVG/JS charts) --- */
+  --c-data-cogs: #fb923c;
+  --c-data-cogs-pill: #ffedd5;
+  --c-data-labor: #10b981;
+  --c-data-labor-pill: #d1fae5;
+  --c-data-rent: #e11d48;
+  --c-data-rent-pill: #ffe4e6;
+  --c-data-opex: #0ea5e9;
+  --c-data-opex-pill: #e0f2fe;
+  --c-data-da: #94a3b8;
+  --c-data-da-pill: #f1f5f9;
+  --c-data-hq: #8b5cf6;
+  --c-data-hq-pill: #ede9fe;
+  --c-data-ebit: var(--navy-900);
+  --c-data-ebit-pill: var(--navy-100);
+  --c-data-warn: #f59e0b;
+  --c-data-warn-pill: #fef3c7;
+  --c-data-pulse: #ec4899;
+  --c-data-pulse-pill: #fce7f3;
+
+  /* Semantic Status Aliases (v1.2.0 shared across all repos) */
+  --c-status-info: var(--navy-900); /* #10149f: 11.23:1 AAA on #e8efff, 12.11:1 AAA on #faf7f2 */
+  --c-status-info-bg: var(--navy-50);
+  --c-status-info-border: var(--navy-200);
+  --c-status-warn: #92400e; /* 6.37:1 AA on #fef3c7, 6.63:1 AA on #faf7f2 */
+  --c-status-warn-bg: #fef3c7;
+  --c-status-warn-border: #fcd34d;
+  --c-status-danger: #881337; /* rose-900: 7.97:1 AAA on #ffe4e6, 8.95:1 AAA on #faf7f2, 9.57:1 AAA on #ffffff */
+  --c-status-danger-bg: #ffe4e6;
+  --c-status-danger-border: #fecdd3;
+  --c-status-success: #15803d; /* 4.79:1 AA on #f0fdf4, 4.69:1 AA on #faf7f2, 5.02:1 AA on #ffffff */
+  --c-status-success-bg: #f0fdf4;
+  --c-status-success-border: #bbf7d0;
+
+  /* --- 5. Font Family (R-011 supersedes R-009: Inter only, vietnamese subset) --- */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* --- 6. Inter Type Scale (Half-Golden Ratio sqrt(phi), rounded to 4px) --- */
+  --fs-xs: 0.75rem;       /* 12px — caption, label, tag, table th floor */
+  --fs-base: 1rem;        /* 16px — prose body, numeric cells, input floor */
+  --fs-ui: 1rem;          /* 16px — buttons, tabs, nav links, controls */
+  --fs-lead: 1.25rem;     /* 20px — hero deck, H4 */
+  --fs-h3: 1.5rem;        /* 24px — card/sub-section heading, KPI stat */
+  --fs-h2: 2rem;          /* 32px — act heading, mobile H1, headline metric */
+  --fs-h1: 2.5rem;        /* 40px — desktop H1 */
+  --fs-display: 3.25rem;  /* 52px — optional display callout */
+
+  /* --- 7. Line Heights (Vietnamese stacked-diacritic safe floors) --- */
+  --lh-display: 1.2;
+  --lh-h2: 1.25;
+  --lh-h3: 1.3;
+  --lh-ui: 1.5;
+  --lh-body: 1.65;
+
+  /* --- 8. Letter Spacing (Figma % -> CSS em, owner-locked R-011) --- */
+  --ls-heading: -0.04em;  /* -4% locked for Inter headings */
+  --ls-body: 0em;         /* 0% locked for Inter body, caption & tabular numbers */
+
+  /* --- 9. Font Weights --- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* --- 11. Spacing Scale (4px base grid) --- */
+  --sp-1: 0.25rem;  /* 4px */
+  --sp-2: 0.5rem;   /* 8px */
+  --sp-3: 0.75rem;  /* 12px */
+  --sp-4: 1rem;     /* 16px */
+  --sp-5: 1.25rem;  /* 20px */
+  --sp-6: 1.5rem;   /* 24px */
+  --sp-8: 2rem;     /* 32px */
+  --sp-10: 2.5rem;  /* 40px */
+  --sp-12: 3rem;    /* 48px */
+  --sp-16: 4rem;    /* 64px */
+
+  /* --- 12. Radius, Elevation & Z-Index --- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(23, 23, 23, 0.05);
+  --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.04), 0 4px 12px -2px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 2px 6px rgba(23, 23, 23, 0.05), 0 14px 28px -8px rgba(23, 23, 23, 0.09);
+  --shadow-lg: 0 4px 12px rgba(23, 23, 23, 0.08), 0 20px 36px -12px rgba(23, 23, 23, 0.14);
+  --overlay-scrim: rgba(23, 23, 23, 0.5);
+
+  --z-base: 1;
+  --z-scrolly-text: 10;
+  --z-header: 60;
+  --z-progress: 90;
+  --z-popover: 100;
+  --z-overlay: 120;
+  --z-toast: 140;
+
+  --icon-stroke: 2;
+
+  /* --- 13. Layout Metrics --- */
+  --container-max: 1440px;
+  --tables-max: 1120px;
+  --prose-max: 65ch;
+  --figure-max: 720px;
+  --chart-xs: 216px;
+  --chart-md: 336px;
+  --chart-lg: 464px;
+  --chart-compact-h: 216px;
+  --header-height: 56px;
+  --scroll-offset: 76px;
+  --annotation-width: 400px;
+  --spacer-desktop: 68vh;
+  --spacer-mobile: 84vh;
+  --tap-min: 44px;
+
+  /* --- 14. shadcn/ui Semantic Aliases (zero extra raw hexes; R-006/R-008/R-009) --- */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--c-brand-accent);
+  --primary-foreground: var(--ink-on-accent);
+  --secondary: var(--navy-50);
+  --secondary-foreground: var(--c-brand-accent);
+  --muted: var(--surface-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--navy-100);
+  --accent-foreground: var(--c-brand-accent);
+  --destructive: var(--c-data-rent);
+  --destructive-foreground: var(--ink-on-accent);
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
+  --ring: var(--navy-300);
+  --radius: 8px;
+  --radius-xs: 2px;                        /* rounded-xs — tooltip arrow, chart square */
+  --radius-sm: calc(var(--radius) - 4px);  /* 4px — matches rounded-sm */
+  --radius-md: calc(var(--radius) - 2px);  /* 6px — matches Tailwind v4 rounded-md */
+  --radius-lg: var(--radius);              /* 8px — matches rounded-lg */
+  --radius-xl: calc(var(--radius) + 4px);  /* 12px — matches rounded-xl */
+  --radius-full: var(--r-pill);
+}

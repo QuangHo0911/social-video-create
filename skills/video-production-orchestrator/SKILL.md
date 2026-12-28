@@ -59,7 +59,8 @@ Skill điều phối trọn gói **từ ý tưởng thô đến video MP4 chuẩ
      node /Users/apple/.gemini/config/skills/video-production-orchestrator/scripts/init_video_project.mjs \
        --dir "<project-dir>" --slug "<slug>"
      ```
-   - Chốt nhanh với user: tỷ lệ (`16:9` / `9:16`), nguồn UI/Motion reference (nếu có), chế độ (`act1_proof_first` mặc định), và có cần thêm tốc độ khác ngoài `1.0x` hay không.
+   - Khởi tạo tự động gắn **Quang Design System v1.2.0** cục bộ di động (`design-tokens.css`, `ds-config.json`, `design/{core-palette.css,tokens.css,ds.manifest.json,fonts/*}` và `storyboards/template.html` dùng `#faf7f2`, `#000080`, semantic status tokens, `Inter` ngoại tuyến + `tabular-nums`). Kiểm tra nhanh bằng `python3 scripts/verify_design_system.py --project-dir "<project-dir>"`.
+   - Chốt nhanh với user: tỷ lệ (`16:9` / `9:16`), nguồn UI/Motion reference (nếu có override thương hiệu bên thứ ba thì ghi rõ `brandOverrideReason`), chế độ (`act1_proof_first` mặc định), và có cần thêm tốc độ khác ngoài `1.0x` hay không.
 2. **Chặng 1 — Story & Shot Script (`/share-your-thought` → `video-shot-script`) → 🛑 `HUM-01`:**
    - Gọi `/share-your-thought` chốt story & tone.
    - Chạy `video-shot-script` xuất `docs/story-script.{md,json}` + PASS `verify_shot_script.mjs`.
